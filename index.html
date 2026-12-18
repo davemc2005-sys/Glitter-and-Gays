@@ -116,6 +116,8 @@ html.wide:not(:fullscreen) footer{min-height:0;padding-block:7px}
 @media(max-width:550px){#showtime text{font-size:35px}#showtime text:last-child{font-size:29px}}
 .collectible{filter:drop-shadow(0 2px 2px #45134545)}
 #pauseTitle{user-select:none;touch-action:none}
+#showtime text{transform-box:fill-box;transform-origin:center;transform:var(--size)}
+@media(orientation:portrait){#showtime text:last-child{font-size:23px}}
 #ruins{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 #ruins>svg,#stormCanvas{position:absolute;overflow:hidden;pointer-events:none}
 #stormCanvas{inset:0;z-index:10;width:100%;height:100%}
@@ -599,7 +601,7 @@ document.querySelector('main').inert=false
 oldFocus?.focus?.({preventScroll:true});keys={};taps=[]
 }
 $('repair').onclick=repair
-window.addEventListener('resize',repair)
+
 function tornado(){
 if(wreck||!paused||mobile.open||$('journal').open||!$('panel').hidden)return
 wreck=true;oldFocus=document.activeElement;keys={};taps=[]
@@ -658,7 +660,7 @@ ctx.strokeStyle='white';ctx.lineWidth=2+p*4;ctx.stroke()
 ctx.fillStyle='white';ctx.font=(11+i*.42)+'px serif';ctx.fillText('✦',mid+Math.cos(angle)*rx*1.42,cy+Math.sin(angle)*rx*.34)
 }
 }
-if(time>(reduced?180:3420)){
+if(time>(reduced?180:3500)){
 $('rebuild').hidden=false;$('repair').focus({preventScroll:true});return
 }
 stormFrame=requestAnimationFrame(blast)
