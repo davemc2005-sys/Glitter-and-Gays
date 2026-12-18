@@ -1,8 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Glitter & Gays</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(#ffe2f4,#ddd0ff);color:#43235f;font:bold 17px 'Trebuchet MS',sans-serif;min-height:100vh;display:grid;place-items:center}main{width:min(1050px,96vw);padding:12px 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:bold italic clamp(24px,5vw,48px) Georgia;margin:0;color:#a32888;text-shadow:2px 3px white;letter-spacing:-1px}button,b{font:inherit;color:inherit;border:0;background:white;padding:10px 15px;border-radius:30px;box-shadow:0 4px #c494d6}button{cursor:pointer}button:hover{background:#fff494}svg{display:block;width:100%;border:5px solid white;border-radius:26px;margin:15px 0;box-shadow:0 7px #bf93dc;touch-action:none;cursor:crosshair}footer{background:#fffafd;padding:14px 20px;border-radius:22px;justify-content:flex-start}strong{font-size:1.25em;color:#9a237e}p{margin:5px 0;font-weight:500}small{display:block;text-align:center;margin:13px;font-size:13px}i{font-size:44px}#count{margin-left:auto;white-space:nowrap;background:#ffeb97}dialog{border:5px solid #fff;border-radius:24px;background:#ffedf9;color:inherit;max-width:min(400px,90vw);line-height:1.5}dialog::backdrop{background:#36205380}.shine{animation:shine 1.4s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes shine{to{transform:scale(.25) rotate(70deg);opacity:.45}}@media(max-width:650px){body{font-size:14px}button,b{padding:8px}footer{padding:12px}i{font-size:28px}svg{aspect-ratio:1/1}}
+header{flex-wrap:wrap}.row{flex-wrap:wrap}#music[aria-pressed=true]{background:#542278;color:white}#stage{margin-top:12px;letter-spacing:1px;font-size:13px}dialog{max-height:85vh}#journal p{margin:8px 0}@media(max-width:650px){header{justify-content:center}svg{aspect-ratio:1.35}}
 </style>
-<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=book>Quests</button></div></header>
+<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button></div></header><div id=stage></div>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -17,7 +18,7 @@
 <path fill="url(#grass)" d="M0 186Q200 145 430 195T960 164V540H0"/>
 <path d="M370 560C250 384 795 460 600 331S240 293 350 177" stroke="#ffdfae" stroke-width="75" fill="none"/>
 <g id=flora></g><use href="#tree" x="66" y="242"/><use href="#tree" x="906" y="258"/><use href="#tree" transform="translate(825 201) scale(.68)"/>
-<g id=glints></g><g id=items></g>
+<g id=set></g><g id=glints></g><g id=items></g>
 <g id=hero stroke="#522e59" stroke-linecap="round" stroke-width="4">
 <ellipse rx="33" ry="8" fill="#356179" opacity=".28" stroke="none"/>
 <g id=bob><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
@@ -29,30 +30,62 @@
 <path d="M-14-75v6M14-75v6M-7-61q7 8 15-2" fill="none"/><circle cx="-29" cy="-62" r="5" fill="#ffd647" stroke-width="2"/><text id=crown y="-108" text-anchor="middle" stroke="none" font-size="42"></text></g></g></svg>
 <footer><i>🦄</i><div><strong id=quest></strong><p id=line></p></div><b id=count></b></footer>
 <small>Tap anywhere to strut · Arrow keys or WASD to walk · Collect the glowing items</small>
-<dialog id=journal><strong>Glitter Meadows</strong><div id=list></div><button id=closeBtn>Back to the drama</button></dialog></main>
+<dialog id=journal><strong>Quest journal</strong><div id=list></div><button id=closeBtn>Back to the drama</button></dialog></main>
 <script>
 const $=id=>document.getElementById(id),quests=[
 ['Butterfly backlash','🦋',50,'Five butterflies have unionised. Round them up before they discover sick pay.',[[151,320],[333,245],[723,266],[839,449],[306,472]]],
 ['An oat milk emergency','🥤',75,'Your boyfriend ordered four iced lattes. Apparently two of them are his emotional support drinks.',[[95,436],[412,312],[644,480],[874,293]]],
-['Crown jewels','💎',150,'The Queen of Beige has nicked my rhinestones. Find all three before I have to go on in linen.',[[225,238],[756,373],[390,478]]]]
+['Crown jewels','💎',150,'The Queen of Beige has nicked my rhinestones. Find all three before I have to go on in linen.',[[225,238],[756,373],[390,478]]],
+['Heel to toe','👠',175,'Follow the numbered heels in order. It’s a runway, Kit. Stop walking like you’ve missed the bus.',[[108,440],[262,251],[450,444],[644,245],[847,455]],'order'],
+['Wig turbulence','💇',200,'Catch the runaway wigs. Somewhere in Brighton, six drag queens have just felt a draught.',[[120,306],[310,430],[450,252],[595,402],[765,265],[854,465]],'move'],
+['Signed, sealed, delivered','💌',225,'Pick up each love letter and take it to your boyfriend 💜 in the middle. Yes, he’s still typing.',[[105,250],[865,467],[810,255],[157,442]],'post'],
+['Soundcheck, darling','🎤',250,'Follow the numbers to soundcheck the mics. The last act was so flat we put a coaster on her.',[[821,280],[516,465],[170,255],[142,447],[508,243],[800,466]],'order'],
+['Disco inferno','🪩',275,'Catch the mirrorballs. Apparently hanging them requires a qualified homosexual.',[[112,281],[289,442],[396,237],[530,401],[650,254],[804,423],[860,259]],'move'],
+['Requests from the floor','💿',300,'Take each record to the DJ 🎧 in the middle. Whoever requested Wonderwall has been escorted out.',[[140,242],[790,435],[210,447],[800,251],[519,234]],'post'],
+['Parade logistics','🏳️‍🌈',325,'Plant the flags in numerical order. The council wanted a spreadsheet. We gave them choreography.',[[107,399],[285,238],[655,459],[842,259],[827,456],[453,260],[284,460]],'order'],
+['Float malfunction','🎈',350,'Catch the balloons before the entire float becomes an international flight.',[[122,250],[131,441],[298,332],[403,461],[512,244],[641,391],[804,241],[853,467]],'move'],
+['The last dance','🌹',500,'Bring all six roses to your boyfriend 💜, one by one. You’ve got two hands but one is for posing.',[[106,265],[294,436],[510,238],[850,283],[670,461],[127,462]],'post']]
 let n=0,got=[],x=480,y=380,target=null,keys={},last=0,remark='',until=0
 try{[n,got]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
 function add(id,s){$(id).insertAdjacentHTML('beforeend',s)}
 ;['#ff6597','#ffa54e','#ffe875','#65e99e','#52bbff','#b187ff'].forEach((c,i)=>add('rain','<circle cx="350" cy="241" r="'+(225-i*15)+'" fill="none" stroke="'+c+'" stroke-width="16"/>'))
 for(let j=0;j<140;j++){let a=Math.random()*960,b=213+Math.random()*327;add('flora','<g transform="translate('+a+' '+b+')"><path d="M-4-5L0 0L5-7" stroke="#53bd89" stroke-width="3" fill="none"/>'+(j%3?'':'<text font-size="16" fill="'+(j%2?'white':'#ff6896')+'">✿</text>')+'</g>')}
 for(let j=0;j<54;j++)add('glints','<g transform="translate('+Math.random()*960+' '+Math.random()*540+')"><use class="shine" style="animation-delay:-'+Math.random()*3+'s" href="#star"/></g>')
+let carrying=-1
+const hub=[480,350],venues=['Glitter Meadows','Sunset Boulevard','The Glitter Hole','Pride Afterparty']
+function position(i,t){
+let q=quests[n], [a,b]=q[4][i],phase=t*(.0014+n*.00009)+i*2
+return q[5]==='move'?[a+53*Math.sin(phase),b+32*Math.cos(phase)]:[a,b]}
+function scenery(){
+let k=Math.min(3,Math.floor(n/3))
+$('stage').textContent=(n===12?'FINALE':'LEVEL '+(n+1)+' / 12')+'  ✦  '+venues[k]+(playing?'  •  ♫ '+tracks[k]:'')
+$('set').innerHTML=k?'<rect width="960" height="540" fill="'+['','#ff6546','#240251','#9e2784'][k]+'" opacity="'+[0,.28,.69,.36][k]+'"/>':'' 
+if(k>1){
+for(let i=0;i<8;i++)add('set','<path d="M'+(i*140)+' 0 l-135 540 h270Z" opacity=".14" fill="'+(i%2?'#ff7af9':'#73edff')+'"/>')
+add('set','<path d="M480 0V62" stroke="white" stroke-width="4"/><text x="480" y="123" text-anchor="middle" font-size="80">🪩</text>')}
+if(k===3)for(let i=0;i<10;i++)add('set','<text x="'+(12+i*97)+'" y="52" font-size="43">🏳️‍🌈</text>')
+}
 function draw(){
+scenery()
 let q=quests[n];$('score').textContent='🦄 '+quests.slice(0,n).reduce((v,r)=>v+r[2],0)+' UP'
 $('quest').textContent=q?q[0]+' · +'+q[2]+' UP':'Rainbow Royalty 👑'
 $('line').textContent=q?q[3]:'You saved Pride, secured the coffees and somehow made that shirt work. I’m furious.'
 $('count').textContent=q?got.length+' / '+q[4].length:'Encore?'
 $('count').style.cursor=q?'default':'pointer'
-$('crown').textContent=q?'':'👑'
+$('crown').textContent=n<3?'':'👑'
 $('items').innerHTML=''
-if(q)q[4].forEach(([a,b],i)=>{if(!got.includes(i))add('items','<g transform="translate('+a+' '+b+')"><animateTransform attributeName="transform" type="translate" values="'+a+' '+b+';'+a+' '+(b-8)+';'+a+' '+b+'" dur="'+(1.6+i*.2)+'s" repeatCount="indefinite"/><circle r="34" fill="#fff891" opacity=".48"/><circle r="26" fill="#fffef3" stroke="#fff" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+q[1]+'</text><use href="#star" x="23" y="-19" class="shine"/></g>')})
+if(q){
+let post=q[5]==='post',order=q[5]==='order'
+if(post){add('items','<g transform="translate(480 350)"><circle r="42" fill="#fff" stroke="#ff4aa1" stroke-width="6"/><text text-anchor="middle" y="15" font-size="44">'+(n===8?'🎧':'💜')+'</text></g>')
+if(carrying>=0)$('line').textContent='Deliver '+q[1]+' to '+(n===8?'🎧':'💜')+' in the centre!'}
+q[4].forEach(([a,b],i)=>{
+if(got.includes(i)||i===carrying)return
+let active=(!order||i===got.length)&&carrying<0
+add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate('+a+' '+b+')"><circle r="35" fill="'+(active?'#fff891':'#cbafe5')+'" opacity=".8"/><circle r="26" fill="#fffef3" stroke="white" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+(n===4?'👩‍🦰':q[1])+'</text>'+(order?'<circle cx="24" cy="-20" r="16" fill="#552079"/><text x="24" y="-13" fill="white" text-anchor="middle" font-size="21">'+(i+1)+'</text>':'<use href="#star" x="23" y="-19" class="shine"/>')+'</g>')})
+}
 try{localStorage.glitterGays1=JSON.stringify([n,got])}catch{}
 }
-$('count').onclick=()=>{if(n===3){n=0;got=[];draw()}}
+$('count').onclick=()=>{if(n===quests.length){n=0;got=[];until=0;draw()}}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
 $('map').onpointerdown=e=>{let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
@@ -63,18 +96,62 @@ function frame(t){
 let step=Math.min(12,(t-last)*.32);last=t
 if(!$('journal').open){
 let dx=+(!!(keys.d||keys.arrowright))-(!!(keys.a||keys.arrowleft)),dy=+(!!(keys.s||keys.arrowdown))-(!!(keys.w||keys.arrowup))
-if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
-let d=Math.hypot(dx,dy),speed=d?Math.min(step,target||d>1.5?d:step)/d:0
+let tapping=!!target;if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
+let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
 x=Math.max(33,Math.min(927,x+dx*speed));y=Math.max(190,Math.min(527,y+dy*speed))
 $('hero').setAttribute('transform','translate('+x+' '+y+')')
 $('bob').setAttribute('transform','translate(0 '+(d?-6*Math.abs(Math.sin(t/85)):2*Math.sin(t/400))+')')
-let q=quests[n],i=q?q[4].findIndex(([a,b],j)=>!got.includes(j)&&Math.hypot(a-x,b-y)<46):-1
-if(i>=0){got.push(i);let done=got.length===q[4].length
-if(done){n++;got=[]}
+let q=quests[n],i=-1
+if(q){
+q[4].forEach((_,j)=>{
+if(got.includes(j)||j===carrying)return
+let [a,b]=position(j,t)
+if(q[5]==='move')$('item'+j).setAttribute('transform','translate('+a+' '+b+')')
+if(Math.hypot(a-x,b-y)<45&&(q[5]!=='order'||j===got.length))i=j})
+if(carrying>=0)i=Math.hypot(x-480,y-350)<55?carrying:-1
+if(i>=0){
+until=0
+if(q[5]==='post'&&carrying<0){target=null;carrying=i;draw();ding(false)}
+else{
+carrying=-1;got.push(i);let done=got.length===q[4].length
+ding(done)
+if(done){n++;got=[];target=null;x=480;y=380}
 draw()
-if(n<3){$('line').textContent=done?'+'+q[2]+' UP! I had my doubts. Several, actually.':['Oh look, he can follow instructions.','That strut deserves its own postcode.','Steady, Beyoncé.','One more, petal.'][got.length-1];until=t+1600}}
-else if(until&&t>until){until=0;if(q)$('line').textContent=q[3]}
+if(n<3){$('line').textContent=done?'+'+q[2]+' UP! I had my doubts. Several, actually.':['Oh look, he can follow instructions.','That strut deserves its own postcode.','Steady, Beyoncé.','One more, petal.'][got.length-1];until=t+1600}
+}}
+else if(until&&t>until){until=0;$('line').textContent=q[3]}
+}
 }
 requestAnimationFrame(frame)}
+const tracks=['Out & About','Heels at Sunset','House of Hoofington','Love Wins']
+let ctx,master,playing=false,timer,next,beat=0
+function synth(note,t,len,vol,wave='triangle',kick=false){
+let o=ctx.createOscillator(),g=ctx.createGain()
+o.type=wave;o.frequency.setValueAtTime(kick?149:440*2**((note-69)/12),t)
+if(kick)o.frequency.exponentialRampToValueAtTime(43,t+.09)
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+len)
+o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.01)}
+function ding(win){if(playing)(win?[72,76,79,84]:[76,81]).forEach((v,i)=>synth(v,ctx.currentTime+i*.085,.33,.12))}
+function sequence(){
+if(!playing)return
+if(next<ctx.currentTime)next=ctx.currentTime+.02
+while(next<ctx.currentTime+.13){
+let k=Math.min(3,Math.floor(n/3)),j=beat%16,b=Math.floor(beat/16)%4,
+r=[[41,43,40,45],[45,41,36,43],[38,45,41,43],[36,43,45,41]][k][b],
+ch=[0,[38,40,45].includes(r)?3:4,7,12,19],
+tick=15/[116,120,126,124][k]
+if(j%4===0)synth(0,next,.32,.35,'sine',true)
+if(j%4===2)synth(108,next,.055,.023,'square')
+if(j%8===4)for(let a of [69,76,82,88])synth(a,next,.085,.023,'sawtooth')
+if([0,3,6,8,10,14].includes(j))synth(r+(j===3||j===10?12:0),next,.29,.22)
+if([2,7,10,14].includes(j))ch.slice(0,3).forEach(v=>synth(r+12+v,next,.32,.052,'sawtooth'))
+let lead=[[0,1,2,4,3,2],[2,3,1,0,2,1],[3,2,4,2,1,0],[0,2,3,4,2,3]][k][[0,3,5,9,12,14].indexOf(j)]
+if(lead!==undefined)synth(r+24+ch[lead],next,.39,.104)
+beat++;next+=tick}}
+$('music').onclick=async()=>{
+if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination)}
+if(playing){playing=false;clearInterval(timer);await ctx.suspend()}
+else{await ctx.resume();playing=true;next=ctx.currentTime+.035;sequence();timer=setInterval(sequence,45)}
+$('music').textContent=playing?'♫ Music on':'♫ Music off';$('music').setAttribute('aria-pressed',playing);scenery()}
 draw();requestAnimationFrame(frame)
 </script></html>
