@@ -2,8 +2,27 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(#ffe2f4,#ddd0ff);color:#43235f;font:bold 17px 'Trebuchet MS',sans-serif;min-height:100vh;display:grid;place-items:center}main{width:min(1050px,96vw);padding:12px 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:bold italic clamp(24px,5vw,48px) Georgia;margin:0;color:#a32888;text-shadow:2px 3px white;letter-spacing:-1px}button,b{font:inherit;color:inherit;border:0;background:white;padding:10px 15px;border-radius:30px;box-shadow:0 4px #c494d6}button{cursor:pointer}button:hover{background:#fff494}svg{display:block;width:100%;border:5px solid white;border-radius:26px;margin:15px 0;box-shadow:0 7px #bf93dc;touch-action:none;cursor:crosshair}footer{background:#fffafd;padding:14px 20px;border-radius:22px;justify-content:flex-start}strong{font-size:1.25em;color:#9a237e}p{margin:5px 0;font-weight:500}small{display:block;text-align:center;margin:13px;font-size:13px}i{font-size:44px}#count{margin-left:auto;white-space:nowrap;background:#ffeb97}dialog{border:5px solid #fff;border-radius:24px;background:#ffedf9;color:inherit;max-width:min(400px,90vw);line-height:1.5}dialog::backdrop{background:#36205380}.shine{animation:shine 1.4s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes shine{to{transform:scale(.25) rotate(70deg);opacity:.45}}@media(max-width:650px){body{font-size:14px}button,b{padding:8px}footer{padding:12px}i{font-size:28px}svg{aspect-ratio:1/1}}
 header{flex-wrap:wrap}.row{flex-wrap:wrap}#music[aria-pressed=true]{background:#542278;color:white}#stage{margin-top:12px;letter-spacing:1px;font-size:13px}dialog{max-height:85vh}#journal p{margin:8px 0}@media(max-width:650px){header{justify-content:center}svg{aspect-ratio:1.35}}
+#panel{margin:14px 0;padding:14px;border-radius:20px;background:#ffffffad;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+main:has(#panel:not([hidden])) #items{opacity:.2}#panel[hidden]{display:none}#panel label{flex:1;font-size:14px}select{display:block;margin-top:6px;background:white;color:#43235f;font:inherit;padding:9px;border:2px solid #cea6ec;border-radius:12px;width:100%;min-width:128px}
+#dark{background:#2a162e;color:#ffcedb;box-shadow:0 4px #a83464}
+.goth{background:radial-gradient(ellipse at top,#461937,#100e1d);color:#ffe6ef}
+.goth h1,.goth strong{color:#ff6689;text-shadow:0 2px #5c102e}
+.goth footer,.goth dialog,.goth #panel,.goth button,.goth b,.goth #count,.goth select{background:#321d38;color:#ffe6ef;border-color:#994764;box-shadow:0 3px #752547}
+.goth #dark,.goth button:hover{background:#a31343}
+.goth #map{border-color:#76324d;box-shadow:0 6px #100a17}
+.goth #glints{opacity:.38}.goth #items circle[fill="#fffef3"]{fill:#ffcfda;stroke:#ff5983}
+.goth #hero{stroke:#211429;filter:drop-shadow(0 0 4px #ffa5d9)}
+.goth #bob>path:first-of-type{stroke:#18101f}
+#dungeon{display:none}.goth #dungeon{display:inline}.goth #set{display:none}
+.flame{transform-box:fill-box;transform-origin:bottom;animation:flick .32s infinite alternate}
+@keyframes flick{to{transform:scale(.88,1.14) skewX(5deg)}}
 </style>
-<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button></div></header><div id=stage></div>
+<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button></div></header><section id=panel hidden>
+<label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option></select></label>
+<label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
+<label>Outfit<select id=look><option>Rainbow tee</option><option>Disco gold</option><option>Pink heart</option><option>Vampire cape</option></select></label>
+<label>Background<select id=bg><option>Follow level</option><option>Meadows</option><option>Sunset</option><option>Nightclub</option><option>Pride party</option></select></label>
+<button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -18,16 +37,38 @@ header{flex-wrap:wrap}.row{flex-wrap:wrap}#music[aria-pressed=true]{background:#
 <path fill="url(#grass)" d="M0 186Q200 145 430 195T960 164V540H0"/>
 <path d="M370 560C250 384 795 460 600 331S240 293 350 177" stroke="#ffdfae" stroke-width="75" fill="none"/>
 <g id=flora></g><use href="#tree" x="66" y="242"/><use href="#tree" x="906" y="258"/><use href="#tree" transform="translate(825 201) scale(.68)"/>
-<g id=set></g><g id=glints></g><g id=items></g>
+<g id=set></g><g id="dungeon">
+<defs>
+<pattern id="stone" width="126" height="68" patternUnits="userSpaceOnUse"><rect width="126" height="68" fill="#21192e"/><path d="M2 2H124V32H2ZM-61 36H61V66H-61ZM65 36H187V66H65Z" fill="#443750" stroke="#594761" stroke-width="2"/></pattern>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#24172e"/><stop offset="1" stop-color="#614056"/></linearGradient>
+<radialGradient id="firelight"><stop stop-color="#fc593d" stop-opacity=".8"/><stop offset="1" stop-color="#c92442" stop-opacity="0"/></radialGradient>
+<g id="gate"><path d="M-63 190V87Q-63 40 0 13Q63 40 63 87V190" stroke="#87718b" stroke-width="12" fill="#100c1c"/><path d="M-36 54V190M-18 40V190M0 25V190M18 40V190M36 54V190M-58 108H58M-58 153H58" stroke="#4e405b" stroke-width="7"/><path d="M-16 84l11 4M16 84L5 88" stroke="#ff2951" stroke-width="5"/></g>
+<g id="torch"><circle r="95" fill="url(#firelight)"/><path d="M0 4V56" stroke="#1e101c" stroke-width="10"/><path d="M-19 0L-9 18H9L19 0Z" fill="#bc8465"/><g class="flame"><path d="M-12 0Q-26-17 3-48Q0-31 13-22Q22-9 11 0Z" fill="#ff5527"/><path d="M-6 0Q-11-7 5-25L8 0Z" fill="#fff390"/></g></g>
+<g id="beast" stroke="#201829" stroke-width="4" fill="#827693" stroke-linejoin="round">
+<path d="M0 12Q-53-78-84-54Q-55-38-72 11Q-44-14-22 34H22Q44-14 72 11Q55-38 84-54Q53-78 0 12Z" fill="#554967"/>
+<path d="M-29 55Q-41-9 0-10Q41-9 29 55Z"/><path d="M-24-14Q-43-23-32-57L-12-34H12L32-57Q43-23 24-14Z"/>
+<path d="M-31-25Q0-42 31-25L22 5Q0 33-22 5Z"/><path d="M-20-17L-6-12M20-17L6-12" stroke="#ff234f" stroke-width="6"/><path d="M-13 0H13L7 12L4 4H-4L-7 12Z" fill="white" stroke-width="2"/>
+<rect x="-54" y="51" width="108" height="17" rx="4"/><ellipse cx="-22" cy="48" rx="15" ry="10"/><ellipse cx="22" cy="48" rx="15" ry="10"/></g>
+<g id="puddle" fill="#a50630"><ellipse rx="88" ry="13"/><ellipse cx="41" cy="-12" rx="36" ry="8"/><ellipse cx="-96" cy="13" rx="13" ry="5"/><path d="M-47-4H8" stroke="#ed3655" stroke-width="3"/></g>
+</defs>
+<rect width="960" height="540" fill="url(#stone)"/><use href="#gate" x="480"/><use href="#gate" x="86"/><use href="#gate" x="874"/>
+<rect y="190" width="960" height="350" fill="url(#floor)"/>
+<path d="M0 225H960M0 273H960M0 338H960M0 420H960M0 522H960M220 190L-120 540M310 190L90 540M410 190L348 540M550 190L612 540M650 190L870 540M740 190L1080 540" stroke="#170d23" opacity=".43" stroke-width="4"/>
+<use href="#beast" x="260" y="109"/><use href="#beast" x="700" y="109"/>
+<use href="#torch" x="375" y="106"/><use href="#torch" x="585" y="106"/>
+<use href="#puddle" x="226" y="387"/><use href="#puddle" x="747" y="257"/><use href="#puddle" x="555" y="504"/>
+<path fill="#ad062e" d="M0 0H960V18Q889 1 852 16V65Q844 83 840 66V23Q827 5 801 12V40Q795 53 791 40V14Q666 4 620 20V57Q611 75 607 56V19Q396 1 333 19V41Q326 56 322 39V16Q184 4 149 21V83Q141 98 136 82V21Q103 6 94 23V51Q87 61 83 50V20L0 30Z"/>
+<ellipse cx="142" ry="7" rx="4" fill="#e11d43"><animate attributeName="cy" values="85;85;204" dur="2s" repeatCount="indefinite"/></ellipse>
+</g><g id=glints></g><g id=items></g>
 <g id=hero stroke="#522e59" stroke-linecap="round" stroke-width="4">
 <ellipse rx="33" ry="8" fill="#356179" opacity=".28" stroke="none"/>
-<g id=bob><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
-<path d="M-15-42L-29-28M15-42L29-28" stroke-width="10" stroke="#b56a51"/>
-<rect x="-19" y="-53" width="38" height="35" rx="10" fill="#753ed4"/>
+<g id=bob><g id=cape></g><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
+<path d="M-15-42L-29-28M15-42L29-28" stroke-width="10" id=arms stroke="#b56a51"/>
+<g id=shirt><rect x="-19" y="-53" width="38" height="35" rx="10" fill="#753ed4"/>
 <path d="M-17-40H17" stroke="#ff507d"/><path d="M-17-36H17" stroke="#ffb343"/><path d="M-17-32H17" stroke="#fff969"/><path d="M-17-28H17" stroke="#49eeac"/><path d="M-15-24H15" stroke="#66cfff"/>
-<rect x="-30" y="-99" width="60" height="53" rx="24" fill="#ce825e"/>
-<path d="M-30-72Q-49-106-19-105Q-14-121 6-111Q33-103 35-116Q45-87 19-84Q-11-83-17-91Z" fill="#fb489c"/>
-<path d="M-14-75v6M14-75v6M-7-61q7 8 15-2" fill="none"/><circle cx="-29" cy="-62" r="5" fill="#ffd647" stroke-width="2"/><text id=crown y="-108" text-anchor="middle" stroke="none" font-size="42"></text></g></g></svg>
+</g><rect id=face x="-30" y="-99" width="60" height="53" rx="24" fill="#ce825e"/>
+<g id=wig><path d="M-30-72Q-49-106-19-105Q-14-121 6-111Q33-103 35-116Q45-87 19-84Q-11-83-17-91Z" fill="#fb489c"/>
+</g><path d="M-14-75v6M14-75v6M-7-61q7 8 15-2" fill="none"/><circle cx="-29" cy="-62" r="5" fill="#ffd647" stroke-width="2"/><text id=crown y="-108" text-anchor="middle" stroke="none" font-size="42"></text></g></g></svg>
 <footer><i>🦄</i><div><strong id=quest></strong><p id=line></p></div><b id=count></b></footer>
 <small>Tap anywhere to strut · Arrow keys or WASD to walk · Collect the glowing items</small>
 <dialog id=journal><strong>Quest journal</strong><div id=list></div><button id=closeBtn>Back to the drama</button></dialog></main>
@@ -56,10 +97,58 @@ const hub=[480,350],venues=['Glitter Meadows','Sunset Boulevard','The Glitter Ho
 function position(i,t){
 let q=quests[n], [a,b]=q[4][i],phase=t*(.0014+n*.00009)+i*2
 return q[5]==='move'?[a+53*Math.sin(phase),b+32*Math.cos(phase)]:[a,b]}
+const normal=quests.map(q=>q.slice()),darkQuests=[
+['Bats out of drag','🦇','Catch five bats. They’re hanging upside down to save on hairspray.'],
+['Bloody Mary','🩸','Collect four drops of blood for the count. He’s on a very specific juice cleanse.'],
+['Crypt couture','💀','Find three skulls. Apparently the gargoyles have been using them as cocktail glasses.'],
+['Stairway to hell','🕯️','Light the candles in number order. We’re summoning a demon with excellent cheekbones.'],
+['Ghosted again','👻','Catch six ghosts. Every single one has read your message.'],
+['Love at first bite','🖤','Bring each black heart to your boyfriend 💜 in the middle. He’s dead romantic.'],
+['Organ failure','🎹','Play the keys in order. The organist has been decomposing since 1642.'],
+['Fang club','🧛','Catch the vampires before sunrise. SPF 50 won’t cut it, babes.'],
+['Graveyard shift','💿','Take each record to the DJ 🎧 in the middle. He’s been dying to play a deep cut.'],
+['Witch, please','🔮','Touch the crystal balls in number order. I see a parking fine in your future.'],
+['Web of lies','🕷️','Catch the spiders. Eight legs each and still no one can walk in heels.'],
+['Till death do us party','🥀','Bring each rose to your boyfriend 💜 in the middle. Forever is a long time when you’re undead.']]
+const controls=['hair','skin','look','bg'],originalHair=$('wig').innerHTML,originalShirt=$('shirt').innerHTML
+let goth=false
+try{
+let saved=JSON.parse(localStorage.glitterStyle1)
+controls.forEach(id=>{if($(id).options[saved[id]])$(id).selectedIndex=saved[id]})
+goth=saved.goth===true
+}catch{}
+function styleGame(){
+let choice=Object.fromEntries(controls.map(id=>[id,$(id).selectedIndex]))
+let {hair,skin,look,bg}=choice
+try{localStorage.glitterStyle1=JSON.stringify({...choice,goth})}catch{}
+document.body.classList.toggle('goth',goth)
+$('dark').setAttribute('aria-pressed',goth)
+$('dark').textContent=goth?'☀ Back to glitter':'🦇 Goth Mode'
+$('bg').disabled=goth
+$('bg').parentElement.firstChild.textContent=goth?'Goth dungeon':'Background'
+document.querySelector('h1').textContent=goth?'Gargoyles & Gays':'Glitter & Gays'
+document.querySelector('footer i').textContent=goth?'🦇':'🦄'
+let tone=['#ce825e','#ffe0cf','#f3b699','#d89a56','#905036','#583126'][skin]
+$('arms').setAttribute('stroke',tone);$('face').setAttribute('fill',tone)
+$('wig').innerHTML=[originalHair,'','<g fill="#47c9fc"><circle cx="-26" cy="-93" r="14"/><circle cx="26" cy="-93" r="14"/><circle cx="-13" cy="-101" r="15"/><circle cx="13" cy="-101" r="15"/><circle cy="-96" r="14"/></g>','<path fill="#261735" d="M-31-66Q-47-123 13-104Q43-106 31-66L20-92Q16-74-12-67L-6-82Z"/>','<path fill="#f9f6ff" d="M-31-79L-40-109L-20-98L-17-119L-4-101L12-119L13-99L34-110L28-81Q-4-93-31-79Z"/>'][hair]
+$('cape').innerHTML=look===3||goth?'<path fill="#9d123f" d="M-41-63H41L23-43L40-9L23-16L0-6L-25-16L-40-9L-23-43Z"/>':''
+$('shirt').innerHTML=look===0?originalShirt:'<rect x="-19" y="-53" width="38" height="35" rx="10" fill="'+['','#e68d05','#fb4a99','#231833'][look]+'"/><text y="-24" stroke="none" fill="white" font-size="24" text-anchor="middle">'+['','✦','♥','☠'][look]+'</text>'
+quests.forEach((q,i)=>{for(let j of [0,1,3])q[j]=goth?darkQuests[i][j===3?2:j]:normal[i][j]})
+until=0;draw();$('hero').setAttribute('transform','translate('+x+' '+y+')')
+}
+function toggleSettings(){
+keys={};target=null;$('panel').hidden=!$('panel').hidden
+$('settings').setAttribute('aria-expanded',!$('panel').hidden)
+}
+$('settings').onclick=$('done').onclick=toggleSettings
+$('dark').onclick=()=>{goth=!goth;styleGame()}
+controls.forEach(id=>$(id).onchange=styleGame)
 function scenery(){
-let k=Math.min(3,Math.floor(n/3))
-$('stage').textContent=(n===12?'FINALE':'LEVEL '+(n+1)+' / 12')+'  ✦  '+venues[k]+(playing?'  •  ♫ '+tracks[k]:'')
+let level=Math.min(3,Math.floor(n/3)),k=goth?level:($('bg').selectedIndex||level+1)-1
+$('map').setAttribute('aria-label',(goth?'Goth dungeon':venues[k])+'. Tap a glowing item to walk to it.')
+$('stage').textContent=(n===12?'FINALE':'LEVEL '+(n+1)+' / 12')+'  ✦  '+(goth?['The Bloody Crypt','Dungeons & Drag','Club Nosferatu','The Last Rave'][level]:venues[k])+(playing?'  •  ♫ '+(goth?'Bats on the Dancefloor':tracks[level]):'')
 $('set').innerHTML=k?'<rect width="960" height="540" fill="'+['','#ff6546','#240251','#9e2784'][k]+'" opacity="'+[0,.28,.69,.36][k]+'"/>':'' 
+if(k===1)add('set','<circle cx="652" cy="105" r="79" fill="#ff9373" opacity=".42"/><circle cx="652" cy="105" r="56" fill="#fff19b"/><path d="M545 104h214M570 128h174M607 148h117" stroke="#ffac87" stroke-width="7" stroke-linecap="round"/>')
 if(k>1){
 for(let i=0;i<8;i++)add('set','<path d="M'+(i*140)+' 0 l-135 540 h270Z" opacity=".14" fill="'+(i%2?'#ff7af9':'#73edff')+'"/>')
 add('set','<path d="M480 0V62" stroke="white" stroke-width="4"/><text x="480" y="123" text-anchor="middle" font-size="80">🪩</text>')}
@@ -68,8 +157,8 @@ if(k===3)for(let i=0;i<10;i++)add('set','<text x="'+(12+i*97)+'" y="52" font-siz
 function draw(){
 scenery()
 let q=quests[n];$('score').textContent='🦄 '+quests.slice(0,n).reduce((v,r)=>v+r[2],0)+' UP'
-$('quest').textContent=q?q[0]+' · +'+q[2]+' UP':'Rainbow Royalty 👑'
-$('line').textContent=q?q[3]:'You saved Pride, secured the coffees and somehow made that shirt work. I’m furious.'
+$('quest').textContent=q?q[0]+' · +'+q[2]+' UP':goth?'Queen of the Damned 👑':'Rainbow Royalty 👑'
+$('line').textContent=q?q[3]:goth?'You’ve put the rave back in grave. Even the gargoyles are gagging.':'You saved Pride, secured the coffees and somehow made that shirt work. I’m furious.'
 $('count').textContent=q?got.length+' / '+q[4].length:'Encore?'
 $('count').style.cursor=q?'default':'pointer'
 $('crown').textContent=n<3?'':'👑'
@@ -81,20 +170,20 @@ if(carrying>=0)$('line').textContent='Deliver '+q[1]+' to '+(n===8?'🎧':'💜'
 q[4].forEach(([a,b],i)=>{
 if(got.includes(i)||i===carrying)return
 let active=(!order||i===got.length)&&carrying<0
-add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate('+a+' '+b+')"><circle r="35" fill="'+(active?'#fff891':'#cbafe5')+'" opacity=".8"/><circle r="26" fill="#fffef3" stroke="white" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+(n===4?'👩‍🦰':q[1])+'</text>'+(order?'<circle cx="24" cy="-20" r="16" fill="#552079"/><text x="24" y="-13" fill="white" text-anchor="middle" font-size="21">'+(i+1)+'</text>':'<use href="#star" x="23" y="-19" class="shine"/>')+'</g>')})
+add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate('+a+' '+b+')"><circle r="35" fill="'+(active?'#fff891':'#cbafe5')+'" opacity=".8"/><circle r="26" fill="#fffef3" stroke="white" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+(n===4&&!goth?'👩‍🦰':q[1])+'</text>'+(order?'<circle cx="24" cy="-20" r="16" fill="#552079"/><text x="24" y="-13" fill="white" text-anchor="middle" font-size="21">'+(i+1)+'</text>':'<use href="#star" x="23" y="-19" class="shine"/>')+'</g>')})
 }
 try{localStorage.glitterGays1=JSON.stringify([n,got])}catch{}
 }
-$('count').onclick=()=>{if(n===quests.length){n=0;got=[];until=0;draw()}}
+$('count').onclick=()=>{if(n===quests.length){n=0;got=[];until=0;x=480;y=380;target=null;draw()}}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
 $('map').onpointerdown=e=>{let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
-onkeydown=e=>{if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
+onkeydown=e=>{if(!$('panel').hidden){if(e.key==='Escape')toggleSettings();return}if($('journal').open)return;if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
 onkeyup=e=>delete keys[e.key.toLowerCase()]
 onblur=()=>keys={}
 function frame(t){
 let step=Math.min(12,(t-last)*.32);last=t
-if(!$('journal').open){
+if(!$('panel').hidden){$('hero').setAttribute('transform','translate(480 390) scale(1.8)')}else if(!$('journal').open){
 let dx=+(!!(keys.d||keys.arrowright))-(!!(keys.a||keys.arrowleft)),dy=+(!!(keys.s||keys.arrowdown))-(!!(keys.w||keys.arrowup))
 let tapping=!!target;if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
 let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
@@ -117,7 +206,7 @@ carrying=-1;got.push(i);let done=got.length===q[4].length
 ding(done)
 if(done){n++;got=[];target=null;x=480;y=380}
 draw()
-if(n<3){$('line').textContent=done?'+'+q[2]+' UP! I had my doubts. Several, actually.':['Oh look, he can follow instructions.','That strut deserves its own postcode.','Steady, Beyoncé.','One more, petal.'][got.length-1];until=t+1600}
+if(n<3&&!goth){$('line').textContent=done?'+'+q[2]+' UP! I had my doubts. Several, actually.':['Oh look, he can follow instructions.','That strut deserves its own postcode.','Steady, Beyoncé.','One more, petal.'][got.length-1];until=t+1600}
 }}
 else if(until&&t>until){until=0;$('line').textContent=q[3]}
 }
@@ -138,20 +227,20 @@ if(next<ctx.currentTime)next=ctx.currentTime+.02
 while(next<ctx.currentTime+.13){
 let k=Math.min(3,Math.floor(n/3)),j=beat%16,b=Math.floor(beat/16)%4,
 r=[[41,43,40,45],[45,41,36,43],[38,45,41,43],[36,43,45,41]][k][b],
-ch=[0,[38,40,45].includes(r)?3:4,7,12,19],
-tick=15/[116,120,126,124][k]
+ch=goth?[0,3,7,10,15]:[0,[38,40,45].includes(r)?3:4,7,12,19],
+tick=goth?15/104:15/[116,120,126,124][k]
 if(j%4===0)synth(0,next,.32,.35,'sine',true)
 if(j%4===2)synth(108,next,.055,.023,'square')
 if(j%8===4)for(let a of [69,76,82,88])synth(a,next,.085,.023,'sawtooth')
 if([0,3,6,8,10,14].includes(j))synth(r+(j===3||j===10?12:0),next,.29,.22)
 if([2,7,10,14].includes(j))ch.slice(0,3).forEach(v=>synth(r+12+v,next,.32,.052,'sawtooth'))
 let lead=[[0,1,2,4,3,2],[2,3,1,0,2,1],[3,2,4,2,1,0],[0,2,3,4,2,3]][k][[0,3,5,9,12,14].indexOf(j)]
-if(lead!==undefined)synth(r+24+ch[lead],next,.39,.104)
+if(lead!==undefined)synth(r+(goth?12:24)+ch[lead],next,goth ? .66 : .39,.104,goth?"sine":"triangle")
 beat++;next+=tick}}
 $('music').onclick=async()=>{
 if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination)}
 if(playing){playing=false;clearInterval(timer);await ctx.suspend()}
 else{await ctx.resume();playing=true;next=ctx.currentTime+.035;sequence();timer=setInterval(sequence,45)}
 $('music').textContent=playing?'♫ Music on':'♫ Music off';$('music').setAttribute('aria-pressed',playing);scenery()}
-draw();requestAnimationFrame(frame)
+styleGame();requestAnimationFrame(frame)
 </script></html>
