@@ -43,14 +43,22 @@ main:has(#panel:not([hidden])) #pack{visibility:hidden}
 #warning{font-size:13px;color:#a4134c;margin-left:12px}
 .goth #warning{color:#ffb2bc}
 #stage{display:inline-block}
+#pause{background:#ffed86;color:#3d194e}
+#pause[aria-pressed=true]{background:#b72078;color:white}
+#coffin,.goth #twister{display:none}.goth #coffin{display:inline}
+#power{filter:drop-shadow(0 0 5px white)}
+#powerText{font-size:14px;font-weight:bold;color:#561c88}
+.goth #powerText{color:#ffe680}
+main:has(#panel:not([hidden])) #power{visibility:hidden}
+@media(max-width:1010px){header{justify-content:center}.row{justify-content:center}}
 </style>
-<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button><button id=full aria-pressed=false>⛶ Fullscreen</button></div></header><section id=panel hidden>
+<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=pause aria-pressed="false" aria-keyshortcuts="P">Ⅱ Pause</button><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button><button id=full aria-pressed=false>⛶ Fullscreen</button></div></header><section id=panel hidden>
 <label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option><option>Pink beehive</option></select></label>
 <label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
 <label>Outfit<select id=look><option>Rainbow tee</option><option>Disco gold</option><option>Pink heart</option><option>Vampire cape</option><option>Drag royalty</option></select></label>
 <label>Background<select id=bg><option>Follow level</option><option>Meadows</option><option>Sunset</option><option>Nightclub</option><option>Pride party</option></select></label>
 <label>Difficulty · per hit<select id=difficulty><option>Easy · −5 UP</option><option selected>Normal · −15 UP</option><option>Hard · −30 UP</option><option>Brutal · −50 UP</option></select></label><label>Soundtrack<select id=song><option>Automatic</option><option>Out &amp; About</option><option>Heels at Sunset</option><option>House of Hoofington</option><option>Love Wins</option><option>Bats on the Dancefloor</option></select></label>
-<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div><span id=warning aria-live="polite"></span>
+<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div><span id=warning aria-live="polite"></span><span id=powerText></span>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -106,7 +114,20 @@ main:has(#panel:not([hidden])) #pack{visibility:hidden}
 <circle cx="17" cy="-16" r="5" fill="#ffdc49"/><path d="M17-19V-13M10-24L23-19M39-12h2"/>
 </g></defs>
 <g id=pack pointer-events="none"><g id="foe0"><ellipse cy="17" rx="31" ry="7" fill="#210828" opacity=".32"/><use class="pony" href="#pony"/><use class="snapper" href="#snapper"/></g><g id="foe1"><ellipse cy="17" rx="31" ry="7" fill="#210828" opacity=".32"/><use class="pony" href="#pony"/><use class="snapper" href="#snapper"/></g><g id="foe2"><ellipse cy="17" rx="31" ry="7" fill="#210828" opacity=".32"/><use class="pony" href="#pony"/><use class="snapper" href="#snapper"/></g></g>
-<g id=trails pointer-events="none"></g><g id=hero stroke="#522e59" stroke-linecap="round" stroke-width="4">
+<g id="power" display="none">
+<ellipse rx="39" ry="13" fill="#ffe15b" opacity=".5" cy="18"/>
+<g id="twister"><g id="ring0"><ellipse rx="36" ry="10" stroke="#fff" stroke-width="11" fill="none"/><ellipse rx="36" ry="10" stroke="#ff296c" stroke-width="8" fill="none"/></g><g id="ring1"><ellipse rx="31" ry="9" stroke="#fff" stroke-width="11" fill="none"/><ellipse rx="31" ry="9" stroke="#ff8224" stroke-width="8" fill="none"/></g><g id="ring2"><ellipse rx="26" ry="8" stroke="#fff" stroke-width="11" fill="none"/><ellipse rx="26" ry="8" stroke="#ffde27" stroke-width="8" fill="none"/></g><g id="ring3"><ellipse rx="21" ry="7" stroke="#fff" stroke-width="11" fill="none"/><ellipse rx="21" ry="7" stroke="#38e997" stroke-width="8" fill="none"/></g><g id="ring4"><ellipse rx="16" ry="6" stroke="#fff" stroke-width="11" fill="none"/><ellipse rx="16" ry="6" stroke="#408aff" stroke-width="8" fill="none"/></g><g id="ring5"><ellipse rx="11" ry="5" stroke="#fff" stroke-width="11" fill="none"/><ellipse rx="11" ry="5" stroke="#b334ed" stroke-width="8" fill="none"/></g></g>
+<g id="coffin"><path d="M-13-47H13L26-26L16 21H-16L-26-26Z" fill="#250f2b" stroke="#ffd065" stroke-width="4"/><path d="M-10-41H10L20-24L12 15H-12L-20-24Z" fill="#92093b" stroke="#ff659c" stroke-width="2"/><path d="M0-32V4M-11-20H11" stroke="#ffeb95" stroke-width="6"/></g>
+<use href="#star" x="31" y="-39" class="shine"/></g>
+<g id=trails pointer-events="none"></g><g id="shield" display="none"><ellipse rx="48" ry="16" stroke="url(#prism)" stroke-width="7" fill="#fff" fill-opacity=".36"/></g>
+<g id="showtime" display="none" text-anchor="middle" fill="white">
+<rect width="960" height="540" fill="#160729" opacity=".89"/>
+<g id="beams"><path d="M164 0L319 445H585Z" fill="#ff43b4" opacity=".38"/><path d="M796 0L641 445H375Z" fill="#50deff" opacity=".38"/></g>
+<ellipse cx="480" cy="438" rx="191" ry="27" fill="#ff9be8" opacity=".52"/>
+<g transform="translate(148 190) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(201 360) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(254 259) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(812 190) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(759 360) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(706 259) scale(2)"><use href="#star" class="shine"/></g>
+<text x="480" y="49" font-size="28" letter-spacing="6">PAUSED</text>
+<text x="480" y="507" font-size="24">Tap to resume · Or let her finish the number</text></g>
+<g id=hero stroke="#522e59" stroke-linecap="round" stroke-width="4">
 <g id=classic><ellipse rx="33" ry="8" fill="#356179" opacity=".28" stroke="none"/>
 <g id=bob><g id=cape></g><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
 <path d="M-15-42L-29-28M15-42L29-28" stroke-width="10" id=arms stroke="#b56a51"/>
@@ -175,7 +196,7 @@ main:has(#panel:not([hidden])) #pack{visibility:hidden}
 <use href="#star" class="shine" x="-18" y="-63" stroke="none"/><use href="#star" class="shine" x="30" y="-22" stroke="none"/>
 </g></g></g></g></svg>
 <footer><i>🦄</i><div><strong id=quest></strong><p id=line></p></div><b id=count></b></footer>
-<small>Tap anywhere to strut · Arrow keys or WASD to walk · Collect the glowing items</small>
+<small>Tap anywhere to strut · Arrow keys or WASD to walk · P to pause · Catch the tornado or coffin for speed and bite protection</small>
 <dialog id=journal><strong>Quest journal</strong><div id=list></div><button id=closeBtn>Back to the drama</button></dialog></main>
 <script>
 const $=id=>document.getElementById(id),quests=[
@@ -280,6 +301,7 @@ until=0;draw();$('hero').setAttribute('transform','translate('+x+' '+y+')')
 }
 function toggleSettings(){
 keys={};target=null;$('panel').hidden=!$('panel').hidden
+$('showtime').setAttribute('display',paused&&$('panel').hidden?'inline':'none')
 $('settings').setAttribute('aria-expanded',!$('panel').hidden)
 }
 $('settings').onclick=$('done').onclick=toggleSettings
@@ -305,7 +327,42 @@ $('score').textContent='🦄 '+points()+' UP'
 $('score').setAttribute('class',flash>0?'hurt':'')
 $('warning').textContent=n===quests.length?'Total lost · '+losses+' UP':flash>0?(damage?'Chomp! −'+damage+' UP':'Nothing to steal, darling!'):'Dodge the '+(goth?'crocs':'unicorns')+' · −'+penalty()+' UP per hit'
 }
+let paused=false,clock=0,bonus=null,boost=0,delay=5+Math.random()*4
+function updatePower(){
+$('power').setAttribute('display',bonus?'inline':'none')
+$('shield').setAttribute('display',boost?'inline':'none')
+$('powerText').textContent=boost?' ⚡ Speed + bite shield · '+Math.ceil(boost)+'s':bonus?(goth?' ⚡ Grab the coffin!':' ⚡ Catch the tornado!'):''
+}
+function powerTick(dt,t){
+let old=Math.ceil(boost)
+boost=Math.max(0,boost-dt)
+if(old!==Math.ceil(boost))updatePower()
+if(!bonus&&!boost&&(delay-=dt)<=0){
+for(let i=0;i<60;i++){
+let a=70+Math.random()*820,b=235+Math.random()*248
+if(Math.hypot(x-a,y-b)<150||Math.hypot(480-a,350-b)<90)continue
+if(quests[n][4].some((_,j)=>{let [u,v]=position(j,t);return !got.includes(j)&&Math.hypot(u-a,v-b)<94}))continue
+bonus={a,b,life:7};updatePower();break
+}
+if(!bonus)delay=.5
+}
+if(bonus){
+let {a,b}=bonus,phase=reduced?0:t/140
+$('power').setAttribute('transform','translate('+a+' '+(b+4*Math.sin(phase))+')')
+$('coffin').setAttribute('transform','rotate('+12*Math.sin(phase)+')')
+for(let i=0;i<6;i++)$('ring'+i).setAttribute('transform','translate('+(Math.sin(phase-i*.7)*(i+3))+' '+(i*10-35)+') rotate('+(9*Math.cos(phase-i*.5))+')')
+if(Math.hypot(x-a,y-b)<50){
+boost=6;bonus=null;delay=10+Math.random()*9;flash=0;scoreboard()
+if(!reduced){glitz(t,true);pose=t+520}
+ding(true);updatePower()
+}else if((bonus.life-=dt)<=0){bonus=null;delay=6+Math.random()*7;updatePower()}
+}
+if(boost)$('shield').setAttribute('transform','translate('+x+' '+y+')')
+}
 function spawnPack(){
+if(n===quests.length||n===0&&currentRoom===quests.length){boost=0;delay=5+Math.random()*4}
+if(bonus){bonus=null;delay=2+Math.random()*4}
+updatePower()
 currentRoom=n;flash=0;grace=1.6
 foes=[]
 for(let j=0;j<3;j++){
@@ -335,7 +392,7 @@ let dist=Math.hypot((x-f.a)*.88,y-29-f.b)
 if(dist>65)f.contact=false
 if(dist<47&&!f.contact){
 f.contact=true
-if(!grace){
+if(!grace&&!boost){
 damage=Math.min(points(),penalty());losses+=damage
 grace=2;flash=1.25;scoreboard();saveRun()
 if(playing){synth(48,ctx.currentTime,.2,.14);synth(38,ctx.currentTime+.12,.31,.14)}
@@ -369,11 +426,11 @@ add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate
 }
 saveRun()
 }
-$('count').onclick=()=>{if(n===quests.length){n=0;losses=0;got=[];scatter();until=0;x=480;y=380;target=null;draw()}}
+$('count').onclick=()=>{if(!paused&&n===quests.length){n=0;losses=0;got=[];scatter();until=0;x=480;y=380;target=null;draw()}}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
-$('map').onpointerdown=e=>{let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
-onkeydown=e=>{if(!$('panel').hidden){if(e.key==='Escape')toggleSettings();return}if($('journal').open)return;if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
+$('map').onpointerdown=e=>{if(paused){togglePause();return}if(!$('panel').hidden)return;let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
+onkeydown=e=>{if(!$('panel').hidden){if(e.key==='Escape')toggleSettings();return}if($('journal').open)return;if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!e.repeat)togglePause();return}if(paused)return;if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
 onkeyup=e=>delete keys[e.key.toLowerCase()]
 onblur=()=>keys={}
 let pose=0,lastStar=0,particles=[]
@@ -407,8 +464,45 @@ let f=(t-start)/480
 return '<path transform="translate('+(a+u*f)+' '+(b+v*f)+') rotate('+(120*f)+') scale('+(1-f)+')" fill="'+c+'" d="M0-12L3-3L10 0L3 3L0 12L-3 3L-10 0L-3-3Z"/>'
 }).join('')}
 }
-function frame(t){
-let step=Math.min(12,(t-last)*.32);last=t
+function togglePause(){
+if(!$('panel').hidden)toggleSettings()
+paused=!paused;keys={}
+$('pause').textContent=paused?'▶ Resume':'Ⅱ Pause'
+$('pause').setAttribute('aria-pressed',paused)
+$('showtime').setAttribute('display',paused?'inline':'none')
+$('hero').setAttribute('opacity',1)
+if(!paused){
+$('hero').setAttribute('transform','translate('+x+' '+y+')')
+$('arms').setAttribute('transform','translate(0 0)')
+}
+}
+$('pause').onclick=togglePause
+function dance(now){
+let phase=reduced?0:now*Math.PI/490,s=Math.sin(phase),bob=Math.abs(Math.sin(phase*2)),kick=Math.cos(phase)
+let scale=diva?1.87:2.28
+$('hero').setAttribute('transform','translate('+(480+52*s)+' '+(438-17*bob)+') rotate('+(s*8)+') scale('+scale+')')
+$('beams').setAttribute('transform','rotate('+(-8*s)+' 480 430)')
+function swing(id,deg,a,b){$(id).setAttribute('transform','rotate('+deg+' '+a+' '+b+')')}
+swing('bust',-16*s,0,-45);swing('boa',20*kick,0,-52)
+swing('divaHead',17*kick,0,-90)
+swing('leather',-15*s,0,-45);swing('bruiser',18*kick,0,-106)
+for(let i=0;i<2;i++){
+let side=i?1:-1,hand=side*s
+swing(i?'armR':'armL',-49+hand*59-12*bob,17,-67)
+swing('flex'+i,-87+hand*80,29,-86)
+let lift=reduced?0:Math.max(0,kick*side)
+swing('boot'+i,-60*lift,8,-43)
+swing(i?'legR':'legL',-side*55*lift,0,-41)
+}
+swing('bob',-15*s,0,-50)
+swing('arms',30*kick,0,-42)
+}
+function frame(now){
+let delta=Math.min(37.5,Math.max(0,now-last));last=now
+if(document.hidden){requestAnimationFrame(frame);return}
+if(paused&&$('panel').hidden){dance(now);requestAnimationFrame(frame);return}
+if($('panel').hidden&&!$('journal').open)clock+=delta
+let t=clock,step=delta*.32*(boost>0?1.65:1)
 if(!$('panel').hidden){perform(t,false,0);$('hero').setAttribute('transform','translate(480 450) scale(2.15)')}else if(!$('journal').open){
 let dx=+(!!(keys.d||keys.arrowright))-(!!(keys.a||keys.arrowleft)),dy=+(!!(keys.s||keys.arrowdown))-(!!(keys.w||keys.arrowup))
 let tapping=!!target;if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
@@ -416,7 +510,7 @@ let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
 x=Math.max(diva?55:33,Math.min(diva?905:927,x+dx*speed));y=Math.max(190,Math.min(527,y+dy*speed))
 $('hero').setAttribute('transform','translate('+x+' '+y+')')
 perform(t,d,dx);$('bob').setAttribute('transform','translate(0 '+(d?-6*Math.abs(Math.sin(t/85)):2*Math.sin(t/400))+')')
-if(quests[n]&&!document.hidden)roam(step/320)
+if(quests[n]){powerTick(delta/1000,t);roam(delta/1000)}
 let q=quests[n],i=-1
 if(q){
 q[4].forEach((_,j)=>{
