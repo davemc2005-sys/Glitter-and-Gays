@@ -35,14 +35,22 @@ html.wide footer p{margin:0}
 html.wide #stage{text-align:center}
 }
 @media(max-width:850px){header,.row{justify-content:center}.row{gap:8px}.row button,.row b{font-size:13px;padding:8px 10px}}
+.snapper,.goth .pony,.goth #stride,#biker{display:none}
+.goth .snapper,.goth #biker{display:inline}
+#pack{filter:drop-shadow(0 1px 2px #40143377)}
+main:has(#panel:not([hidden])) #pack{visibility:hidden}
+#score.hurt{background:#a5073e;color:white}
+#warning{font-size:13px;color:#a4134c;margin-left:12px}
+.goth #warning{color:#ffb2bc}
+#stage{display:inline-block}
 </style>
 <main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button><button id=full aria-pressed=false>⛶ Fullscreen</button></div></header><section id=panel hidden>
 <label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option><option>Pink beehive</option></select></label>
 <label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
 <label>Outfit<select id=look><option>Rainbow tee</option><option>Disco gold</option><option>Pink heart</option><option>Vampire cape</option><option>Drag royalty</option></select></label>
 <label>Background<select id=bg><option>Follow level</option><option>Meadows</option><option>Sunset</option><option>Nightclub</option><option>Pride party</option></select></label>
-<label>Soundtrack<select id=song><option>Automatic</option><option>Out &amp; About</option><option>Heels at Sunset</option><option>House of Hoofington</option><option>Love Wins</option><option>Bats on the Dancefloor</option></select></label>
-<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div>
+<label>Difficulty · per hit<select id=difficulty><option>Easy · −5 UP</option><option selected>Normal · −15 UP</option><option>Hard · −30 UP</option><option>Brutal · −50 UP</option></select></label><label>Soundtrack<select id=song><option>Automatic</option><option>Out &amp; About</option><option>Heels at Sunset</option><option>House of Hoofington</option><option>Love Wins</option><option>Bats on the Dancefloor</option></select></label>
+<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div><span id=warning aria-live="polite"></span>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -80,6 +88,24 @@ html.wide #stage{text-align:center}
 <path fill="#ad062e" d="M0 0H960V18Q889 1 852 16V65Q844 83 840 66V23Q827 5 801 12V40Q795 53 791 40V14Q666 4 620 20V57Q611 75 607 56V19Q396 1 333 19V41Q326 56 322 39V16Q184 4 149 21V83Q141 98 136 82V21Q103 6 94 23V51Q87 61 83 50V20L0 30Z"/>
 <ellipse cx="142" ry="7" rx="4" fill="#e11d43"><animate attributeName="cy" values="85;85;204" dur="2s" repeatCount="indefinite"/></ellipse>
 </g><g id=glints></g><g id=items></g>
+<defs>
+<g id="pony" stroke="#50235c" stroke-width="2.7" stroke-linejoin="round" fill="#fff5ff">
+<path fill="url(#prism)" d="M-16-6Q-38-32-44 11Q-34 2-30 14Q-27 0-16 4Z"/>
+<path d="M-16 4L-20 20H-11L-6 8M7 6L11 20H20L16 1"/>
+<ellipse rx="23" ry="14"/><path fill="url(#prism)" d="M0-3L-7-10L3-14L-5-18Q3-37 22-27L10-4Z"/>
+<path d="M9-3L12-32L21-26Q31-28 33-15L41-11Q45 2 31 2L21-2"/>
+<path fill="#ffe578" d="M22-25L36-42L30-21Z"/>
+<circle cx="26" cy="-13" r="3" fill="#522555"/><path d="M19-20L29-16M33-5h2M-18 17h6M11 17h7" stroke-linecap="round"/>
+<path fill="#ff37a8" stroke="none" d="M-7 7Q-21-4-12-6Q-9-7-7-3Q-1-11 1-4Q2 0-7 7"/>
+</g>
+<g id="snapper" stroke="#151c29" stroke-width="2.6" stroke-linejoin="round" fill="#78c44c">
+<path d="M-19 4Q-42 7-47-15Q-31-4-19-12L-16-21L-7-14L0-23L7-14L15-18L17-7Q27 10 3 13H-13Z"/>
+<path d="M-15 3L-22 16H-7L-6 12M8 5L6 17H20L16 13"/>
+<path fill="#a0ee64" d="M6 3L7-16Q11-34 24-20L28-14L41-17Q50-16 44-5L19-2L43 6Q43 15 27 13L8 9"/>
+<path d="M19-3L43-6L40 6Z" fill="#aa183a"/><path fill="white" stroke-width="1" d="M23-3L28 2L30-4L35 1L39-5M30 2L34-2L36 5"/>
+<circle cx="17" cy="-16" r="5" fill="#ffdc49"/><path d="M17-19V-13M10-24L23-19M39-12h2"/>
+</g></defs>
+<g id=pack pointer-events="none"><g id="foe0"><ellipse cy="17" rx="31" ry="7" fill="#210828" opacity=".32"/><use class="pony" href="#pony"/><use class="snapper" href="#snapper"/></g><g id="foe1"><ellipse cy="17" rx="31" ry="7" fill="#210828" opacity=".32"/><use class="pony" href="#pony"/><use class="snapper" href="#snapper"/></g><g id="foe2"><ellipse cy="17" rx="31" ry="7" fill="#210828" opacity=".32"/><use class="pony" href="#pony"/><use class="snapper" href="#snapper"/></g></g>
 <g id=trails pointer-events="none"></g><g id=hero stroke="#522e59" stroke-linecap="round" stroke-width="4">
 <g id=classic><ellipse rx="33" ry="8" fill="#356179" opacity=".28" stroke="none"/>
 <g id=bob><g id=cape></g><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
@@ -106,6 +132,31 @@ html.wide #stage{text-align:center}
 </defs>
 <g id="showgirl" stroke="#511433" fill="var(--skin)" stroke-width="2.4" stroke-linejoin="round">
 <ellipse rx="37" ry="6" fill="#30133f" opacity=".28" stroke="none"/>
+<g id="biker" stroke="#160f22" stroke-width="3">
+<g transform="scale(-1 1)"><g id="boot0"><path fill="#323342" d="M0-47H21L18-14H3Z"/><path fill="#12101d" d="M3-26H20L21-13Q35-10 30 0H3Z"/><path stroke="#bab6d1" d="M6-20H18M6-14H18M5-4H29"/></g></g><g transform="scale(1 1)"><g id="boot1"><path fill="#323342" d="M0-47H21L18-14H3Z"/><path fill="#12101d" d="M3-26H20L21-13Q35-10 30 0H3Z"/><path stroke="#bab6d1" d="M6-20H18M6-14H18M5-4H29"/></g></g>
+<g id="leather">
+<g transform="scale(-1 1)"><g id="flex0"><path d="M18-93Q44-100 44-72Q58-63 47-46Q49-31 35-34Q24-38 30-50L22-66Z"/>
+<path fill="#191624" d="M28-56L49-50L46-40L27-46Z"/><path stroke="#f6d492" d="M32-50L43-47"/>
+<path d="M35-64Q22-76 30-78L35-74Q42-81 42-73Z" fill="#da1451" stroke-width="1.6"/></g></g><g transform="scale(1 1)"><g id="flex1"><path d="M18-93Q44-100 44-72Q58-63 47-46Q49-31 35-34Q24-38 30-50L22-66Z"/>
+<path fill="#191624" d="M28-56L49-50L46-40L27-46Z"/><path stroke="#f6d492" d="M32-50L43-47"/>
+<path d="M35-64Q22-76 30-78L35-74Q42-81 42-73Z" fill="#da1451" stroke-width="1.6"/></g></g>
+<path d="M-34-92L-12-101H12L34-92L22-37H-22Z" fill="#171522"/>
+<path fill="var(--skin)" d="M-17-97L0-58L17-97Z"/><path fill="#4c4759" d="M-32-94L-14-102L0-55L-27-77L-20-82ZM32-94L14-102L0-55L27-77L20-82Z"/>
+<path d="M-11-89Q0-62 11-89M0-72V-64" stroke="#ddd8fa" fill="none"/>
+<path stroke="#9894ac" d="M-22-47H22"/><rect x="-8" y="-52" width="16" height="11" rx="2" fill="#f9cd6c"/>
+<path stroke="#ff3264" d="M10-64L22-68"/>
+<g id="bruiser">
+<rect x="-28" y="-140" width="56" height="48" rx="15"/>
+<path fill="#352133" d="M-28-118L-16-103Q0-110 16-103L28-118L25-97L11-86H-11L-25-97Z"/>
+<path d="M-11-100Q0-96 11-102" stroke="#fff2db" fill="none"/>
+<path fill="#141225" d="M-28-122H-3Q-5-100-23-110ZM28-122H3Q5-100 23-110ZM-4-119H4"/>
+<path stroke="#a9eaff" d="M-21-114L-16-119M14-114L19-119"/>
+<path d="M-29-132Q-49-153-12-159L21-155Q44-147 28-130Z" fill="#242231"/>
+<path d="M-28-135H28Q29-119 0-125Q-29-119-28-135Z" fill="#0d0a16"/>
+<path stroke="#b3afc8" d="M-27-138H27"/><use href="#gem" y="-144"/>
+<circle cx="-29" cy="-107" r="4" fill="#f3ce61"/>
+<text id="bikerCrown" text-anchor="middle" y="-151" stroke="none" font-size="28"></text>
+</g></g></g>
 <g id="stride"><g id="boa"><g transform="scale(-1 1)"><use href="#plume" transform="translate(31 -62) rotate(35) scale(1)"/><use href="#plume" transform="translate(33 -52) rotate(46) scale(0.85)"/><use href="#plume" transform="translate(35 -42) rotate(57) scale(1)"/><use href="#plume" transform="translate(37 -32) rotate(68) scale(0.85)"/><use href="#plume" transform="translate(39 -22) rotate(79) scale(1)"/><use href="#plume" transform="translate(41 -12) rotate(90) scale(0.85)"/></g><g transform="scale(1 1)"><use href="#plume" transform="translate(31 -62) rotate(35) scale(1)"/><use href="#plume" transform="translate(33 -52) rotate(46) scale(0.85)"/><use href="#plume" transform="translate(35 -42) rotate(57) scale(1)"/><use href="#plume" transform="translate(37 -32) rotate(68) scale(0.85)"/><use href="#plume" transform="translate(39 -22) rotate(79) scale(1)"/><use href="#plume" transform="translate(41 -12) rotate(90) scale(0.85)"/></g></g>
 <g id="legL"><path d="M-15-43L-7-11H3L2-41Z"/><use href="#shoe" transform="translate(-3 0) scale(-1 1)"/></g>
 <g id="legR"><path d="M-1-44L9-12H18L15-43Z"/><use href="#shoe" x="13"/></g>
@@ -140,8 +191,8 @@ const $=id=>document.getElementById(id),quests=[
 ['Parade logistics','🏳️‍🌈',325,'Plant the flags in numerical order. The council wanted a spreadsheet. We gave them choreography.',[[107,399],[285,238],[655,459],[842,259],[827,456],[453,260],[284,460]],'order'],
 ['Float malfunction','🎈',350,'Catch the balloons before the entire float becomes an international flight.',[[122,250],[131,441],[298,332],[403,461],[512,244],[641,391],[804,241],[853,467]],'move'],
 ['The last dance','🌹',500,'Bring all six roses to your boyfriend 💜, one by one. You’ve got two hands but one is for posing.',[[106,265],[294,436],[510,238],[850,283],[670,461],[127,462]],'post']]
-let layout=null,n=0,got=[],x=480,y=380,target=null,keys={},last=0,remark='',until=0
-try{[n,got,layout]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
+let losses=0,layout=null,n=0,got=[],x=480,y=380,target=null,keys={},last=0,remark='',until=0
+try{[n,got,layout,losses=0]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
 function add(id,s){$(id).insertAdjacentHTML('beforeend',s)}
 ;['#ff6597','#ffa54e','#ffe875','#65e99e','#52bbff','#b187ff'].forEach((c,i)=>add('rain','<circle cx="350" cy="241" r="'+(225-i*15)+'" fill="none" stroke="'+c+'" stroke-width="16"/>'))
 for(let j=0;j<140;j++){let a=Math.random()*960,b=213+Math.random()*327;add('flora','<g transform="translate('+a+' '+b+')"><path d="M-4-5L0 0L5-7" stroke="#53bd89" stroke-width="3" fill="none"/>'+(j%3?'':'<text font-size="16" fill="'+(j%2?'white':'#ff6896')+'">✿</text>')+'</g>')}
@@ -174,7 +225,7 @@ for(let i=points.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[points
 q[4]=points.slice(0,q[4].length)
 }
 scatter(layout)
-$('shuffle').onclick=()=>{if(quests[n]){scatter();target=null;x=480;y=380;until=0;draw();toggleSettings()}}
+$('shuffle').onclick=()=>{if(quests[n]){spawnPack();scatter();target=null;x=480;y=380;until=0;draw();toggleSettings()}}
 function position(i,t){
 let q=quests[n], [a,b]=q[4][i],phase=t*(.0014+n*.00009)+i*2
 return q[5]==='move'?[a+53*Math.sin(phase),b+32*Math.cos(phase)]:[a,b]}
@@ -191,7 +242,7 @@ const normal=quests.map(q=>q.slice()),darkQuests=[
 ['Witch, please','🔮','Touch the crystal balls in number order. I see a parking fine in your future.'],
 ['Web of lies','🕷️','Catch the spiders. Eight legs each and still no one can walk in heels.'],
 ['Till death do us party','🥀','Bring each rose to your boyfriend 💜 in the middle. Forever is a long time when you’re undead.']]
-const controls=['hair','skin','look','bg','song'],originalHair=$('wig').innerHTML,originalShirt=$('shirt').innerHTML
+const controls=['hair','skin','look','bg','song','difficulty'],originalHair=$('wig').innerHTML,originalShirt=$('shirt').innerHTML
 let goth=false,diva=false
 $('hair').selectedIndex=5;$('look').selectedIndex=4
 try{
@@ -216,6 +267,8 @@ $('wig').innerHTML=[originalHair,'','<g fill="#47c9fc"><circle cx="-26" cy="-93"
 $('cape').innerHTML=look===3||goth?'<path fill="#9d123f" d="M-41-63H41L23-43L40-9L23-16L0-6L-25-16L-40-9L-23-43Z"/>':''
 $('shirt').innerHTML=(look===0||look===4)?originalShirt:'<rect x="-19" y="-53" width="38" height="35" rx="10" fill="'+['','#e68d05','#fb4a99','#231833'][look]+'"/><text y="-24" stroke="none" fill="white" font-size="24" text-anchor="middle">'+['','✦','♥','☠'][look]+'</text>'
 diva=look===4
+$('hair').disabled=goth&&diva
+$('hair').parentElement.firstChild.textContent=goth&&diva?'Biker cap':'Hair'
 $('classic').setAttribute('display',diva?'none':'inline')
 $('showgirl').setAttribute('display',diva?'inline':'none')
 $('showgirl').setAttribute('style','--skin:'+tone)
@@ -243,14 +296,67 @@ for(let i=0;i<8;i++)add('set','<path d="M'+(i*140)+' 0 l-135 540 h270Z" opacity=
 add('set','<path d="M480 0V62" stroke="white" stroke-width="4"/><text x="480" y="123" text-anchor="middle" font-size="80">🪩</text>')}
 if(k===3)for(let i=0;i<10;i++)add('set','<text x="'+(12+i*97)+'" y="52" font-size="43">🏳️‍🌈</text>')
 }
+let foes=[],currentRoom=-1,grace=0,flash=0,damage=0
+function saveRun(){try{localStorage.glitterGays1=JSON.stringify([n,got,quests[n]?.[4]||null,losses])}catch{}}
+function points(){return Math.max(0,quests.slice(0,n).reduce((v,r)=>v+r[2],0)-losses)}
+function penalty(){return [5,15,30,50][$('difficulty').selectedIndex]||15}
+function scoreboard(){
+$('score').textContent='🦄 '+points()+' UP'
+$('score').setAttribute('class',flash>0?'hurt':'')
+$('warning').textContent=n===quests.length?'Total lost · '+losses+' UP':flash>0?(damage?'Chomp! −'+damage+' UP':'Nothing to steal, darling!'):'Dodge the '+(goth?'crocs':'unicorns')+' · −'+penalty()+' UP per hit'
+}
+function spawnPack(){
+currentRoom=n;flash=0;grace=1.6
+foes=[]
+for(let j=0;j<3;j++){
+let visible=n<quests.length&&(j<2||n>=6)
+$('foe'+j).setAttribute('display',visible?'inline':'none')
+if(visible)foes.push({a:[89,871,480][j],b:[245,455,215][j],u:0,v:0,wait:j*.4,contact:false,hunt:false})
+}
+$('hero').setAttribute('opacity',1)
+}
+function roam(dt){
+grace=Math.max(0,grace-dt)
+if(flash>0){flash=Math.max(0,flash-dt);if(!flash)scoreboard()}
+for(let [j,f] of foes.entries()){
+f.wait-=dt
+if(f.wait<=0){
+f.hunt=!f.hunt
+let angle=Math.atan2(y-30-f.b,x-f.a)
+if(!f.hunt)angle=Math.atan2(214+Math.random()*284-f.b,70+Math.random()*820-f.a)
+let speed=(f.hunt?98:66)+n*3
+f.u=Math.cos(angle)*speed;f.v=Math.sin(angle)*speed
+f.wait=f.hunt?1.25:1.8+Math.random()*1.6
+}
+f.a+=f.u*dt;f.b+=f.v*dt
+if(f.a<53||f.a>907){f.u=-f.u;f.a=Math.max(53,Math.min(907,f.a))}
+if(f.b<197||f.b>507){f.v=-f.v;f.b=Math.max(197,Math.min(507,f.b))}
+let dist=Math.hypot((x-f.a)*.88,y-29-f.b)
+if(dist>65)f.contact=false
+if(dist<47&&!f.contact){
+f.contact=true
+if(!grace){
+damage=Math.min(points(),penalty());losses+=damage
+grace=2;flash=1.25;scoreboard();saveRun()
+if(playing){synth(48,ctx.currentTime,.2,.14);synth(38,ctx.currentTime+.12,.31,.14)}
+}
+let angle=Math.atan2(f.b-y+29,f.a-x)
+f.u=Math.cos(angle)*164;f.v=Math.sin(angle)*164;f.wait=.85;f.hunt=true
+}
+$('foe'+j).setAttribute('transform','translate('+f.a+' '+(f.b+(reduced?0:3*Math.sin(f.a/12+f.b/17)))+') scale('+(f.u<0?-1:1)+' 1)')
+}
+$('hero').setAttribute('opacity',grace>0&&grace<2&&flash>0 ? .68 : 1)
+}
 function draw(){
+if(currentRoom!==n)spawnPack()
+
 scenery()
-let q=quests[n];$('shuffle').disabled=!q;$('score').textContent='🦄 '+quests.slice(0,n).reduce((v,r)=>v+r[2],0)+' UP'
+let q=quests[n];$('shuffle').disabled=!q;scoreboard()
 $('quest').textContent=q?q[0]+' · +'+q[2]+' UP':goth?'Queen of the Damned 👑':'Rainbow Royalty 👑'
 $('line').textContent=q?q[3]:goth?'You’ve put the rave back in grave. Even the gargoyles are gagging.':'You saved Pride, secured the coffees and somehow made that shirt work. I’m furious.'
 $('count').textContent=q?got.length+' / '+q[4].length:'Encore?'
 $('count').style.cursor=q?'default':'pointer'
-$('divaCrown').textContent=$('crown').textContent=n<3?'':'👑'
+$('bikerCrown').textContent=$('divaCrown').textContent=$('crown').textContent=n<3?'':'👑'
 $('items').innerHTML=''
 if(q){
 let post=q[5]==='post',order=q[5]==='order'
@@ -261,9 +367,9 @@ if(got.includes(i)||i===carrying)return
 let active=(!order||i===got.length)&&carrying<0
 add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate('+a+' '+b+')"><circle r="35" fill="'+(active?'#fff891':'#cbafe5')+'" opacity=".8"/><circle r="26" fill="#fffef3" stroke="white" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+(n===4&&!goth?'👩‍🦰':q[1])+'</text>'+(order?'<circle cx="24" cy="-20" r="16" fill="#552079"/><text x="24" y="-13" fill="white" text-anchor="middle" font-size="21">'+(i+1)+'</text>':'<use href="#star" x="23" y="-19" class="shine"/>')+'</g>')})
 }
-try{localStorage.glitterGays1=JSON.stringify([n,got,quests[n]?.[4]||null])}catch{}
+saveRun()
 }
-$('count').onclick=()=>{if(n===quests.length){n=0;got=[];scatter();until=0;x=480;y=380;target=null;draw()}}
+$('count').onclick=()=>{if(n===quests.length){n=0;losses=0;got=[];scatter();until=0;x=480;y=380;target=null;draw()}}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
 $('map').onpointerdown=e=>{let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
@@ -280,6 +386,12 @@ particles.push([t,x,y-(burst?58:14),Math.cos(a)*r,Math.sin(a)*r-22,['#ff2788','#
 function perform(t,move,dx){
 let win=Math.max(0,(pose-t)/520),wave=Math.sin(win*Math.PI),s=reduced?0:move?Math.sin(t/84):Math.sin(t/300)*.22
 function turn(id,a,x,y){$(id).setAttribute('transform','rotate('+a+' '+x+' '+y+')')}
+turn('flex0',14*s-48*wave,29,-86)
+turn('flex1',-14*s-48*wave,29,-86)
+turn('bruiser',5*s,0,-109)
+turn('leather',3*s,0,-46)
+turn('boot0',17*s,8,-43);turn('boot1',-17*s,8,-43)
+$('biker').setAttribute('transform','translate(0 '+(-Math.abs(s)*4-wave*10)+')')
 turn('armL',-10+18*s-42*wave,17,-67)
 turn('armR',3-22*s-56*wave,17,-67)
 turn('divaHead',6*s+12*wave,0,-94)
@@ -304,6 +416,7 @@ let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
 x=Math.max(diva?55:33,Math.min(diva?905:927,x+dx*speed));y=Math.max(190,Math.min(527,y+dy*speed))
 $('hero').setAttribute('transform','translate('+x+' '+y+')')
 perform(t,d,dx);$('bob').setAttribute('transform','translate(0 '+(d?-6*Math.abs(Math.sin(t/85)):2*Math.sin(t/400))+')')
+if(quests[n]&&!document.hidden)roam(step/320)
 let q=quests[n],i=-1
 if(q){
 q[4].forEach((_,j)=>{
