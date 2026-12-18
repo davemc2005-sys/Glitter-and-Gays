@@ -1,64 +1,127 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Glitter & Gays</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(#ffe2f4,#ddd0ff);color:#43235f;font:bold 17px 'Trebuchet MS',sans-serif;min-height:100vh;display:grid;place-items:center}main{width:min(1050px,96vw);padding:12px 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:bold italic clamp(24px,5vw,48px) Georgia;margin:0;color:#a32888;text-shadow:2px 3px white;letter-spacing:-1px}button,b{font:inherit;color:inherit;border:0;background:white;padding:10px 15px;border-radius:30px;box-shadow:0 4px #c494d6}button{cursor:pointer}button:hover{background:#fff494}svg{display:block;width:100%;border:5px solid white;border-radius:26px;margin:15px 0;box-shadow:0 7px #bf93dc;touch-action:none;cursor:crosshair}footer{background:#fffafd;padding:14px 20px;border-radius:22px;justify-content:flex-start}strong{font-size:1.25em;color:#9a237e}p{margin:5px 0;font-weight:500}small{display:block;text-align:center;margin:13px;font-size:13px}i{font-size:44px}#count{margin-left:auto;white-space:nowrap;background:#ffeb97}dialog{border:5px solid #fff;border-radius:24px;background:#ffedf9;color:inherit;max-width:min(400px,90vw);line-height:1.5}dialog::backdrop{background:#36205380}.shine{animation:shine 1.4s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes shine{to{transform:scale(.25) rotate(70deg);opacity:.45}}@media(max-width:650px){body{font-size:14px}button,b{padding:8px}footer{padding:12px}i{font-size:28px}svg{aspect-ratio:1/1}}
-header{flex-wrap:wrap}.row{flex-wrap:wrap}#music[aria-pressed=true]{background:#542278;color:white}#stage{margin-top:12px;letter-spacing:1px;font-size:13px}dialog{max-height:85vh}#journal p{margin:8px 0}@media(max-width:650px){header{justify-content:center}svg{aspect-ratio:1.35}}
-#panel{margin:14px 0;padding:14px;border-radius:20px;background:#ffffffad;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-main:has(#panel:not([hidden])) #items{opacity:.2}#panel[hidden]{display:none}#panel label{flex:1;font-size:14px}select{display:block;margin-top:6px;background:white;color:#43235f;font:inherit;padding:9px;border:2px solid #cea6ec;border-radius:12px;width:100%;min-width:128px}
-#dark{background:#2a162e;color:#ffcedb;box-shadow:0 4px #a83464}
-.goth{background:radial-gradient(ellipse at top,#461937,#100e1d);color:#ffe6ef}
-.goth h1,.goth strong{color:#ff6689;text-shadow:0 2px #5c102e}
-.goth footer,.goth dialog,.goth #panel,.goth button,.goth b,.goth #count,.goth select{background:#321d38;color:#ffe6ef;border-color:#994764;box-shadow:0 3px #752547}
-.goth #dark,.goth button:hover{background:#a31343}
-.goth #map{border-color:#76324d;box-shadow:0 6px #100a17}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Glitter &amp; Gays · A rainbow arcade adventure</title>
+<meta name="theme-color" content="#321951">
+<meta name="description" content="Take Kit through 12 camp quests, dodge hungry unicorns and try Goth Mode if you dare. Play free in your browser.">
+<meta property="og:title" content="Glitter &amp; Gays">
+<meta property="og:description" content="Twelve quests. Hungry unicorns. One very determined drag queen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%A6%84%3C/text%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{font:600 16px/1.35 'Trebuchet MS',system-ui,sans-serif;color:#fff;--rail:clamp(218px,18vw,274px);--ink:#321653;--pop:#ff90d7;--railbg:linear-gradient(164deg,#392064,#211437 78%);--gold:#ffdf73;--card:#fff9ff;--muted:#d1bde9;--hot:#90237a}
+html,body,main{height:100%;margin:0;overflow:hidden}
+body{background:#231438}body.goth{--railbg:linear-gradient(#33152b,#160f1e);--ink:#ffe6ec;--card:#311e34;--pop:#ff839b;--muted:#eab8c8;--hot:#ff98b1}
+main{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);height:100dvh}
+button,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+button:focus-visible,select:focus-visible{outline:3px solid #ffbf32;outline-offset:2px}
+button{transition:background .15s,transform .15s}button:active{transform:scale(.97)}button:disabled{opacity:.62;cursor:default}button svg,.ico{flex:none;width:21px;height:21px}
+aside{position:relative;z-index:2;background:var(--railbg);padding:clamp(14px,2.2vw,27px) clamp(14px,1.5vw,22px);display:flex;flex-direction:column;gap:clamp(15px,3vh,32px);box-shadow:4px 0 25px #20114026;overflow:auto;scrollbar-width:thin}
+aside:before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff57a7,#ffac42,#ffeb58,#46e6b1,#75bcff,#cc7aff)}
+h1{position:relative;align-self:center;text-align:center;margin:8px 0;font:italic 1000 clamp(32px,3vw,45px)/.98 'Arial Black',system-ui,sans-serif;letter-spacing:-2.2px;transform:rotate(-6deg);text-shadow:0 4px #7b3eaa,0 6px #190e32}
+h1 span{display:block;color:var(--pop)}h1:after,h1:before{content:'✦';font:24px system-ui;position:absolute;color:var(--gold);top:4px;right:-10px}h1:before{left:-8px;right:auto;top:36%;font-size:16px}
+#brand:has(.long){font-size:clamp(23px,2.1vw,33px)}
+.tag,label,.eyebrow{font:bold 11px/1.4 system-ui;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+#progress{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+#progress span{height:6px;border-radius:6px;background:#ffffff24}#progress .won{background:var(--pop)}#progress .current{background:var(--gold);box-shadow:0 0 9px #ffc24075}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button,#done,#dark,#shuffle,#closeBtn,.action{display:flex;align-items:center;gap:12px;border-radius:13px;min-height:46px;padding:11px 13px;font-size:15px;font-weight:700}
+nav button svg{color:var(--pop)}nav button:hover,nav button[aria-expanded=true],.action:hover,#shuffle:hover,#dark:hover{background:#ffffff18}
+#pause,#done,#closeBtn{background:var(--pop);color:#321536;box-shadow:0 4px 0 #aa4886;margin-bottom:7px}#pause svg{color:inherit}#pause:hover,#done:hover,#closeBtn:hover{filter:brightness(1.12)}
+#pause[aria-pressed=true]{background:var(--gold)}
+kbd{margin-left:auto;padding:2px 6px;border:1px solid currentColor;border-radius:6px;opacity:.65;font:700 12px system-ui}
+#hints{margin-top:auto;border-top:1px solid #ffffff24;padding-top:16px;color:var(--muted);font-size:13px;line-height:1.6}
+#hints p{margin:6px 0}#hints strong{color:white}
+#arena{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;position:relative}
+#hud,footer{display:flex;align-items:center;gap:clamp(10px,1.5vw,25px);padding:15px clamp(14px,2.3vw,36px);color:var(--ink);background:var(--card)}
+#hud{box-shadow:0 3px 15px #3216531a;z-index:1}
+#stage{font:900 clamp(17px,1.65vw,26px)/1.1 system-ui;letter-spacing:-.6px}
+#where{display:flex;align-items:center;gap:10px}
+#level,#reward,#count{white-space:nowrap;background:#b063dd1c;color:var(--hot);padding:6px 11px;border-radius:9px;font-size:13px;font-weight:800}
+#warning,#powerText{font-size:13px}#powerText:empty{display:none}#powerText{color:var(--hot)}
+#score{margin-left:auto;background:#ffebac;padding:8px 15px;border-radius:30px;white-space:nowrap;font-size:18px;color:#4f2a25;box-shadow:inset 0 -3px #ffcf65}
+#score.hurt{background:#b70642;color:white}
+#map{display:block;width:100%;height:100%;min-height:0;touch-action:none;cursor:crosshair;overflow:hidden}
+footer{box-shadow:0 -4px 22px #18072a15;position:relative;min-height:110px}
+footer i{font:normal 35px system-ui;display:grid;place-items:center;background:#d599fb35;width:64px;height:64px;flex:none;border-radius:21px}
+.eyebrow{color:var(--hot);letter-spacing:1.8px}#quest{font-size:clamp(17px,1.5vw,23px);font-weight:900;letter-spacing:-.4px}#line{font-size:clamp(14px,1.08vw,17px);margin:3px 0 0;font-weight:500}
+#reward{background:transparent;padding:0 0 0 6px}
+#count{margin-left:auto;min-width:80px;font-size:19px;padding:12px;text-align:center}
+#bar{height:5px;position:absolute;top:0;left:0;background:linear-gradient(90deg,#fe4e9b,#ffc941,#a95fff);transition:width .25s}
+dialog{color:white;background:var(--railbg);width:min(424px,94vw);max-height:91dvh;border:1px solid #ffffff35;border-radius:24px;padding:22px;box-shadow:0 20px 75px #220c3770;overscroll-behavior:contain}
+dialog::backdrop{background:#16082894;backdrop-filter:blur(5px)}
+#journal strong,.dialogTitle{font:900 22px system-ui}
+#list p{padding:9px 0;border-bottom:1px solid #ffffff15;margin:0;font-size:14px}#list p:first-child{color:var(--muted);padding-bottom:16px}
+#closeBtn,#done{margin-top:12px;justify-content:center;width:100%}
+#panel{position:absolute;inset:0 auto 0 0;z-index:4;width:var(--rail);background:var(--railbg);padding:20px 16px;overflow:auto;scrollbar-width:thin}
+label{display:block;margin:12px 0 5px;font-size:10px}
+select{width:100%;border-radius:9px;background:#ffffff16;color:white;padding:10px 5px;border:1px solid #ffffff30;font:600 14px system-ui;margin-top:5px}option{color:#271438;background:white}
+#shuffle,#dark{width:100%;justify-content:center;background:#ffffff14;margin-top:9px;padding:7px;min-height:39px;font-size:14px}
+#dark[aria-pressed=true]{background:#a7194a}
+#menu{display:none}#mobileTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+[hidden]{display:none!important}
+#mobilePanel #panel{position:static;width:100%;padding:0;background:none}
+#mobilePanel #panel .dialogTitle{display:none}
+#mobilePanel nav:has(+ #panel:not([hidden])){display:none}
+@media(max-height:680px){aside{gap:13px;padding-block:14px}#hints{font-size:12px;padding-top:6px}nav{gap:2px}nav button{min-height:38px;padding:8px 10px}#hud,footer{padding-block:9px}footer{min-height:82px}h1{font-size:30px}}
+@media(max-width:1000px){#warning{display:none}footer i{display:none}}
+@media(max-width:850px),(max-height:510px){
+main{grid-template-columns:1fr}aside{display:none}#menu{display:flex;align-items:center;justify-content:center;gap:5px;background:#b369e025;border-radius:12px;padding:10px}
+#hud,footer{padding:10px 14px;gap:9px}
+#score{font-size:15px;padding:7px 10px}#where{gap:6px}#level{font-size:11px;padding:5px 7px}
+#powerText:not(:empty){position:absolute;top:100%;right:9px;border-radius:0 0 12px 12px;background:var(--card);padding:6px}
+#count{font-size:15px;min-width:52px;padding:9px}#line{font-size:14px}footer{min-height:93px}
+#mobilePanel:has(#panel:not([hidden])){max-height:65dvh;margin:auto auto 4px;max-width:600px}
+#mobilePanel:has(#panel:not([hidden]))::backdrop{background:#14091d30;backdrop-filter:none}
+#mobilePanel #panel:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#mobilePanel #done{grid-column:1/-1}#mobilePanel label{margin:0}
+}
+@media(max-width:550px){#where{display:block}#level{background:none;padding:0}#stage{font-size:16px}#hud{gap:8px}#menu span{display:none}#score{font-size:14px}#line{min-height:3.9em}footer{padding:14px}#quest{font-size:16px}}
+@media(max-height:510px){#hud,footer{padding:4px 12px;min-height:0}#line{font-size:12px;margin:0;min-height:0}#menu{padding:6px}#quest{font-size:14px}.eyebrow{display:none}#stage{font-size:16px}#count{font-size:13px;padding:6px}#mobilePanel:has(#panel:not([hidden])){max-height:94dvh}}
+.shine{animation:shine 1.4s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes shine{to{transform:scale(.25) rotate(70deg);opacity:.45}}
 .goth #glints{opacity:.38}.goth #items circle[fill="#fffef3"]{fill:#ffcfda;stroke:#ff5983}
 .goth #hero{stroke:#211429;filter:drop-shadow(0 0 4px #ffa5d9)}
 .goth #bob>path:first-of-type{stroke:#18101f}
 #dungeon{display:none}.goth #dungeon{display:inline}.goth #set{display:none}
 .flame{transform-box:fill-box;transform-origin:bottom;animation:flick .32s infinite alternate}
 @keyframes flick{to{transform:scale(.88,1.14) skewX(5deg)}}
-html.wide body{display:block;overflow:hidden}
-html.wide main{width:100%;height:100dvh;padding:8px 1vw;display:flex;flex-direction:column;align-items:center;overflow:auto}
-html.wide main>*{width:100%;flex:none}
-html.wide #map{width:min(98vw,calc(var(--room,70vh) * 1.778));aspect-ratio:16/9;height:auto;margin:8px auto}
-html.wide #stage{margin-top:6px}
-html.wide small{margin:6px}
-html.wide footer{padding:7px 14px}
-html.wide h1{font-size:clamp(22px,3vw,36px)}
-html.wide .row{justify-content:center}
-@media(max-height:560px) and (orientation:landscape){
-html.wide main{padding:3px 1vw}
-html.wide h1,html.wide small,html.wide footer i{display:none}
-html.wide header{justify-content:center}
-html.wide button,html.wide b{font-size:12px;padding:5px 9px}
-html.wide footer,html.wide #stage{font-size:12px}
-html.wide footer p{margin:0}
-html.wide #stage{text-align:center}
-}
-@media(max-width:850px){header,.row{justify-content:center}.row{gap:8px}.row button,.row b{font-size:13px;padding:8px 10px}}
 .snapper,.goth .pony,.goth #stride,#biker{display:none}
 .goth .snapper,.goth #biker{display:inline}
 #pack{filter:drop-shadow(0 1px 2px #40143377)}
-main:has(#panel:not([hidden])) #pack{visibility:hidden}
-#score.hurt{background:#a5073e;color:white}
-#warning{font-size:13px;color:#a4134c;margin-left:12px}
-.goth #warning{color:#ffb2bc}
-#stage{display:inline-block}
-#pause{background:#ffed86;color:#3d194e}
-#pause[aria-pressed=true]{background:#b72078;color:white}
-#coffin,.goth #twister{display:none}.goth #coffin{display:inline}
-#power{filter:drop-shadow(0 0 5px white)}
-#powerText{font-size:14px;font-weight:bold;color:#561c88}
-.goth #powerText{color:#ffe680}
-main:has(#panel:not([hidden])) #power{visibility:hidden}
-@media(max-width:1010px){header{justify-content:center}.row{justify-content:center}}
+main:has(#panel:not([hidden])) :is(#pack,#power){visibility:hidden}
+main:has(#panel:not([hidden])) #items{opacity:.18}
+#coffin,.goth #twister{display:none}.goth #coffin{display:inline}#power{filter:drop-shadow(0 0 5px white)}
+@media(prefers-reduced-motion:reduce){.shine,.flame{animation:none}}#classic,#showgirl{transform:var(--player);transform-origin:0 0}
+.scaled{transform:var(--size);transform-origin:0 0}
+#mobileHint{font-size:14px;color:var(--muted);padding:12px}
+#rail:has(#panel:not([hidden])){overflow:hidden;scrollbar-width:none}
+#rail:has(#panel:not([hidden]))>:not(#panel){visibility:hidden}
+#panel{max-height:100dvh}
+#pause[aria-pressed=true] svg path{d:path("M6 4L20 12L6 20Z");stroke-width:2;fill:currentColor}
+@media(max-width:550px){#showtime text{font-size:32px}}
+html.wide:not(:fullscreen) #hints{display:none}
+html.wide:not(:fullscreen) #hud{padding-block:5px}
+html.wide:not(:fullscreen) footer{min-height:0;padding-block:7px}
+#hud{flex-wrap:nowrap}
+@media(max-width:1200px){#hud:has(#powerText:not(:empty)) #warning{display:none}}
+@media(max-width:420px){#score{padding:6px 8px;font-size:13px}#stage{font-size:15px}}
+@media(orientation:portrait){
+#rain{transform:translate(350px,191px) scale(1.36,.74) translate(-350px,-191px)}
+#map>use[href="#cloud"]{scale:1 .6;transform-origin:center;transform-box:fill-box}
+#map>use[href="#tree"]{scale:1 .7;transform-origin:bottom;transform-box:fill-box}
+}
+#rail:has(#panel:not([hidden])){scroll-behavior:auto}
+#panel #done{position:sticky;bottom:4px}
+#mobilePanel #panel #done{position:static}
+#progress{margin-bottom:2px}
 </style>
-<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=pause aria-pressed="false" aria-keyshortcuts="P">Ⅱ Pause</button><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button><button id=full aria-pressed=false>⛶ Fullscreen</button></div></header><section id=panel hidden>
+<main><aside id="rail"><h1 id="brand"></h1><section><div class="tag" id="chapter"></div><div id="progress"></div></section>
+<nav id="controls" aria-label="Game controls"><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button></nav>
+<section id=panel hidden><div class="dialogTitle">Settings</div>
 <label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option><option>Pink beehive</option></select></label>
 <label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
 <label>Outfit<select id=look><option>Rainbow tee</option><option>Disco gold</option><option>Pink heart</option><option>Vampire cape</option><option>Drag royalty</option></select></label>
 <label>Background<select id=bg><option>Follow level</option><option>Meadows</option><option>Sunset</option><option>Nightclub</option><option>Pride party</option></select></label>
 <label>Difficulty · per hit<select id=difficulty><option>Easy · −5 UP</option><option selected>Normal · −15 UP</option><option>Hard · −30 UP</option><option>Brutal · −50 UP</option></select></label><label>Soundtrack<select id=song><option>Automatic</option><option>Out &amp; About</option><option>Heels at Sunset</option><option>House of Hoofington</option><option>Love Wins</option><option>Bats on the Dancefloor</option></select></label>
-<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div><span id=warning aria-live="polite"></span><span id=powerText></span>
+<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section>
+<div id="hints"><div class="tag">How to play</div><p><strong>WASD</strong> or <strong>arrow keys</strong> to move. Click anywhere to strut.</p><p id="tip"></p></div></aside>
+<section id="arena"><header id="hud"><button id="menu" aria-label="Controls"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Controls</span></button><div id="where"><span id="level"></span><div id="stage"></div></div><span id="warning" aria-live="polite"></span><span id="powerText"></span><b id="score" title="Unicorn Points"></b></header>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -195,8 +258,8 @@ main:has(#panel:not([hidden])) #power{visibility:hidden}
 <text id="divaCrown" y="-149" text-anchor="middle" font-size="31" stroke="none"></text></g>
 <use href="#star" class="shine" x="-18" y="-63" stroke="none"/><use href="#star" class="shine" x="30" y="-22" stroke="none"/>
 </g></g></g></g></svg>
-<footer><i>🦄</i><div><strong id=quest></strong><p id=line></p></div><b id=count></b></footer>
-<small>Tap anywhere to strut · Arrow keys or WASD to walk · P to pause · Catch the tornado or coffin for speed and bite protection</small>
+<footer><i>🦄</i><div><div class="eyebrow">Current quest <span id="reward"></span></div><strong id="quest"></strong><p id="line"></p></div><button id="count"></button><div id="bar"></div></footer></section>
+<dialog id="mobilePanel" aria-label="Game controls"><div id="mobileTitle"><strong class="dialogTitle">Controls</strong><button class="action" id="dismiss" aria-label="Close controls">✕</button></div><div id="mobileHint"></div></dialog>
 <dialog id=journal><strong>Quest journal</strong><div id=list></div><button id=closeBtn>Back to the drama</button></dialog></main>
 <script>
 const $=id=>document.getElementById(id),quests=[
@@ -280,7 +343,8 @@ $('dark').setAttribute('aria-pressed',goth)
 $('dark').textContent=goth?'☀ Back to glitter':'🦇 Goth Mode'
 $('bg').disabled=goth
 $('bg').parentElement.firstChild.textContent=goth?'Goth dungeon':'Background'
-document.querySelector('h1').textContent=goth?'Gargoyles & Gays':'Glitter & Gays'
+$('brand').innerHTML=goth?'<em class="long">Gargoyles</em><span>&amp; Gays</span>':'Glitter<span>&amp; Gays</span>'
+$('tip').textContent='Catch the '+(goth?'coffin':'tornado')+' for six seconds of speed and bite protection.'
 document.querySelector('footer i').textContent=goth?'🦇':'🦄'
 let tone=['#ce825e','#ffe0cf','#f3b699','#d89a56','#905036','#583126'][skin]
 $('arms').setAttribute('stroke',tone);$('face').setAttribute('fill',tone)
@@ -303,6 +367,10 @@ function toggleSettings(){
 keys={};target=null;$('panel').hidden=!$('panel').hidden
 $('showtime').setAttribute('display',paused&&$('panel').hidden?'inline':'none')
 $('settings').setAttribute('aria-expanded',!$('panel').hidden)
+$('mobileHint').hidden=!$('panel').hidden
+document.querySelector('#mobileTitle strong').textContent=$('panel').hidden?'Controls':'Settings'
+if(!$('panel').hidden){$('rail').scrollTop=0;$('panel').scrollTop=0;($('hair').disabled?$('skin'):$('hair')).focus()}
+else if(mobile.open)mobile.close()
 }
 $('settings').onclick=$('done').onclick=toggleSettings
 $('dark').onclick=()=>{goth=!goth;styleGame()}
@@ -310,7 +378,11 @@ controls.forEach(id=>$(id).onchange=styleGame)
 function scenery(){
 let level=Math.min(3,Math.floor(n/3)),k=goth?level:($('bg').selectedIndex||level+1)-1
 $('map').setAttribute('aria-label',(goth?'Goth dungeon':venues[k])+'. Tap a glowing item to walk to it.')
-$('stage').textContent=(n===12?'FINALE':'LEVEL '+(n+1)+' / 12')+'  ✦  '+(goth?['The Bloody Crypt','Dungeons & Drag','Club Nosferatu','The Last Rave'][level]:venues[k])+(playing?'  •  ♫ '+tracks[trackIndex()]:'')
+$('stage').textContent=goth?['The Bloody Crypt','Dungeons & Drag','Club Nosferatu','The Last Rave'][level]:venues[k]
+$('level').textContent=n===12?'FINALE':'Level '+(n+1)
+$('chapter').textContent=n===12?'All quests complete':'Adventure · '+(n+1)+' / 12'
+$('progress').innerHTML=quests.map((q,i)=>'<span class="'+(i<n?'won':i===n?'current':'')+'"></span>').join('')
+$('music').title=playing?tracks[trackIndex()]:'Play music'
 $('set').innerHTML=k?'<rect width="960" height="540" fill="'+['','#ff6546','#240251','#9e2784'][k]+'" opacity="'+[0,.28,.69,.36][k]+'"/>':'' 
 if(k===1)add('set','<circle cx="652" cy="105" r="79" fill="#ff9373" opacity=".42"/><circle cx="652" cy="105" r="56" fill="#fff19b"/><path d="M545 104h214M570 128h174M607 148h117" stroke="#ffac87" stroke-width="7" stroke-linecap="round"/>')
 if(k>1){
@@ -409,7 +481,11 @@ if(currentRoom!==n)spawnPack()
 
 scenery()
 let q=quests[n];$('shuffle').disabled=!q;scoreboard()
-$('quest').textContent=q?q[0]+' · +'+q[2]+' UP':goth?'Queen of the Damned 👑':'Rainbow Royalty 👑'
+$('quest').textContent=q?q[0]:goth?'Queen of the Damned 👑':'Rainbow Royalty 👑'
+$('reward').textContent=q?'+'+q[2]+' UP':'Complete'
+$('bar').style.width=(q?got.length/q[4].length*100:100)+'%'
+$('count').disabled=!!q
+document.querySelector('footer i').textContent=q?q[1]:'👑'
 $('line').textContent=q?q[3]:goth?'You’ve put the rave back in grave. Even the gargoyles are gagging.':'You saved Pride, secured the coffees and somehow made that shirt work. I’m furious.'
 $('count').textContent=q?got.length+' / '+q[4].length:'Encore?'
 $('count').style.cursor=q?'default':'pointer'
@@ -424,13 +500,21 @@ if(got.includes(i)||i===carrying)return
 let active=(!order||i===got.length)&&carrying<0
 add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate('+a+' '+b+')"><circle r="35" fill="'+(active?'#fff891':'#cbafe5')+'" opacity=".8"/><circle r="26" fill="#fffef3" stroke="white" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+(n===4&&!goth?'👩‍🦰':q[1])+'</text>'+(order?'<circle cx="24" cy="-20" r="16" fill="#552079"/><text x="24" y="-13" fill="white" text-anchor="middle" font-size="21">'+(i+1)+'</text>':'<use href="#star" x="23" y="-19" class="shine"/>')+'</g>')})
 }
+for(let item of $('items').children)sizeSprite(item)
 saveRun()
 }
+function sizeSprite(el){
+let g=document.createElementNS('http://www.w3.org/2000/svg','g')
+g.setAttribute('class','scaled')
+while(el.firstChild)g.append(el.firstChild)
+el.append(g)
+}
+for(let id of ['foe0','foe1','foe2','power','shield'])sizeSprite($(id))
 $('count').onclick=()=>{if(!paused&&n===quests.length){n=0;losses=0;got=[];scatter();until=0;x=480;y=380;target=null;draw()}}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
-$('map').onpointerdown=e=>{if(paused){togglePause();return}if(!$('panel').hidden)return;let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
-onkeydown=e=>{if(!$('panel').hidden){if(e.key==='Escape')toggleSettings();return}if($('journal').open)return;if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!e.repeat)togglePause();return}if(paused)return;if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
+$('map').onpointerdown=e=>{if(!$('panel').hidden)return;if(paused){togglePause();return}let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
+onkeydown=e=>{if(!$('panel').hidden){if(e.key==='Escape'){e.preventDefault();toggleSettings()};return}if($('journal').open||mobile.open)return;if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!e.repeat)togglePause();return}if(paused)return;if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
 onkeyup=e=>delete keys[e.key.toLowerCase()]
 onblur=()=>keys={}
 let pose=0,lastStar=0,particles=[]
@@ -467,7 +551,7 @@ return '<path transform="translate('+(a+u*f)+' '+(b+v*f)+') rotate('+(120*f)+') 
 function togglePause(){
 if(!$('panel').hidden)toggleSettings()
 paused=!paused;keys={}
-$('pause').textContent=paused?'▶ Resume':'Ⅱ Pause'
+$('pauseLabel').textContent=paused?'Resume':'Pause'
 $('pause').setAttribute('aria-pressed',paused)
 $('showtime').setAttribute('display',paused?'inline':'none')
 $('hero').setAttribute('opacity',1)
@@ -499,11 +583,11 @@ swing('arms',30*kick,0,-42)
 }
 function frame(now){
 let delta=Math.min(37.5,Math.max(0,now-last));last=now
-if(document.hidden){requestAnimationFrame(frame);return}
+if(document.hidden||mobile.open&&$('panel').hidden){requestAnimationFrame(frame);return}
 if(paused&&$('panel').hidden){dance(now);requestAnimationFrame(frame);return}
 if($('panel').hidden&&!$('journal').open)clock+=delta
 let t=clock,step=delta*.32*(boost>0?1.65:1)
-if(!$('panel').hidden){perform(t,false,0);$('hero').setAttribute('transform','translate(480 450) scale(2.15)')}else if(!$('journal').open){
+if(!$('panel').hidden){perform(t,false,0);$('hero').setAttribute('transform',mobile.open?'translate(480 195) scale(1.75)':'translate(480 450) scale(2.15)')}else if(!$('journal').open){
 let dx=+(!!(keys.d||keys.arrowright))-(!!(keys.a||keys.arrowleft)),dy=+(!!(keys.s||keys.arrowdown))-(!!(keys.w||keys.arrowup))
 let tapping=!!target;if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
 let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
@@ -564,23 +648,54 @@ $('music').onclick=async()=>{
 if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination)}
 if(playing){playing=false;clearInterval(timer);await ctx.suspend()}
 else{await ctx.resume();playing=true;next=ctx.currentTime+.035;sequence();timer=setInterval(sequence,45)}
-$('music').textContent=playing?'♫ Music on':'♫ Music off';$('music').setAttribute('aria-pressed',playing);scenery()}
+$('musicLabel').textContent=playing?'Music on':'Music off';$('music').setAttribute('aria-pressed',playing);scenery()}
 $('song').onchange=()=>{
 beat=0;styleGame()
 if(!playing)$('music').click()
 }
 const root=document.documentElement
-function fitGame(){
-if(!root.classList.contains('wide'))return
-let spare=root.clientHeight-38
-for(let el of document.querySelectorAll('main > :not(svg):not(dialog)')){
-if(el.offsetHeight){let css=getComputedStyle(el);spare-=el.offsetHeight+parseFloat(css.marginTop)+parseFloat(css.marginBottom)}
+const media=matchMedia('(max-width:850px),(max-height:510px)')
+const mobile=$('mobilePanel')
+let copiedTimer
+$('copyLink').onclick=async()=>{
+const link='https://davemc2005-sys.github.io/Glitter-and-Gays/'
+try{await navigator.clipboard.writeText(link);$('copyText').textContent='Link copied!'}
+catch{window.prompt('Copy this game link',link);return}
+clearTimeout(copiedTimer);copiedTimer=setTimeout(()=>$('copyText').textContent='Copy game link',2200)
 }
-root.style.setProperty('--room',Math.max(160,Math.floor(spare))+'px')
+function relocate(){
+if(mobile.open)mobile.close()
+if(!$('panel').hidden)toggleSettings()
+const holder=media.matches?mobile:$('rail')
+holder.insertBefore($('controls'),media.matches?$('mobileHint'):$('hints'))
+holder.insertBefore($('panel'),media.matches?$('mobileHint'):$('hints'))
+fitGame()
+}
+$('menu').onclick=()=>{
+keys={};target=null
+$('mobileHint').textContent=$('warning').textContent+'. '+$('tip').textContent
+mobile.showModal()
+}
+function dismiss(){
+if(!$('panel').hidden)toggleSettings()
+mobile.close()
+}
+$('dismiss').onclick=dismiss
+mobile.oncancel=e=>{e.preventDefault();dismiss()}
+mobile.onclick=e=>{if(e.target===mobile)dismiss()}
+for(let id of ['pause','book','full'])$(id).addEventListener('click',()=>{if(mobile.open)mobile.close()},{capture:true})
+media.addEventListener('change',relocate)
+function fitGame(){
+let r=$('map').getBoundingClientRect()
+if(!r.width||!r.height)return
+let ratio=r.width/r.height*540/960
+let sx=Math.min(1.42,Math.max(.81,1/Math.sqrt(ratio))),sy=sx*ratio
+$('map').style.setProperty('--size','scale('+sx+','+sy+')')
+$('map').style.setProperty('--player','scale('+Math.min(sx,1.24)+','+Math.min(sx,1.24)*ratio+')')
 }
 function expand(on){
 root.classList.toggle('wide',on)
-$('full').textContent=on?'⛶ Exit fullscreen':'⛶ Fullscreen'
+$('fullLabel').textContent=on?'Exit fullscreen':'Fullscreen'
 $('full').setAttribute('aria-pressed',on)
 fitGame()
 }
@@ -596,7 +711,7 @@ if(e.key==='Escape'&&!document.fullscreenElement&&$('panel').hidden&&!$('journal
 window.addEventListener('resize',fitGame)
 if(typeof ResizeObserver!=='undefined'){
 let resize=new ResizeObserver(fitGame)
-for(let el of document.querySelectorAll('header,footer,#stage,#panel,small'))resize.observe(el)
+resize.observe($('map'))
 }
-styleGame();requestAnimationFrame(frame)
+relocate();styleGame();requestAnimationFrame(frame)
 </script></html>
