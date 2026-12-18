@@ -137,6 +137,12 @@ body.wreck main{pointer-events:none;user-select:none}
 #rebuild{position:fixed;z-index:11;top:33%;left:50%;width:min(90vw,490px);transform:translate(-50%,-50%);text-align:center;padding:16px;color:#fff}
 #rebuild strong{font:italic 1000 clamp(26px,4vw,46px)/1.1 system-ui;letter-spacing:-1px;color:var(--pop)}
 #rebuild button{display:block;background:var(--gold);color:#351745;border-radius:18px;box-shadow:0 5px #be6d39;padding:14px 22px;font-weight:bold;margin:15px auto}
+#stormButton{display:none;position:absolute;grid-row:2;grid-column:1;top:12px;right:12px;z-index:3;width:56px;height:56px;border:2px solid #ffffff99;border-radius:50%;background:#35164e;box-shadow:0 3px 12px #16082b80;touch-action:manipulation}
+#stormButton svg{width:36px;height:36px}
+@media(max-width:850px),(max-height:510px),(any-pointer:coarse){
+@media(max-width:850px){#arena:has(#stormButton:not([hidden])) #powerText{display:none}}
+body:not(.wreck) #stormButton:not([hidden]){display:grid;place-items:center}
+}
 </style>
 <main><aside id="rail"><h1 id="brand"></h1><section><div class="tag" id="chapter"></div><div id="progress"></div></section>
 <nav id="controls" aria-label="Game controls"><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button></nav>
@@ -149,6 +155,15 @@ body.wreck main{pointer-events:none;user-select:none}
 <button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section>
 <div id="hints"><div class="tag">How to play</div><p><strong>WASD</strong> or <strong>arrow keys</strong> to move. Click anywhere to strut.</p><p id="tip"></p></div></aside>
 <section id="arena"><header id="hud"><button id="menu" aria-label="Controls"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Controls</span></button><div id="where"><span id="level"></span><div id="stage"></div></div><span id="warning" aria-live="polite"></span><span id="powerText"></span><b id="score" title="Unicorn Points"></b></header>
+<button id="stormButton" hidden aria-label="Unleash the tornado" title="Unleash the tornado">
+<svg viewBox="0 0 40 40" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+<ellipse cx="20" cy="8" rx="16" ry="4" stroke="#ff5799"/>
+<path d="M6 14Q19 19 33 14" stroke="#ffb345"/>
+<path d="M9 20Q20 24 29 20" stroke="#ffe669"/>
+<path d="M13 26Q20 29 26 25" stroke="#52efca"/>
+<path d="M12 31Q18 34 21 31" stroke="#62bfff"/>
+<path d="M10 36L15 36" stroke="#e59eff"/>
+</svg></button>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -394,6 +409,7 @@ until=0;draw();$('hero').setAttribute('transform','translate('+x+' '+y+')')
 }
 function toggleSettings(){
 keys={};target=null;$('panel').hidden=!$('panel').hidden
+$('stormButton').hidden=!paused||!$('panel').hidden
 $('showtime').setAttribute('display',paused&&$('panel').hidden?'inline':'none')
 $('settings').setAttribute('aria-expanded',!$('panel').hidden)
 $('mobileHint').hidden=!$('panel').hidden
@@ -544,14 +560,7 @@ $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfr
 $('closeBtn').onclick=()=>$('journal').close()
 $('map').onpointerdown=e=>{if(!$('panel').hidden)return;if(wreck)return
 let r=$('map').getBoundingClientRect()
-if(paused){
-if(Math.abs(e.clientX-r.left-r.width/2)<Math.max(78,r.width*.19)&&e.clientY-r.top<Math.max(56,r.height*.17)){
-e.preventDefault();let stamp=performance.now();taps=taps.filter(v=>stamp-v<1300);taps.push(stamp)
-if(taps.length>=3)tornado()
-return
-}
-togglePause();return
-}
+if(paused){togglePause();return}
 target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
 onkeydown=e=>{
 if(wreck){if(e.key==='Escape'||e.key===' '){e.preventDefault();if(!e.repeat)repair()}return}
@@ -590,7 +599,7 @@ let f=(t-start)/480
 return '<path transform="translate('+(a+u*f)+' '+(b+v*f)+') rotate('+(120*f)+') scale('+(1-f)+')" fill="'+c+'" d="M0-12L3-3L10 0L3 3L0 12L-3 3L-10 0L-3-3Z"/>'
 }).join('')}
 }
-let wreck=false,stormFrame=0,broken=[],taps=[],oldFocus
+let wreck=false,stormFrame=0,broken=[],oldFocus
 function repair(){
 if(!wreck)return
 wreck=false;cancelAnimationFrame(stormFrame)
@@ -598,13 +607,13 @@ for(let a of broken)a.cancel()
 broken=[];$('ruins').replaceChildren();$('ruins').hidden=true;$('rebuild').hidden=true
 document.body.classList.remove('wreck')
 document.querySelector('main').inert=false
-oldFocus?.focus?.({preventScroll:true});keys={};taps=[]
+oldFocus?.focus?.({preventScroll:true});keys={}
 }
 $('repair').onclick=repair
 
 function tornado(){
 if(wreck||!paused||mobile.open||$('journal').open||!$('panel').hidden)return
-wreck=true;oldFocus=document.activeElement;keys={};taps=[]
+wreck=true;oldFocus=document.activeElement;keys={}
 const layer=$('ruins'),map=$('map'),rect=map.getBoundingClientRect()
 const w=innerWidth,h=innerHeight,cols=w<650?4:8,rows=w<650?7:5
 const pieces=[]
@@ -667,10 +676,10 @@ stormFrame=requestAnimationFrame(blast)
 }
 stormFrame=requestAnimationFrame(blast)
 }
+$('stormButton').onclick=tornado
 function togglePause(){
-taps=[]
 if(!$('panel').hidden)toggleSettings()
-paused=!paused;keys={}
+paused=!paused;keys={};$('stormButton').hidden=!paused
 $('pauseLabel').textContent=paused?'Resume':'Pause'
 $('pause').setAttribute('aria-pressed',paused)
 $('showtime').setAttribute('display',paused?'inline':'none')
