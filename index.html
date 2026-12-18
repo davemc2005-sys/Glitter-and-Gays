@@ -59,7 +59,7 @@ select{width:100%;border-radius:9px;background:#ffffff16;color:white;padding:10p
 #mobilePanel #panel{position:static;width:100%;padding:0;background:none}
 #mobilePanel #panel .dialogTitle{display:none}
 #mobilePanel nav:has(+ #panel:not([hidden])){display:none}
-@media(max-height:680px){aside{gap:13px;padding-block:14px}#hints{font-size:12px;padding-top:6px}nav{gap:2px}nav button{min-height:38px;padding:8px 10px}#hud,footer{padding-block:9px}footer{min-height:82px}h1{font-size:30px}}
+@media(max-height:760px){aside{gap:13px;padding-block:14px}#hints{font-size:12px;padding-top:6px}nav{gap:2px}nav button{min-height:38px;padding:8px 10px}#hud,footer{padding-block:9px}footer{min-height:82px}h1{font-size:30px}}
 @media(max-width:1000px){#warning{display:none}footer i{display:none}}
 @media(max-width:850px),(max-height:510px){
 main{grid-template-columns:1fr}aside{display:none}#menu{display:flex;align-items:center;justify-content:center;gap:5px;background:#b369e025;border-radius:12px;padding:10px}
@@ -103,13 +103,17 @@ html.wide:not(:fullscreen) footer{min-height:0;padding-block:7px}
 @media(max-width:420px){#score{padding:6px 8px;font-size:13px}#stage{font-size:15px}}
 @media(orientation:portrait){
 #rain{transform:translate(350px,191px) scale(1.36,.74) translate(-350px,-191px)}
-#map>use[href="#cloud"]{scale:1 .6;transform-origin:center;transform-box:fill-box}
-#map>use[href="#tree"]{scale:1 .7;transform-origin:bottom;transform-box:fill-box}
 }
 #rail:has(#panel:not([hidden])){scroll-behavior:auto}
 #panel #done{position:sticky;bottom:4px}
 #mobilePanel #panel #done{position:static}
 #progress{margin-bottom:2px}
+#rail,#panel{scrollbar-color:#a580bd transparent;scrollbar-width:thin}
+#count:disabled{opacity:1}
+#rail{scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+@media(max-height:630px){#hints{display:none}#panel select{padding:6px}#panel label{margin-top:6px}}
+@media(max-width:550px){#showtime text{font-size:35px}#showtime text:last-child{font-size:29px}}
 </style>
 <main><aside id="rail"><h1 id="brand"></h1><section><div class="tag" id="chapter"></div><div id="progress"></div></section>
 <nav id="controls" aria-label="Game controls"><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button></nav>
@@ -126,8 +130,8 @@ html.wide:not(:fullscreen) footer{min-height:0;padding-block:7px}
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
 <linearGradient id=grass x2="0" y2="1"><stop stop-color="#caff93"/><stop offset="1" stop-color="#66deb0"/></linearGradient>
-<g id=cloud fill="white"><rect x="-85" width="170" height="40" rx="20"/><circle cx="-37" r="32"/><circle cy="-14" r="45"/><circle cx="42" r="29"/><path d="M-17 5v6m34-6v6M-5 13q5 7 10 0" stroke="#674481" fill="none" stroke-width="4" stroke-linecap="round"/></g>
-<g id=tree><ellipse rx="53" ry="12" fill="#409c8c" opacity=".35"/><path d="M0 0V-84" stroke="#925780" stroke-width="18"/><g fill="#fd8ccb" stroke="#cc62ad" stroke-width="4"><path d="M0-43C-80-20-92-108-49-118C-43-191 52-185 51-119C99-86 63-27 0-43Z"/></g><path d="M-30-130Q-22-151 1-150" stroke="#ffd6e8" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="24" cy="-85" r="9" fill="#fff3ac"/></g>
+<g id=cloud style="transform:var(--size)" fill="white"><rect x="-85" width="170" height="40" rx="20"/><circle cx="-37" r="32"/><circle cy="-14" r="45"/><circle cx="42" r="29"/><path d="M-17 5v6m34-6v6M-5 13q5 7 10 0" stroke="#674481" fill="none" stroke-width="4" stroke-linecap="round"/></g>
+<g id=tree style="transform:var(--size)"><ellipse rx="53" ry="12" fill="#409c8c" opacity=".35"/><path d="M0 0V-84" stroke="#925780" stroke-width="18"/><g fill="#fd8ccb" stroke="#cc62ad" stroke-width="4"><path d="M0-43C-80-20-92-108-49-118C-43-191 52-185 51-119C99-86 63-27 0-43Z"/></g><path d="M-30-130Q-22-151 1-150" stroke="#ffd6e8" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="24" cy="-85" r="9" fill="#fff3ac"/></g>
 <path id=star d="M0-13Q2-2 10 0Q2 2 0 13Q-2 2-10 0Q-2-2 0-13" fill="white"/>
 </defs>
 <rect width="960" height="540" fill="url(#sky)"/><g id=rain></g>
@@ -143,7 +147,7 @@ html.wide:not(:fullscreen) footer{min-height:0;padding-block:7px}
 <radialGradient id="firelight"><stop stop-color="#fc593d" stop-opacity=".8"/><stop offset="1" stop-color="#c92442" stop-opacity="0"/></radialGradient>
 <g id="gate"><path d="M-63 190V87Q-63 40 0 13Q63 40 63 87V190" stroke="#87718b" stroke-width="12" fill="#100c1c"/><path d="M-36 54V190M-18 40V190M0 25V190M18 40V190M36 54V190M-58 108H58M-58 153H58" stroke="#4e405b" stroke-width="7"/><path d="M-16 84l11 4M16 84L5 88" stroke="#ff2951" stroke-width="5"/></g>
 <g id="torch"><circle r="95" fill="url(#firelight)"/><path d="M0 4V56" stroke="#1e101c" stroke-width="10"/><path d="M-19 0L-9 18H9L19 0Z" fill="#bc8465"/><g class="flame"><path d="M-12 0Q-26-17 3-48Q0-31 13-22Q22-9 11 0Z" fill="#ff5527"/><path d="M-6 0Q-11-7 5-25L8 0Z" fill="#fff390"/></g></g>
-<g id="beast" stroke="#201829" stroke-width="4" fill="#827693" stroke-linejoin="round">
+<g id="beast" style="transform:var(--size)" stroke="#201829" stroke-width="4" fill="#827693" stroke-linejoin="round">
 <path d="M0 12Q-53-78-84-54Q-55-38-72 11Q-44-14-22 34H22Q44-14 72 11Q55-38 84-54Q53-78 0 12Z" fill="#554967"/>
 <path d="M-29 55Q-41-9 0-10Q41-9 29 55Z"/><path d="M-24-14Q-43-23-32-57L-12-34H12L32-57Q43-23 24-14Z"/>
 <path d="M-31-25Q0-42 31-25L22 5Q0 33-22 5Z"/><path d="M-20-17L-6-12M20-17L6-12" stroke="#ff234f" stroke-width="6"/><path d="M-13 0H13L7 12L4 4H-4L-7 12Z" fill="white" stroke-width="2"/>
@@ -279,8 +283,8 @@ let losses=0,layout=null,n=0,got=[],x=480,y=380,target=null,keys={},last=0,remar
 try{[n,got,layout,losses=0]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
 function add(id,s){$(id).insertAdjacentHTML('beforeend',s)}
 ;['#ff6597','#ffa54e','#ffe875','#65e99e','#52bbff','#b187ff'].forEach((c,i)=>add('rain','<circle cx="350" cy="241" r="'+(225-i*15)+'" fill="none" stroke="'+c+'" stroke-width="16"/>'))
-for(let j=0;j<140;j++){let a=Math.random()*960,b=213+Math.random()*327;add('flora','<g transform="translate('+a+' '+b+')"><path d="M-4-5L0 0L5-7" stroke="#53bd89" stroke-width="3" fill="none"/>'+(j%3?'':'<text font-size="16" fill="'+(j%2?'white':'#ff6896')+'">✿</text>')+'</g>')}
-for(let j=0;j<54;j++)add('glints','<g transform="translate('+Math.random()*960+' '+Math.random()*540+')"><use class="shine" style="animation-delay:-'+Math.random()*3+'s" href="#star"/></g>')
+for(let j=0;j<140;j++){let a=Math.random()*960,b=213+Math.random()*327;add('flora','<g transform="translate('+a+' '+b+')"><g class="scaled"><path d="M-4-5L0 0L5-7" stroke="#53bd89" stroke-width="3" fill="none"/>'+(j%3?'':'<text font-size="16" fill="'+(j%2?'white':'#ff6896')+'">✿</text>')+'</g></g>')}
+for(let j=0;j<54;j++)add('glints','<g transform="translate('+Math.random()*960+' '+Math.random()*540+')"><g class="scaled"><use class="shine" style="animation-delay:-'+Math.random()*3+'s" href="#star"/></g></g>')
 let carrying=-1
 const hub=[480,350],venues=['Glitter Meadows','Sunset Boulevard','The Glitter Hole','Pride Afterparty']
 function scatter(saved){
@@ -587,7 +591,7 @@ if(document.hidden||mobile.open&&$('panel').hidden){requestAnimationFrame(frame)
 if(paused&&$('panel').hidden){dance(now);requestAnimationFrame(frame);return}
 if($('panel').hidden&&!$('journal').open)clock+=delta
 let t=clock,step=delta*.32*(boost>0?1.65:1)
-if(!$('panel').hidden){perform(t,false,0);$('hero').setAttribute('transform',mobile.open?'translate(480 195) scale(1.75)':'translate(480 450) scale(2.15)')}else if(!$('journal').open){
+if(!$('panel').hidden){perform(t,false,0);$('hero').setAttribute('transform',mobile.open?'translate(480 195) scale(1.75)':'translate(480 450) scale('+previewScale+')')}else if(!$('journal').open){
 let dx=+(!!(keys.d||keys.arrowright))-(!!(keys.a||keys.arrowleft)),dy=+(!!(keys.s||keys.arrowdown))-(!!(keys.w||keys.arrowup))
 let tapping=!!target;if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
 let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
@@ -653,6 +657,7 @@ $('song').onchange=()=>{
 beat=0;styleGame()
 if(!playing)$('music').click()
 }
+let previewScale=2.15
 const root=document.documentElement
 const media=matchMedia('(max-width:850px),(max-height:510px)')
 const mobile=$('mobilePanel')
@@ -690,6 +695,7 @@ let r=$('map').getBoundingClientRect()
 if(!r.width||!r.height)return
 let ratio=r.width/r.height*540/960
 let sx=Math.min(1.42,Math.max(.81,1/Math.sqrt(ratio))),sy=sx*ratio
+previewScale=Math.min(2.15,2.18/sy)
 $('map').style.setProperty('--size','scale('+sx+','+sy+')')
 $('map').style.setProperty('--player','scale('+Math.min(sx,1.24)+','+Math.min(sx,1.24)*ratio+')')
 }
