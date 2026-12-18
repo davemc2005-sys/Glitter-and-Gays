@@ -16,13 +16,33 @@ main:has(#panel:not([hidden])) #items{opacity:.2}#panel[hidden]{display:none}#pa
 #dungeon{display:none}.goth #dungeon{display:inline}.goth #set{display:none}
 .flame{transform-box:fill-box;transform-origin:bottom;animation:flick .32s infinite alternate}
 @keyframes flick{to{transform:scale(.88,1.14) skewX(5deg)}}
+html.wide body{display:block;overflow:hidden}
+html.wide main{width:100%;height:100dvh;padding:8px 1vw;display:flex;flex-direction:column;align-items:center;overflow:auto}
+html.wide main>*{width:100%;flex:none}
+html.wide #map{width:min(98vw,calc(var(--room,70vh) * 1.778));aspect-ratio:16/9;height:auto;margin:8px auto}
+html.wide #stage{margin-top:6px}
+html.wide small{margin:6px}
+html.wide footer{padding:7px 14px}
+html.wide h1{font-size:clamp(22px,3vw,36px)}
+html.wide .row{justify-content:center}
+@media(max-height:560px) and (orientation:landscape){
+html.wide main{padding:3px 1vw}
+html.wide h1,html.wide small,html.wide footer i{display:none}
+html.wide header{justify-content:center}
+html.wide button,html.wide b{font-size:12px;padding:5px 9px}
+html.wide footer,html.wide #stage{font-size:12px}
+html.wide footer p{margin:0}
+html.wide #stage{text-align:center}
+}
+@media(max-width:850px){header,.row{justify-content:center}.row{gap:8px}.row button,.row b{font-size:13px;padding:8px 10px}}
 </style>
-<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button></div></header><section id=panel hidden>
+<main><header><h1>Glitter & Gays</h1><div class=row><b id=score>🦄 0 UP</b><button id=music aria-pressed="false">♫ Music off</button><button id=book>Quests</button><button id=settings aria-controls="panel" aria-expanded="false">⚙ Settings</button><button id=full aria-pressed=false>⛶ Fullscreen</button></div></header><section id=panel hidden>
 <label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option></select></label>
 <label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
 <label>Outfit<select id=look><option>Rainbow tee</option><option>Disco gold</option><option>Pink heart</option><option>Vampire cape</option></select></label>
 <label>Background<select id=bg><option>Follow level</option><option>Meadows</option><option>Sunset</option><option>Nightclub</option><option>Pride party</option></select></label>
-<button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div>
+<label>Soundtrack<select id=song><option>Automatic</option><option>Out &amp; About</option><option>Heels at Sunset</option><option>House of Hoofington</option><option>Love Wins</option><option>Bats on the Dancefloor</option></select></label>
+<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section><div id=stage></div>
 <svg viewBox="0 0 960 540" preserveAspectRatio="none" id=map aria-label="Glitter Meadows. Tap a glowing item to walk to it.">
 <defs>
 <linearGradient id=sky x2="0" y2="1"><stop stop-color="#6fd8ff"/><stop offset="1" stop-color="#ffe6fc"/></linearGradient>
@@ -86,14 +106,41 @@ const $=id=>document.getElementById(id),quests=[
 ['Parade logistics','🏳️‍🌈',325,'Plant the flags in numerical order. The council wanted a spreadsheet. We gave them choreography.',[[107,399],[285,238],[655,459],[842,259],[827,456],[453,260],[284,460]],'order'],
 ['Float malfunction','🎈',350,'Catch the balloons before the entire float becomes an international flight.',[[122,250],[131,441],[298,332],[403,461],[512,244],[641,391],[804,241],[853,467]],'move'],
 ['The last dance','🌹',500,'Bring all six roses to your boyfriend 💜, one by one. You’ve got two hands but one is for posing.',[[106,265],[294,436],[510,238],[850,283],[670,461],[127,462]],'post']]
-let n=0,got=[],x=480,y=380,target=null,keys={},last=0,remark='',until=0
-try{[n,got]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
+let layout=null,n=0,got=[],x=480,y=380,target=null,keys={},last=0,remark='',until=0
+try{[n,got,layout]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
 function add(id,s){$(id).insertAdjacentHTML('beforeend',s)}
 ;['#ff6597','#ffa54e','#ffe875','#65e99e','#52bbff','#b187ff'].forEach((c,i)=>add('rain','<circle cx="350" cy="241" r="'+(225-i*15)+'" fill="none" stroke="'+c+'" stroke-width="16"/>'))
 for(let j=0;j<140;j++){let a=Math.random()*960,b=213+Math.random()*327;add('flora','<g transform="translate('+a+' '+b+')"><path d="M-4-5L0 0L5-7" stroke="#53bd89" stroke-width="3" fill="none"/>'+(j%3?'':'<text font-size="16" fill="'+(j%2?'white':'#ff6896')+'">✿</text>')+'</g>')}
 for(let j=0;j<54;j++)add('glints','<g transform="translate('+Math.random()*960+' '+Math.random()*540+')"><use class="shine" style="animation-delay:-'+Math.random()*3+'s" href="#star"/></g>')
 let carrying=-1
 const hub=[480,350],venues=['Glitter Meadows','Sunset Boulevard','The Glitter Hole','Pride Afterparty']
+function scatter(saved){
+let q=quests[n]
+if(!q)return
+if(Array.isArray(saved)&&saved.length===q[4].length&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))){q[4]=saved;return}
+const moving=q[5]==='move',points=[]
+const distance=(a,b,c,d)=>Math.hypot(Math.max(0,Math.abs(a-c)-(moving?106:0)),Math.max(0,Math.abs(b-d)-(moving?64:0)))
+for(let attempt=0;attempt<400&&points.length<q[4].length;attempt++){
+let a=Math.round(moving?94+Math.random()*772:58+Math.random()*844)
+let b=Math.round(moving?227+Math.random()*239:205+Math.random()*282)
+if(distance(a,b,480,365)<(moving?54:116)||points.some(([c,d])=>distance(a,b,c,d)<(moving?77:115)))continue
+points.push([a,b])
+}
+if(points.length<q[4].length){
+points.length=0
+for(let a of [120,355,605,840])for(let b of [235,461]){
+points.push([a+Math.floor(Math.random()*46)-23,b+Math.floor(Math.random()*18)-9])
+}
+for(let side of [0,1]){
+let i=side?6:0
+if(Math.random()<.65){let j=Math.floor(Math.random()*2);points[i+j][1]=j?396:301}
+}
+for(let i=points.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[points[i],points[j]]=[points[j],points[i]]}
+}
+q[4]=points.slice(0,q[4].length)
+}
+scatter(layout)
+$('shuffle').onclick=()=>{if(quests[n]){scatter();target=null;x=480;y=380;until=0;draw();toggleSettings()}}
 function position(i,t){
 let q=quests[n], [a,b]=q[4][i],phase=t*(.0014+n*.00009)+i*2
 return q[5]==='move'?[a+53*Math.sin(phase),b+32*Math.cos(phase)]:[a,b]}
@@ -110,7 +157,7 @@ const normal=quests.map(q=>q.slice()),darkQuests=[
 ['Witch, please','🔮','Touch the crystal balls in number order. I see a parking fine in your future.'],
 ['Web of lies','🕷️','Catch the spiders. Eight legs each and still no one can walk in heels.'],
 ['Till death do us party','🥀','Bring each rose to your boyfriend 💜 in the middle. Forever is a long time when you’re undead.']]
-const controls=['hair','skin','look','bg'],originalHair=$('wig').innerHTML,originalShirt=$('shirt').innerHTML
+const controls=['hair','skin','look','bg','song'],originalHair=$('wig').innerHTML,originalShirt=$('shirt').innerHTML
 let goth=false
 try{
 let saved=JSON.parse(localStorage.glitterStyle1)
@@ -146,7 +193,7 @@ controls.forEach(id=>$(id).onchange=styleGame)
 function scenery(){
 let level=Math.min(3,Math.floor(n/3)),k=goth?level:($('bg').selectedIndex||level+1)-1
 $('map').setAttribute('aria-label',(goth?'Goth dungeon':venues[k])+'. Tap a glowing item to walk to it.')
-$('stage').textContent=(n===12?'FINALE':'LEVEL '+(n+1)+' / 12')+'  ✦  '+(goth?['The Bloody Crypt','Dungeons & Drag','Club Nosferatu','The Last Rave'][level]:venues[k])+(playing?'  •  ♫ '+(goth?'Bats on the Dancefloor':tracks[level]):'')
+$('stage').textContent=(n===12?'FINALE':'LEVEL '+(n+1)+' / 12')+'  ✦  '+(goth?['The Bloody Crypt','Dungeons & Drag','Club Nosferatu','The Last Rave'][level]:venues[k])+(playing?'  •  ♫ '+tracks[trackIndex()]:'')
 $('set').innerHTML=k?'<rect width="960" height="540" fill="'+['','#ff6546','#240251','#9e2784'][k]+'" opacity="'+[0,.28,.69,.36][k]+'"/>':'' 
 if(k===1)add('set','<circle cx="652" cy="105" r="79" fill="#ff9373" opacity=".42"/><circle cx="652" cy="105" r="56" fill="#fff19b"/><path d="M545 104h214M570 128h174M607 148h117" stroke="#ffac87" stroke-width="7" stroke-linecap="round"/>')
 if(k>1){
@@ -156,7 +203,7 @@ if(k===3)for(let i=0;i<10;i++)add('set','<text x="'+(12+i*97)+'" y="52" font-siz
 }
 function draw(){
 scenery()
-let q=quests[n];$('score').textContent='🦄 '+quests.slice(0,n).reduce((v,r)=>v+r[2],0)+' UP'
+let q=quests[n];$('shuffle').disabled=!q;$('score').textContent='🦄 '+quests.slice(0,n).reduce((v,r)=>v+r[2],0)+' UP'
 $('quest').textContent=q?q[0]+' · +'+q[2]+' UP':goth?'Queen of the Damned 👑':'Rainbow Royalty 👑'
 $('line').textContent=q?q[3]:goth?'You’ve put the rave back in grave. Even the gargoyles are gagging.':'You saved Pride, secured the coffees and somehow made that shirt work. I’m furious.'
 $('count').textContent=q?got.length+' / '+q[4].length:'Encore?'
@@ -172,9 +219,9 @@ if(got.includes(i)||i===carrying)return
 let active=(!order||i===got.length)&&carrying<0
 add('items','<g id="item'+i+'" opacity="'+(active?1:.55)+'" transform="translate('+a+' '+b+')"><circle r="35" fill="'+(active?'#fff891':'#cbafe5')+'" opacity=".8"/><circle r="26" fill="#fffef3" stroke="white" stroke-width="3"/><text text-anchor="middle" y="13" font-size="36">'+(n===4&&!goth?'👩‍🦰':q[1])+'</text>'+(order?'<circle cx="24" cy="-20" r="16" fill="#552079"/><text x="24" y="-13" fill="white" text-anchor="middle" font-size="21">'+(i+1)+'</text>':'<use href="#star" x="23" y="-19" class="shine"/>')+'</g>')})
 }
-try{localStorage.glitterGays1=JSON.stringify([n,got])}catch{}
+try{localStorage.glitterGays1=JSON.stringify([n,got,quests[n]?.[4]||null])}catch{}
 }
-$('count').onclick=()=>{if(n===quests.length){n=0;got=[];until=0;x=480;y=380;target=null;draw()}}
+$('count').onclick=()=>{if(n===quests.length){n=0;got=[];scatter();until=0;x=480;y=380;target=null;draw()}}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
 $('map').onpointerdown=e=>{let r=$('map').getBoundingClientRect();target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
@@ -204,7 +251,7 @@ if(q[5]==='post'&&carrying<0){target=null;carrying=i;draw();ding(false)}
 else{
 carrying=-1;got.push(i);let done=got.length===q[4].length
 ding(done)
-if(done){n++;got=[];target=null;x=480;y=380}
+if(done){n++;got=[];scatter();target=null;x=480;y=380}
 draw()
 if(n<3&&!goth){$('line').textContent=done?'+'+q[2]+' UP! I had my doubts. Several, actually.':['Oh look, he can follow instructions.','That strut deserves its own postcode.','Steady, Beyoncé.','One more, petal.'][got.length-1];until=t+1600}
 }}
@@ -212,7 +259,8 @@ else if(until&&t>until){until=0;$('line').textContent=q[3]}
 }
 }
 requestAnimationFrame(frame)}
-const tracks=['Out & About','Heels at Sunset','House of Hoofington','Love Wins']
+const tracks=['Out & About','Heels at Sunset','House of Hoofington','Love Wins','Bats on the Dancefloor']
+function trackIndex(){return $('song').selectedIndex?$('song').selectedIndex-1:goth?4:Math.min(3,Math.floor(n/3))}
 let ctx,master,playing=false,timer,next,beat=0
 function synth(note,t,len,vol,wave='triangle',kick=false){
 let o=ctx.createOscillator(),g=ctx.createGain()
@@ -225,22 +273,55 @@ function sequence(){
 if(!playing)return
 if(next<ctx.currentTime)next=ctx.currentTime+.02
 while(next<ctx.currentTime+.13){
-let k=Math.min(3,Math.floor(n/3)),j=beat%16,b=Math.floor(beat/16)%4,
-r=[[41,43,40,45],[45,41,36,43],[38,45,41,43],[36,43,45,41]][k][b],
-ch=goth?[0,3,7,10,15]:[0,[38,40,45].includes(r)?3:4,7,12,19],
-tick=goth?15/104:15/[116,120,126,124][k]
+let k=trackIndex(),spooky=k===4,j=beat%16,b=Math.floor(beat/16)%4,
+r=[[41,43,40,45],[45,41,36,43],[38,45,41,43],[36,43,45,41],[38,34,41,33]][k][b],
+ch=spooky?[0,3,7,10,15]:[0,[38,40,45].includes(r)?3:4,7,12,19],
+tick=spooky?15/104:15/[116,120,126,124][k]
 if(j%4===0)synth(0,next,.32,.35,'sine',true)
 if(j%4===2)synth(108,next,.055,.023,'square')
 if(j%8===4)for(let a of [69,76,82,88])synth(a,next,.085,.023,'sawtooth')
 if([0,3,6,8,10,14].includes(j))synth(r+(j===3||j===10?12:0),next,.29,.22)
 if([2,7,10,14].includes(j))ch.slice(0,3).forEach(v=>synth(r+12+v,next,.32,.052,'sawtooth'))
-let lead=[[0,1,2,4,3,2],[2,3,1,0,2,1],[3,2,4,2,1,0],[0,2,3,4,2,3]][k][[0,3,5,9,12,14].indexOf(j)]
-if(lead!==undefined)synth(r+(goth?12:24)+ch[lead],next,goth ? .66 : .39,.104,goth?"sine":"triangle")
+let lead=[[0,1,2,4,3,2],[2,3,1,0,2,1],[3,2,4,2,1,0],[0,2,3,4,2,3],[3,1,2,0,4,1]][k][[0,3,5,9,12,14].indexOf(j)]
+if(lead!==undefined)synth(r+(spooky?12:24)+ch[lead],next,spooky ? .66 : .39,.104,spooky?"sine":"triangle")
 beat++;next+=tick}}
 $('music').onclick=async()=>{
 if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination)}
 if(playing){playing=false;clearInterval(timer);await ctx.suspend()}
 else{await ctx.resume();playing=true;next=ctx.currentTime+.035;sequence();timer=setInterval(sequence,45)}
 $('music').textContent=playing?'♫ Music on':'♫ Music off';$('music').setAttribute('aria-pressed',playing);scenery()}
+$('song').onchange=()=>{
+beat=0;styleGame()
+if(!playing)$('music').click()
+}
+const root=document.documentElement
+function fitGame(){
+if(!root.classList.contains('wide'))return
+let spare=root.clientHeight-38
+for(let el of document.querySelectorAll('main > :not(svg):not(dialog)')){
+if(el.offsetHeight){let css=getComputedStyle(el);spare-=el.offsetHeight+parseFloat(css.marginTop)+parseFloat(css.marginBottom)}
+}
+root.style.setProperty('--room',Math.max(160,Math.floor(spare))+'px')
+}
+function expand(on){
+root.classList.toggle('wide',on)
+$('full').textContent=on?'⛶ Exit fullscreen':'⛶ Fullscreen'
+$('full').setAttribute('aria-pressed',on)
+fitGame()
+}
+$('full').onclick=async()=>{
+if(document.fullscreenElement){await document.exitFullscreen();return}
+if(root.classList.contains('wide')){expand(false);return}
+try{await root.requestFullscreen()}catch{expand(true)}
+}
+document.addEventListener('fullscreenchange',()=>expand(!!document.fullscreenElement))
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'&&!document.fullscreenElement&&$('panel').hidden&&!$('journal').open)expand(false)
+})
+window.addEventListener('resize',fitGame)
+if(typeof ResizeObserver!=='undefined'){
+let resize=new ResizeObserver(fitGame)
+for(let el of document.querySelectorAll('header,footer,#stage,#panel,small'))resize.observe(el)
+}
 styleGame();requestAnimationFrame(frame)
 </script></html>
