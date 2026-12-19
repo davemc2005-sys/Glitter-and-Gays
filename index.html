@@ -220,7 +220,7 @@ body:not(.wreck) #stormButton:not([hidden]){display:grid;place-items:center}
 <section id="titleScreen" aria-labelledby="titleWord"><div id="titleStage"><div id="titleCopy">
 <h2 id="titleWord">Glitter<span>&amp; Gays</span></h2>
 <p id="intro"></p><div id="saveLabel"></div>
-<div id="titleActions"><button id="begin">Start adventure</button><button id="guideButton">How to play</button></div>
+<div id="titleActions"><button id="begin">Start adventure</button><button id="guideButton">How to play</button><button id="peekDisco" style="background:#492569;color:white">🛼 Roller disco</button></div>
 <button id="titleReset" hidden>Reset progress</button></div>
 <svg aria-hidden="true" id="titleArt" viewBox="0 0 500 480">
 <defs><linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#ff7ab7"/></linearGradient></defs>
@@ -913,7 +913,7 @@ $('sprinkles').append(el);return el
 }
 const clamp01=v=>Math.min(1,Math.max(0,v))
 function performanceAt(seconds){
-const t=reduced?14:seconds,cycle=t*2*Math.PI*124/60
+const t=stillDisco?14:seconds,cycle=t*2*Math.PI*124/60
 const newAct=t<2.2?0:t<6?1:t<10?2:t<12.6?3:4
 if(act!==newAct){
 act=newAct
@@ -923,7 +923,7 @@ $('caption').textContent=['Kit made it to Pride. His heels did not.','DJ Hoofing
 $('wrapActions').hidden=act<4
 $('fast').hidden=act===4
 }
-const bob=reduced?0:Math.sin(cycle)
+const bob=stillDisco?0:Math.sin(cycle)
 $('djHead').setAttribute('transform','translate(500 '+(137+5*bob)+') rotate('+4*bob+')')
 $('hooves').setAttribute('transform','rotate('+(bob*4)+')')
 $('lasers').setAttribute('transform','rotate('+(6*Math.sin(t*1.8))+' 500 0)')
@@ -964,22 +964,30 @@ el.setAttribute('opacity',.88)
 el.setAttribute('transform','translate('+((i*173)%980+10+20*Math.sin(i+t*3))+' '+((fall*(132+i%9*17))%620-24)+') rotate('+(t*145+i*21)+')')
 })
 }
-function disco(previewOnly=false){
+let stillDisco=false
+function disco(previewOnly=false,animate=false){
+stillDisco=reduced&&!animate
+$('encore').textContent=stillDisco?'▶ Play animation':'↻ Replay'
 last=performance.now()
 preview=previewOnly;clubOpen=true;showTime=0;act=-1;keys={};target=null
 $('titleScreen').hidden=true;document.querySelector('main').inert=true
 $('disco').hidden=false
 $('clubAudio').textContent=playing?'♫ Music on':'♫ Music off'
 makeCast();performanceAt(0)
-$(reduced?'encore':'fast').focus({preventScroll:true})
+$(stillDisco?'encore':'fast').focus({preventScroll:true})
 }
 $('fast').onclick=()=>{showTime=13;performanceAt(13);$('encore').focus()}
 $('clubAudio').onclick=async()=>{await $('music').onclick();$('clubAudio').textContent=playing?'♫ Music on':'♫ Music off'}
-$('encore').onclick=()=>disco(preview)
+$('encore').onclick=()=>disco(preview,true)
+$('peekDisco').onclick=()=>disco(true)
+window.addEventListener('hashchange',()=>{
+if(location.hash==='#disco'&&!clubOpen)disco(true)
+else if(clubOpen&&preview&&location.hash!=='#disco')$('clubHome').click()
+})
 $('clubHome').onclick=()=>{clubOpen=false;$('disco').hidden=true;if(location.hash==='#disco')history.replaceState(null,'',location.pathname+location.search);home()}
 function frame(now){
 if(clubOpen){
-if(!document.hidden&&!reduced){showTime+=Math.min(100,Math.max(0,now-last))/1000;performanceAt(showTime)}
+if(!document.hidden&&!stillDisco){showTime+=Math.min(100,Math.max(0,now-last))/1000;performanceAt(showTime)}
 last=now;requestAnimationFrame(frame);return
 }
 let delta=Math.min(37.5,Math.max(0,now-last));last=now
@@ -1253,6 +1261,7 @@ $('titleScreen').hidden=false
 $('titleWord').innerHTML=(goth?'Gargoyles':'Glitter')+'<span>&amp; Gays</span>'
 $('titlePet').setAttribute('href',goth?'#snapper':'#pony')
 $('intro').textContent=goth?'Kit’s got a date with his boyfriend and twelve dungeons to cross. Collect Unicorn Points and dodge the crocodiles. That leather is dry-clean only.':'Kit’s late for his boyfriend’s Pride party. Help him through 12 quests, earn Unicorn Points and dodge the hungry unicorns. In those heels? Good luck, darling.'
+$('peekDisco').hidden=n===quests.length
 $('begin').textContent=started?(n===quests.length?'View finale':'Continue'):'Start adventure'
 $('saveLabel').textContent=started?(n===quests.length?'All 12 quests complete':'Level '+(n+1)+' · '+quests[n][0])+' · '+points()+' UP':''
 $('titleReset').hidden=!started
