@@ -876,6 +876,7 @@ parts[el.id]=el;el.removeAttribute('id');el.removeAttribute('display')
 }
 const skin=$('face').getAttribute('fill')
 model.style.setProperty('--skin',skin)
+if(i>=4)model.setAttribute('fill',skin)
 model.setAttribute('stroke',i<4?'#522e59':i===4?'#511433':'#160f22')
 model.setAttribute('stroke-width',i<4?'4':'2.5')
 model.setAttribute('stroke-linecap','round')
@@ -932,12 +933,12 @@ for(let {root,model,parts,skates,i} of cast){
 let phase=i*Math.PI/3+(t-2)*.86,beat=Math.sin(cycle+i),stride=Math.cos(cycle*.5+i)
 let enter=clamp01((t-.2-i*.27)/1.55),line=clamp01((t-10-i*.1)/1.75)
 enter=enter*enter*(3-2*enter);line=line*line*(3-2*line)
-let ax=500+388*Math.cos(phase),ay=427+100*Math.sin(phase)
+let ax=500+388*Math.cos(phase),ay=438+93*Math.sin(phase)
 let slot=[0,5,1,4,2,3][i]
 let x=((i%2?1120:-120)*(1-enter)+ax*enter)*(1-line)+(105+slot*158)*line
-let y=(ay*(1-line)+(i<4?443:492)*line)
+let y=(ay*(1-line)+(i<4?452:492)*line)
 let scale=((.85+(y-327)/500)*(1-line)+1.15*line)*(i<4?1.04:.82)
-let lean=(1-line)*Math.sin(phase)*12+beat*3
+let lean=(1-line)*Math.sin(phase)*9+beat*3
 root.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')
 model.setAttribute('transform','rotate('+lean+')')
 let rotate=(id,angle,cx,cy)=>parts[id]?.setAttribute('transform','rotate('+angle+' '+cx+' '+cy+')')
@@ -949,7 +950,7 @@ let d=j?1:-1,a=8*stride*d*(1-line)
 rotate(j?'armR':'armL',-24+beat*d*29-line*33,17,-67)
 rotate('flex'+j,-45+beat*d*36-line*64,29,-86)
 rotate(j?'legR':'legL',a,0,-42);rotate('boot'+j,-a*d,8,-43)
-let px=(i<4?12:i===4?10:16)*d-a*.56
+let px=(i<4?13:i===4?12:16)*d-a*.56
 skates[j].setAttribute('transform','translate('+px+' '+(-Math.max(0,d*stride)*3)+')')
 }
 rows.push([y,root])
