@@ -143,9 +143,80 @@ body.wreck main{pointer-events:none;user-select:none}
 @media(max-width:850px){#arena:has(#stormButton:not([hidden])) #powerText{display:none}}
 body:not(.wreck) #stormButton:not([hidden]){display:grid;place-items:center}
 }
-</style>
+#titleScreen{position:fixed;inset:0;z-index:15;overflow:auto;background:radial-gradient(ellipse at 77% 50%,#7844ae 0%,transparent 55%),linear-gradient(145deg,#241147,#40206d 58%,#1f113e);isolation:isolate;display:grid;place-items:center}
+.goth #titleScreen{background:radial-gradient(ellipse at 77% 50%,#842e54,transparent 60%),linear-gradient(145deg,#160f23,#391529)}
+#titleScreen:before{content:'';position:absolute;top:0;width:100%;height:6px;background:linear-gradient(90deg,#ff65b6,#ffc458,#fff284,#65edc2,#71b4ff,#ae7aff)}
+#titleStage{display:grid;grid-template-columns:1fr 1fr;align-items:center;width:min(1170px,94vw);padding:36px 0;position:relative}
+#titleCopy{padding-left:5%;z-index:1}
+#titleWord{font:italic 1000 clamp(66px,min(8vw,13vh),118px)/.93 'Arial Black',system-ui,sans-serif;letter-spacing:-.068em;transform:rotate(-6deg);text-shadow:0 .065em #753b9f,0 .1em #1c0d32;margin:0 0 .44em;width:max-content}
+#titleWord span{display:block;color:var(--pop)}
+.goth #titleWord{font-size:clamp(44px,6vw,85px);text-shadow:0 .065em #982f55,0 .1em #160816}
+#intro{font:500 clamp(16px,1.38vw,21px)/1.5 system-ui;max-width:42ch;color:#f7e9ff;margin:18px 0}
+#titleArt{width:110%;margin-left:-6%;overflow:visible;--player:scale(1);pointer-events:none}
+#titleArt .float{animation:float 3s ease-in-out infinite;transform-origin:center}
+@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}
+#titleActions,#resetActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#titleActions button,#resetActions button,#guideBack{padding:14px 22px;border-radius:16px;font-size:17px;font-weight:800}
+#begin,#guideBack,#keep{background:var(--gold);box-shadow:0 5px #c78235;color:#3c1b40}
+#guideButton,#erase{background:#ffffff12;border:2px solid #ffffff55}
+#titleActions button:hover,#resetActions button:hover,#guideBack:hover{transform:translateY(-2px);filter:brightness(1.1)}
+#saveLabel{display:block;color:var(--gold);font:bold 13px system-ui;margin:0 0 18px}
+#titleReset{font-size:14px;margin-top:22px;color:#e7cffc;text-decoration:underline;text-underline-offset:4px;padding:5px}
+#guide{width:min(530px,94vw)}
+#guide h2,#confirmReset h2{margin:0 0 12px;color:var(--pop);font:900 26px system-ui}
+#guide p,#confirmReset p{font:500 15px/1.5 system-ui;color:#f8efff;margin:12px 0}
+#guide strong{color:var(--gold)}
+#guideBack{margin:8px 0;width:100%}
+#resetActions button{font-size:15px;padding:12px 14px}
+#erase{color:#ffbbcc}
+#returnTitle{border-top:1px solid #ffffff22;border-radius:0 0 13px 13px}
+#resetGame{color:#ffc6d9}
+@media(max-height:850px){#rail nav{gap:2px}#rail nav button{min-height:36px;padding-block:8px}#rail{gap:14px}#hints{font-size:12px;line-height:1.35}}
+@media(max-height:720px){#rail #hints{display:none}}
+@media(max-width:720px) and (orientation:portrait){
+#titleStage{display:flex;flex-direction:column;padding:22px 0 26px}
+#titleArt{order:-1;width:min(68vw,33dvh);margin:0 0 -2vh}
+#titleCopy{padding:0;text-align:center}
+#titleWord,.goth #titleWord{font-size:clamp(48px,8.2dvh,76px);margin:0 auto .4em}
+.goth #titleWord{font-size:min(14vw,6.6dvh)}
+#intro{margin:16px auto;font-size:16px;width:92%}
+#titleActions{justify-content:center;gap:10px}
+#titleActions button{padding:13px 15px;font-size:15px}
+}
+@media(max-height:520px) and (orientation:landscape){
+#titleStage{grid-template-columns:1.3fr 1fr;padding:18px 0}
+#titleWord,.goth #titleWord{font-size:13vh}
+#intro{font-size:14px;margin:10px 0}
+#titleActions button{padding:9px 12px;font-size:14px}
+#titleReset,#saveLabel{margin:10px 0 0}
+#saveLabel{margin-bottom:9px}
+#titleArt{max-height:84vh}
+}
+@media(prefers-reduced-motion:reduce){#titleArt .float{animation:none}}</style>
+<section id="titleScreen" aria-labelledby="titleWord"><div id="titleStage"><div id="titleCopy">
+<h2 id="titleWord">Glitter<span>&amp; Gays</span></h2>
+<p id="intro"></p><div id="saveLabel"></div>
+<div id="titleActions"><button id="begin">Start adventure</button><button id="guideButton">How to play</button></div>
+<button id="titleReset" hidden>Reset progress</button></div>
+<svg aria-hidden="true" id="titleArt" viewBox="0 0 500 480">
+<defs><linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#ff7ab7"/></linearGradient></defs>
+<circle cx="250" cy="239" r="182" fill="url(#moon)"/>
+<path d="M37 245 a213 213 0 0 1 426 0" fill="none" stroke="#ff669d" stroke-width="7" stroke-linecap="round"/><path d="M43 245 a207 207 0 0 1 414 0" fill="none" stroke="#ffb34d" stroke-width="7" stroke-linecap="round"/><path d="M49 245 a201 201 0 0 1 402 0" fill="none" stroke="#fff174" stroke-width="7" stroke-linecap="round"/><path d="M55 245 a195 195 0 0 1 390 0" fill="none" stroke="#67e6b9" stroke-width="7" stroke-linecap="round"/><path d="M61 245 a189 189 0 0 1 378 0" fill="none" stroke="#719dff" stroke-width="7" stroke-linecap="round"/><path d="M67 245 a183 183 0 0 1 366 0" fill="none" stroke="#b994ff" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="250" cy="421" rx="173" ry="25" fill="#16092c" opacity=".32"/>
+<g class="float"><g stroke="#522e59" stroke-width="4" stroke-linecap="round" transform="translate(250 421) scale(2.15)"><use href="#classic"/><use href="#showgirl"/></g></g>
+<use id="titlePet" href="#pony" transform="translate(82 403) scale(1.44)"/>
+<g transform="translate(50 112) scale(1.4)"><use href="#star" class="shine"/></g><g transform="translate(110 230) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(375 54) scale(1.6)"><use href="#star" class="shine"/></g><g transform="translate(449 330) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(390 410) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(62 310) scale(0.8)"><use href="#star" class="shine"/></g><g transform="translate(455 146) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(16 198) scale(0.8)"><use href="#star" class="shine"/></g><g transform="translate(176 52) scale(1.2)"><use href="#star" class="shine"/></g>
+</svg></div></section>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">How to play</h2>
+<p><strong>Strut your stuff.</strong> Tap or click where you want Kit to go, or use WASD or the arrow keys. Walk right up to an item to collect it.</p>
+<p><strong>Follow the quest.</strong> Read the task below the play area. Chase moving items, follow numbers in order, or carry deliveries to the centre one at a time.</p>
+<p><strong>Protect your points.</strong> Finish quests to earn Unicorn Points (UP). Dodge unicorns and Goth Mode crocodiles. Difficulty in Settings determines how much each bite costs.</p>
+<p><strong>Grab a boost.</strong> Catch a rainbow tornado or a coffin for six seconds of extra speed and protection.</p>
+<p><strong>Take five.</strong> Press P or choose Pause. On mobile, open the ☰ menu first. Your progress saves in this browser.</p>
+<button id="guideBack">Back to title</button></dialog>
+<dialog id="confirmReset" aria-labelledby="resetTitle"><h2 id="resetTitle">Reset progress?</h2><p id="resetDetail"></p><p>Your outfit, music preferences and other settings will stay. This can’t be undone.</p><div id="resetActions"><button id="keep" autofocus>Keep playing</button><button id="erase">Reset progress</button></div></dialog>
 <main><aside id="rail"><h1 id="brand"></h1><section><div class="tag" id="chapter"></div><div id="progress"></div></section>
-<nav id="controls" aria-label="Game controls"><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button></nav>
+<nav id="controls" aria-label="Game controls"><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button><button id="returnTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Return to title</button><button id="resetGame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4V10H10M4 10A8 8 0 1 1 5 17"/></svg>Reset progress</button></nav>
 <section id=panel hidden><div class="dialogTitle">Settings</div>
 <label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option><option>Pink beehive</option></select></label>
 <label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
@@ -563,6 +634,7 @@ let r=$('map').getBoundingClientRect()
 if(paused){togglePause();return}
 target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
 onkeydown=e=>{
+if(atTitle||$('confirmReset').open)return
 if(wreck){if(e.key==='Escape'||e.key===' '){e.preventDefault();if(!e.repeat)repair()}return}
 if(paused&&$('panel').hidden&&!mobile.open&&!$('journal').open&&(e.code==='Space'||e.key===' ')){e.preventDefault();if(!e.repeat)tornado();return}
 if(!$('panel').hidden){if(e.key==='Escape'){e.preventDefault();toggleSettings()};return}if($('journal').open||mobile.open)return;if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!e.repeat)togglePause();return}if(paused)return;if(/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[wasd])$/i.test(e.key)){e.preventDefault();keys[e.key.toLowerCase()]=1;target=null}}
@@ -712,7 +784,7 @@ swing('arms',30*kick,0,-42)
 }
 function frame(now){
 let delta=Math.min(37.5,Math.max(0,now-last));last=now
-if(wreck||document.hidden||mobile.open&&$('panel').hidden){requestAnimationFrame(frame);return}
+if(atTitle||$('confirmReset').open||wreck||document.hidden||mobile.open&&$('panel').hidden){requestAnimationFrame(frame);return}
 if(paused&&$('panel').hidden){dance(now);requestAnimationFrame(frame);return}
 if($('panel').hidden&&!$('journal').open)clock+=delta
 let t=clock,step=delta*.32*(boost>0?1.65:1)
@@ -844,5 +916,52 @@ if(typeof ResizeObserver!=='undefined'){
 let resize=new ResizeObserver(fitGame)
 resize.observe($('map'))
 }
-relocate();styleGame();requestAnimationFrame(frame)
+let atTitle=true,started=n>0||got.length>0||losses>0
+try{started=started||localStorage.glitterStarted==='yes'}catch{}
+function closeControls(){
+if(mobile.open)dismiss()
+if(!$('panel').hidden)toggleSettings()
+keys={};target=null
+}
+function home(){
+closeControls()
+if(paused)togglePause()
+pose=0;perform(clock,false,0)
+atTitle=true
+document.querySelector('main').inert=true
+$('titleScreen').hidden=false
+$('titleWord').innerHTML=(goth?'Gargoyles':'Glitter')+'<span>&amp; Gays</span>'
+$('titlePet').setAttribute('href',goth?'#snapper':'#pony')
+$('intro').textContent=goth?'Kit’s got a date with his boyfriend and twelve dungeons to cross. Collect Unicorn Points and dodge the crocodiles. That leather is dry-clean only.':'Kit’s late for his boyfriend’s Pride party. Help him through 12 quests, earn Unicorn Points and dodge the hungry unicorns. In those heels? Good luck, darling.'
+$('begin').textContent=started?(n===quests.length?'View finale':'Continue'):'Start adventure'
+$('saveLabel').textContent=started?(n===quests.length?'All 12 quests complete':'Level '+(n+1)+' · '+quests[n][0])+' · '+points()+' UP':''
+$('titleReset').hidden=!started
+$('titleScreen').scrollTop=0
+}
+$('begin').onclick=()=>{
+started=true
+try{localStorage.glitterStarted='yes'}catch{}
+$('titleScreen').hidden=true;document.querySelector('main').inert=false;atTitle=false
+$('trails').innerHTML='';particles=[]
+grace=Math.max(grace,1.6);last=performance.now();fitGame()
+}
+$('returnTitle').onclick=home
+$('guideButton').onclick=()=>$('guide').showModal()
+$('guideBack').onclick=()=>$('guide').close()
+$('titleReset').onclick=$('resetGame').onclick=()=>{
+keys={}
+$('resetDetail').textContent='Start again at level 1 with 0 UP? This clears all quest progress and your current score of '+points()+' UP in this browser.'
+$('keep').textContent=atTitle?'Cancel':'Keep playing'
+$('confirmReset').showModal()
+}
+$('keep').onclick=()=>$('confirmReset').close()
+$('erase').onclick=()=>{
+$('confirmReset').close()
+started=false
+try{localStorage.removeItem('glitterStarted')}catch{}
+n=0;losses=0;got=[];carrying=-1;until=0;pose=0;clock=0;lastStar=0;particles=[];$('trails').innerHTML=''
+x=480;y=380;bonus=null;boost=0;delay=5+Math.random()*4;currentRoom=-1
+scatter();home();draw();perform(0,false,0);$('bob').setAttribute('transform','translate(0 0)')
+}
+relocate();styleGame();home();requestAnimationFrame(frame)
 </script></html>
