@@ -490,7 +490,25 @@ footer i,footer .eyebrow{display:none}
 <g id="accessory" style="transform:var(--player)" stroke="none"></g><g id="paintLayer" style="transform:var(--player)" stroke="none">
 <g id="paintKit"><ellipse fill="#432135" opacity=".24" rx="36" ry="6"/>
 <use id="restKit" href="#art16" transform="translate(0 -73) scale(1.46)"/>
-<use id="walkKit" href="#art17" transform="translate(0 -73) scale(1.46)"/>
+<defs>
+<clipPath id="hemCut"><path d="M0 0H400V330H302L279 300Q248 279 171 323Q146 340 117 342L92 357L64 399H0Z"/></clipPath>
+<linearGradient id="legLight"><stop stop-color="#92381d"/><stop offset=".32" stop-color="#cf6536"/><stop offset=".76" stop-color="#ffad70"/><stop offset="1" stop-color="#c3592e"/></linearGradient>
+<linearGradient id="legShade"><stop stop-color="#702817"/><stop offset=".64" stop-color="#c66436"/><stop offset="1" stop-color="#ea8a49"/></linearGradient>
+<linearGradient id="pinkShoe" x2=".25" y2="1"><stop stop-color="#fff4d0"/><stop offset=".34" stop-color="#f95abb"/><stop offset=".65" stop-color="#9b1268"/><stop offset="1" stop-color="#ff66b3"/></linearGradient>
+<g id="heelShape" stroke-linejoin="round">
+<path fill="#de7341" d="M-12 -4H12Q12 18 47 33L50 46H14L-12 22Z"/>
+<path fill="url(#pinkShoe)" stroke="#73174f" stroke-width="3" d="M-14 9Q-25 17 -18 32L-12 63H-6L-7 31Q0 25 18 59Q22 68 53 63Q68 60 60 44Q58 37 44 33L26 41Q7 34 -14 9Z"/>
+<path fill="url(#pinkShoe)" stroke="#952065" stroke-width="2" d="M-16 -11L15 -8L15 1L-16 -2Z"/>
+<path d="M22 50Q47 57 60 46" fill="none" stroke="#ffb2d7" stroke-width="4"/>
+<use href="#star" transform="translate(32 42) scale(.74)"/><use href="#star" transform="translate(-10 -7) scale(.55)"/>
+</g></defs>
+<g id="walkKit" transform="scale(.293) translate(-218 -496)" display="none"><g fill="url(#legShade)" stroke="#873522" stroke-width="1.5">
+ <path id="calf0" d="M-18 0Q-24 20 -13 43L-10 78H11Q11 51 18 24Q22 9 17 0Q0 -19 -18 0Z"/>
+ <path id="thigh0" d="M-30 -12Q-35 14 -19 76Q0 101 18 76Q24 42 30 3Q26 -37 -30 -12Z"/>
+ <g id="pump0" stroke="none"><use href="#heelShape"/></g></g><g fill="url(#legLight)" stroke="#873522" stroke-width="1.5">
+ <path id="calf1" d="M-18 0Q-24 20 -13 43L-10 78H11Q11 51 18 24Q22 9 17 0Q0 -19 -18 0Z"/>
+ <path id="thigh1" d="M-30 -12Q-35 14 -19 76Q0 101 18 76Q24 42 30 3Q26 -37 -30 -12Z"/>
+ <g id="pump1" stroke="none"><use href="#heelShape"/></g></g><g id="runwayTop" clip-path="url(#hemCut)"><use href="#art17" transform="translate(200 249) scale(4.98)"/></g></g>
 <use href="#star" x="16" y="-69" class="shine"/><use href="#star" x="-21" y="-47" class="shine"/></g></g><g id=classic><ellipse rx="33" ry="8" fill="#356179" opacity=".28" stroke="none"/>
 <g id=bob><g id=cape></g><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
 <path d="M-15-42L-29-28M15-42L29-28" stroke-width="10" id=arms stroke="#b56a51"/>
@@ -889,11 +907,39 @@ function flyToTray(origin,index,done){
   Array.from(tray.querySelectorAll('.filled')).forEach((el,j)=>el.animate([{transform:'translateY(0)'},{transform:'translateY(-11px) scale(1.13)'},{transform:'translateY(0)'}],{duration:330,delay:620+j*77}))
  }
 }
+// Distances are in map units. Local joint coordinates match the 400 x 498 costume.
+let promenade=0
+function runwayStep(distance,wave){
+ promenade=(promenade+distance*2*Math.PI/216)%(2*Math.PI)
+ const beat=Math.sin(promenade),rise=10*beat*beat
+ const sway=6*beat
+ $('runwayTop').setAttribute('transform','translate('+sway+' '+(-rise)+') rotate('+(-beat*3+wave*7)+' 218 300)')
+ for(let j=0;j<2;j++){
+  const phase=(promenade/Math.PI+j)%2
+  const air=phase>1?Math.sin((phase-1)*Math.PI):0
+  const reach=phase<=1?1-2*phase:-Math.cos((phase-1)*Math.PI)
+  const hipX=208+j*26+sway,hipY=307-rise
+  const ankleX=199+j*12+76*reach,ankleY=431-48*air*air
+  // Solve a bent knee between the hip and planted or swinging ankle.
+  const dx=ankleX-hipX,dy=ankleY-hipY,len=Math.hypot(dx,dy)
+  const bend=Math.sqrt(Math.max(0,76*76-len*len/4))/len
+  const kx=hipX+dx*.5+dy*bend,ky=hipY+dy*.5-dx*bend
+  function segment(id,x,y,u,v){
+   const angle=Math.atan2(-u,v)*180/Math.PI
+   $(id+j).setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale(1 '+Math.hypot(u,v)/76+')')
+  }
+  segment('thigh',hipX,hipY,kx-hipX,ky-hipY)
+  segment('calf',kx,ky,ankleX-kx,ankleY-ky)
+  $('pump'+j).setAttribute('transform','translate('+ankleX+' '+ankleY+') rotate('+(air*23)+')')
+ }
+}
 function artMotion(t,move,dx,s,wave){
  if(dx)facing=Math.sign(dx)
  if($('hero').classList.contains('illustrated')){
-  $('paintKit').setAttribute('transform','translate(0 '+(-wave*12-Math.abs(s)*4)+') scale('+facing+' 1) rotate('+(s*3+wave*8)+' 0 -50)')
-  const stride=(move&&!reduced)||wave>.3
+  const stride=move>0&&!reduced
+  if(stride)runwayStep(move,wave)
+  else promenade=0
+  $('paintKit').setAttribute('transform','scale('+facing+' 1)'+(stride?'':' rotate('+(s*3+wave*8)+' 0 -50)'))
   $('restKit').setAttribute('display',stride?'none':'inline')
   $('walkKit').setAttribute('display',stride?'inline':'none')
  }
@@ -1466,9 +1512,10 @@ if(!$('panel').hidden){perform(t,false,0);$('hero').setAttribute('transform',mob
 let dx=+(!!(keys.d||keys.arrowright))-(!!(keys.a||keys.arrowleft)),dy=+(!!(keys.s||keys.arrowdown))-(!!(keys.w||keys.arrowup))
 let tapping=!!target;if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<=step)target=null}
 let d=Math.hypot(dx,dy),speed=d?(tapping?Math.min(step,d):step)/d:0
+const oldX=x,oldY=y
 x=Math.max(diva?55:33,Math.min(diva?905:927,x+dx*speed));y=Math.max(190,Math.min(527,y+dy*speed))
 $('hero').setAttribute('transform','translate('+x+' '+y+')')
-perform(t,d,dx);$('bob').setAttribute('transform','translate(0 '+(d?-6*Math.abs(Math.sin(t/85)):2*Math.sin(t/400))+')')
+perform(t,Math.hypot(x-oldX,y-oldY),x-oldX);$('bob').setAttribute('transform','translate(0 '+(d?-6*Math.abs(Math.sin(t/85)):2*Math.sin(t/400))+')')
 if(quests[n]){powerTick(delta/1000,t);roam(delta/1000)}
 let q=quests[n],i=-1
 if(q){
