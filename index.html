@@ -508,7 +508,10 @@ footer i,footer .eyebrow{display:none}
  <g id="pump0" stroke="none"><use href="#heelShape"/></g></g><g fill="url(#legLight)" stroke="#873522" stroke-width="1.5">
  <path id="calf1" d="M-18 0Q-24 20 -13 43L-10 78H11Q11 51 18 24Q22 9 17 0Q0 -19 -18 0Z"/>
  <path id="thigh1" d="M-30 -12Q-35 14 -19 76Q0 101 18 76Q24 42 30 3Q26 -37 -30 -12Z"/>
- <g id="pump1" stroke="none"><use href="#heelShape"/></g></g><g id="runwayTop" clip-path="url(#hemCut)"><use href="#art17" transform="translate(200 249) scale(4.98)"/></g></g>
+ <g id="pump1" stroke="none"><use href="#heelShape"/></g></g><g id="runwayTop"><g id="stageTiara" display="none" transform="translate(166 19) rotate(-12)" stroke="#9b4823" stroke-width="3">
+<path fill="#ffcf36" d="M-45 -30L-20 -14L0 -46L21 -14L45 -30L34 5H-35Z"/>
+<circle cy="-12" r="8" fill="#f73d9d"/><path stroke="#fff1a2" stroke-width="5" d="M-34 -2H34"/>
+<use href="#star" transform="translate(0 -45)"/></g><g clip-path="url(#hemCut)"><use href="#art17" transform="translate(200 249) scale(4.98)"/></g></g></g>
 <use href="#star" x="16" y="-69" class="shine"/><use href="#star" x="-21" y="-47" class="shine"/></g></g><g id=classic><ellipse rx="33" ry="8" fill="#356179" opacity=".28" stroke="none"/>
 <g id=bob><g id=cape></g><path d="M-10-23V-6H-17M10-23V-6H17" stroke-width="11" fill="none"/>
 <path d="M-15-42L-29-28M15-42L29-28" stroke-width="10" id=arms stroke="#b56a51"/>
@@ -911,15 +914,19 @@ function flyToTray(origin,index,done){
 let promenade=0
 function runwayStep(distance,wave){
  promenade=(promenade+distance*2*Math.PI/216)%(2*Math.PI)
- const beat=Math.sin(promenade),rise=10*beat*beat
+ poseLegs(promenade,wave,false)
+}
+function poseLegs(angle,wave,show){
+ const beat=Math.sin(angle),rise=10*beat*beat
  const sway=6*beat
  $('runwayTop').setAttribute('transform','translate('+sway+' '+(-rise)+') rotate('+(-beat*3+wave*7)+' 218 300)')
  for(let j=0;j<2;j++){
-  const phase=(promenade/Math.PI+j)%2
+  const phase=(angle/Math.PI+j)%2
   const air=phase>1?Math.sin((phase-1)*Math.PI):0
   const reach=phase<=1?1-2*phase:-Math.cos((phase-1)*Math.PI)
   const hipX=208+j*26+sway,hipY=307-rise
-  const ankleX=199+j*12+76*reach,ankleY=431-48*air*air
+  const kickOut=show?air*air:0
+  const ankleX=199+j*12+(show?45:76)*reach+110*kickOut,ankleY=431-48*air*air-43*kickOut
   // Solve a bent knee between the hip and planted or swinging ankle.
   const dx=ankleX-hipX,dy=ankleY-hipY,len=Math.hypot(dx,dy)
   const bend=Math.sqrt(Math.max(0,76*76-len*len/4))/len
@@ -1035,7 +1042,7 @@ $('wig').innerHTML=hairStyles[hair]
 $('cape').innerHTML=look===3||goth?'<path fill="#9d123f" d="M-41-63H41L23-43L40-9L23-16L0-6L-25-16L-40-9L-23-43Z"/>':''
 $('shirt').innerHTML=shirtArt(look)
 diva=look===4;wardrobe()
-$('hero').classList.toggle('illustrated',diva&&!goth&&hair===5&&skin===0&&!paused)
+$('hero').classList.toggle('illustrated',diva&&!goth&&hair===5&&skin===0)
 $('hair').disabled=goth&&diva
 $('hair').parentElement.firstChild.textContent=goth&&diva?'Biker cap':'Hair'
 $('classic').setAttribute('display',diva?'none':'inline')
@@ -1331,10 +1338,11 @@ stormFrame=requestAnimationFrame(blast)
 stormFrame=requestAnimationFrame(blast)
 }
 $('stormButton').onclick=tornado
+let stageStart=0,stageScale=1.87
 function togglePause(){
 if(!$('panel').hidden)toggleSettings()
 paused=!paused;
-$('hero').classList.toggle('illustrated',!paused&&!goth&&diva&&$('hair').selectedIndex===5&&$('skin').selectedIndex===0)
+if(paused)stageStart=performance.now()
 $('cargo').style.display=paused?'none':''
 keys={};$('stormButton').hidden=!paused
 $('pauseLabel').textContent=paused?'Resume':'Pause'
@@ -1342,6 +1350,8 @@ $('pause').setAttribute('aria-pressed',paused)
 $('showtime').setAttribute('display',paused?'inline':'none')
 $('hero').setAttribute('opacity',1)
 if(!paused){
+$('stageTiara').setAttribute('display','none')
+if($('hero').classList.contains('illustrated'))artMotion(clock,0,0,0,0)
 $('hero').setAttribute('transform','translate('+x+' '+y+')')
 $('arms').setAttribute('transform','translate(0 0)')
 }
@@ -1349,6 +1359,20 @@ $('arms').setAttribute('transform','translate(0 0)')
 $('pause').onclick=togglePause
 function dance(now){
 let phase=reduced?0:now*Math.PI/490,s=Math.sin(phase),bob=Math.abs(Math.sin(phase*2)),kick=Math.cos(phase)
+if($('hero').classList.contains('illustrated')){
+ // Four-count alternating kicks, then a change of direction. Keep gameplay facing intact.
+ const beat=reduced?0:Math.max(0,now-stageStart)*Math.PI/490
+ const side=Math.floor(beat/(4*Math.PI))%2?-1:1
+ const shimmy=Math.sin(beat),hop=Math.sin(beat*2)**2
+ $('hero').setAttribute('transform','translate('+(480+side*42*shimmy)+' '+(438-14*hop)+') scale('+stageScale+')')
+ $('paintKit').setAttribute('transform','scale('+side+' 1) rotate('+(shimmy*5)+' 0 -45)')
+ $('restKit').setAttribute('display','none')
+ $('walkKit').setAttribute('display','inline')
+ $('stageTiara').setAttribute('display',n>=3?'inline':'none')
+ poseLegs(beat,Math.sin(beat*2),true)
+ $('beams').setAttribute('transform','rotate('+(-8*shimmy)+' 480 430)')
+ return
+}
 let scale=diva?1.87:2.28
 $('hero').setAttribute('transform','translate('+(480+52*s)+' '+(438-17*bob)+') rotate('+(s*8)+') scale('+scale+')')
 $('beams').setAttribute('transform','rotate('+(-8*s)+' 480 430)')
@@ -1749,6 +1773,7 @@ let sx=Math.min(1.67,Math.max(.81,1/Math.sqrt(ratio))),sy=sx*ratio
 const arc=Math.min(1.75,.84/ratio)
 $('rain').setAttribute('transform','translate('+(ratio<.7?480:350)+ ' 193) scale('+arc+' '+arc*ratio+') translate(-350 -211)')
 previewScale=Math.min(2.15,2.18/sy)
+stageScale=Math.min(2.35/Math.min(sx,1.45),2.06/(Math.min(sx,1.45)*ratio))
 $('map').style.setProperty('--size','scale('+sx+','+sy+')')
 $('map').style.setProperty('--player','scale('+Math.min(sx,1.45)+','+Math.min(sx,1.45)*ratio+')')
 }
