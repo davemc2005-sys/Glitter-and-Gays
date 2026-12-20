@@ -916,28 +916,35 @@ function runwayStep(distance,wave){
  promenade=(promenade+distance*2*Math.PI/216)%(2*Math.PI)
  poseLegs(promenade,wave,false)
 }
-function poseLegs(angle,wave,show){
+function poseLegs(angle,wave,show,rink=null){
+ const joint=rink?id=>rink[id]:$
  const beat=Math.sin(angle),rise=10*beat*beat
  const sway=6*beat
- $('runwayTop').setAttribute('transform','translate('+sway+' '+(-rise)+') rotate('+(-beat*3+wave*7)+' 218 300)')
+ joint('runwayTop').setAttribute('transform','translate('+sway+' '+(-rise)+') rotate('+(-beat*3+wave*7)+' 218 300)')
  for(let j=0;j<2;j++){
   const phase=(angle/Math.PI+j)%2
   const air=phase>1?Math.sin((phase-1)*Math.PI):0
   const reach=phase<=1?1-2*phase:-Math.cos((phase-1)*Math.PI)
   const hipX=208+j*26+sway,hipY=307-rise
   const kickOut=show?air*air:0
-  const ankleX=199+j*12+(show?45:76)*reach+110*kickOut,ankleY=431-48*air*air-43*kickOut
+  let ankleX=199+j*12+(show?45:76)*reach+110*kickOut,ankleY=431-48*air*air-43*kickOut
+  if(rink){
+   // Keep the skates separated, with alternating pushes on the beat.
+   const side=j?1:-1,push=side*Math.cos(angle)
+   ankleX=218+side*(50+16*push)
+   ankleY=436-18*Math.max(0,push)
+  }
   // Solve a bent knee between the hip and planted or swinging ankle.
   const dx=ankleX-hipX,dy=ankleY-hipY,len=Math.hypot(dx,dy)
   const bend=Math.sqrt(Math.max(0,76*76-len*len/4))/len
   const kx=hipX+dx*.5+dy*bend,ky=hipY+dy*.5-dx*bend
   function segment(id,x,y,u,v){
    const angle=Math.atan2(-u,v)*180/Math.PI
-   $(id+j).setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale(1 '+Math.hypot(u,v)/76+')')
+   joint(id+j).setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale(1 '+Math.hypot(u,v)/76+')')
   }
   segment('thigh',hipX,hipY,kx-hipX,ky-hipY)
   segment('calf',kx,ky,ankleX-kx,ankleY-ky)
-  $('pump'+j).setAttribute('transform','translate('+ankleX+' '+ankleY+') rotate('+(air*23)+')')
+  joint('pump'+j).setAttribute('transform','translate('+ankleX+' '+ankleY+') rotate('+(rink?0:air*23)+')')
  }
 }
 function artMotion(t,move,dx,s,wave){
@@ -1398,7 +1405,7 @@ for(let [k,v] of Object.entries(attrs))node.setAttribute(k,v)
 return node
 }
 function kitOnWheels(i){
-const root=vector('g'),suit=i===4?'stride':i===5?'biker':'classic'
+const root=vector('g'),suit=i===4?'walkKit':i===5?'biker':'classic'
 const model=$(suit).cloneNode(true),parts={}
 for(let el of [model,...model.querySelectorAll('[id]')]){
 parts[el.id]=el;el.removeAttribute('id');el.removeAttribute('display')
@@ -1420,11 +1427,15 @@ parts.arms.setAttribute('d','M-15-42L-36-39M15-42L36-39')
 parts.arms.removeAttribute('transform')
 model.querySelector('ellipse').remove()
 }else if(i===4){
-parts.divaWig.innerHTML='<use href="#fancyHair"/>'
-parts.divaCrown.textContent=''
+// The rink uses its own copy of the illustrated body and moving joints.
+const costume=vector('g',{transform:'scale(.32) translate(-218 -472)'})
+while(model.firstChild)costume.append(model.firstChild)
+model.append(costume)
+model.setAttribute('stroke','none')
+for(let j=0;j<2;j++)parts['pump'+j].replaceChildren(vector('use',{href:'#skate',transform:'translate(0 35) scale('+(j?3.1:-3.1)+' 3.1)'}))
 }else parts.bikerCrown.textContent=''
 let skates=[]
-for(let d of [-1,1]){
+if(i!==4)for(let d of [-1,1]){
 const foot=vector('g'),shoe=vector('use',{href:'#skate',transform:'scale('+d+' 1)'})
 foot.append(shoe);skates.push(foot);model.append(foot)
 }
@@ -1470,6 +1481,11 @@ let scale=((.85+(y-327)/500)*(1-line)+1.15*line)*(i<4?1.04:.82)
 let lean=(1-line)*Math.sin(phase)*9+beat*3
 root.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')
 model.setAttribute('transform','rotate('+lean+')')
+if(i===4){
+ poseLegs(cycle*.5+i,beat*.7,false,parts)
+ rows.push([y,root])
+ continue
+}
 let rotate=(id,angle,cx,cy)=>parts[id]?.setAttribute('transform','rotate('+angle+' '+cx+' '+cy+')')
 rotate('bob',beat*5,0,-22);rotate('arms',stride*28,0,-42)
 rotate('bust',beat*6,0,-45);rotate('divaHead',stride*9,0,-90)
