@@ -341,7 +341,7 @@ footer i,footer .eyebrow{display:none}
 <circle cx="250" cy="239" r="182" fill="url(#moon)"/>
 <path d="M37 245 a213 213 0 0 1 426 0" fill="none" stroke="#ff669d" stroke-width="7" stroke-linecap="round"/><path d="M43 245 a207 207 0 0 1 414 0" fill="none" stroke="#ffb34d" stroke-width="7" stroke-linecap="round"/><path d="M49 245 a201 201 0 0 1 402 0" fill="none" stroke="#fff174" stroke-width="7" stroke-linecap="round"/><path d="M55 245 a195 195 0 0 1 390 0" fill="none" stroke="#67e6b9" stroke-width="7" stroke-linecap="round"/><path d="M61 245 a189 189 0 0 1 378 0" fill="none" stroke="#719dff" stroke-width="7" stroke-linecap="round"/><path d="M67 245 a183 183 0 0 1 366 0" fill="none" stroke="#b994ff" stroke-width="7" stroke-linecap="round"/>
 <ellipse cx="250" cy="421" rx="173" ry="25" fill="#16092c" opacity=".32"/>
-<g class="float"><g stroke="#522e59" stroke-width="4" stroke-linecap="round" transform="translate(250 421) scale(2.15)"><use href="#classic"/><use href="#showgirl"/></g></g>
+<g class="float"><use id="titleIllustration" href="#art17" transform="translate(250 244) scale(3.62)" display="none"/><g id="titleCustom" stroke="#522e59" stroke-width="4" stroke-linecap="round" transform="translate(250 421) scale(2.15)"><use href="#classic"/><use href="#showgirl"/></g></g>
 <use id="titlePet" href="#pony" transform="translate(82 403) scale(1.44)"/>
 <g transform="translate(50 112) scale(1.4)"><use href="#star" class="shine"/></g><g transform="translate(110 230) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(375 54) scale(1.6)"><use href="#star" class="shine"/></g><g transform="translate(449 330) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(390 410) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(62 310) scale(0.8)"><use href="#star" class="shine"/></g><g transform="translate(455 146) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(16 198) scale(0.8)"><use href="#star" class="shine"/></g><g transform="translate(176 52) scale(1.2)"><use href="#star" class="shine"/></g>
 </svg></div></section>
@@ -1744,7 +1744,11 @@ atTitle=true
 document.querySelector('main').inert=true
 $('titleScreen').hidden=false
 $('titleWord').innerHTML=(goth?'Gargoyles':'Glitter')+'<span>&amp; Gays</span>'
-$('titlePet').setAttribute('href',goth?'#snapper':'#pony')
+const paintedTitle=diva&&!goth&&$('hair').selectedIndex===5&&$('skin').selectedIndex===0
+$('titleIllustration').setAttribute('display',paintedTitle?'inline':'none')
+$('titleCustom').setAttribute('display',paintedTitle?'none':'inline')
+$('titlePet').setAttribute('href',goth?'#snapper':'#art18')
+$('titlePet').setAttribute('transform',goth?'translate(82 403) scale(1.44)':'translate(73 393) scale(1.28)')
 $('intro').textContent=goth?'Kit’s got a date with his boyfriend and twelve dungeons to cross. Collect Unicorn Points and dodge the crocodiles. That leather is dry-clean only.':'Kit’s late for his boyfriend’s Pride party. Help him through 12 quests, earn Unicorn Points and dodge the hungry unicorns. In those heels? Good luck, darling.'
 $('peekDisco').hidden=n===quests.length
 updateLabels()
