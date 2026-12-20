@@ -288,11 +288,53 @@ footer i,footer .eyebrow{display:none}
 .goth #deliveryTrail{stroke:#ff8cb9}
 @media(prefers-reduced-motion:reduce){#deliveryTrail{animation:none}}
 @media(max-width:550px){#arena #line{min-height:2.44em}}
+#gemBox{width:min(570px,95vw);max-height:94dvh;text-align:center;background:radial-gradient(ellipse at top,#6f3381,#261342 68%);padding:clamp(15px,3vw,30px);border:1px solid #e1a6ff77;color:#fff;overflow:auto}
+#gemBox.night{background:radial-gradient(ellipse at top,#72234f,#1b1129 65%)}
+#gemBox::backdrop{background:#140b27c9;backdrop-filter:blur(6px)}
+#gemBox h2{font:italic 950 clamp(25px,5vw,39px)/1.05 system-ui;letter-spacing:-1.2px;margin:10px 0 14px;color:#fff;text-wrap:balance}
+#gemBox p{margin:12px auto;line-height:1.45;font-size:15px;text-wrap:pretty}
+#gemBox small,#identity{font-size:12px;color:#edcbff}
+#identity{padding:6px 12px;font-weight:800}
+#gemBox .kicker{font:bold 12px system-ui;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+#gemBox button{border-radius:15px;padding:12px 16px;background:#ffffff17;border:1px solid #ffffff42;font:800 15px system-ui;color:white;cursor:pointer;min-height:44px}
+#gemBox button:hover:not(:disabled){filter:brightness(1.18);border-color:white}
+#gemBox button.primary{color:#3f1841;background:linear-gradient(#ffe989,#ffbd53);box-shadow:0 3px #b56636}
+#gemBox .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:16px 0 5px}
+#gemBox .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#gemBox .pair button{display:grid;justify-items:center;align-content:end;gap:8px;background:linear-gradient(160deg,#ad518e,#552488);font-size:clamp(17px,4vw,23px);padding:12px 5px}
+#gemBox .pair button+button{background:linear-gradient(160deg,#6b284d,#170f23)}
+#gemBox .pair svg{height:clamp(86px,20dvh,156px);width:100%;overflow:visible;--player:scale(1)}
+#gemBox .pair small{font-weight:600;color:white}
+#gemBox .prize{display:block;font:950 clamp(26px,6vw,43px) system-ui;letter-spacing:-1px;color:#ffdf79;margin:10px auto}
+#gemBox .prize img{width:1.1em;vertical-align:middle}
+#gemBox details{margin-top:15px;font-size:13px;text-align:left;background:#12062644;padding:10px 14px;border-radius:14px}
+#gemBox summary{cursor:pointer;color:#ffd7fc}
+#gemBox .tier{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff17}
+#gemBox .tier b{color:var(--gold)}
+#gemBox .product{display:flex;text-align:left;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff25}
+#gemBox .product strong{flex:1;font-size:14px}
+#gemBox .product button{font-size:13px;padding:8px 10px;min-width:86px}
+#gemBox .product span{font-size:27px}
+#gemBox.grabbing{width:min(640px,98vw);padding:10px;overflow:hidden;max-height:98dvh}
+#grabField{height:min(65dvh,610px);position:relative;touch-action:none;overflow:hidden;background:radial-gradient(ellipse at bottom,#8d3495,#1b133d 82%);border:1px solid #ffd68988;border-radius:18px;cursor:crosshair;user-select:none}
+.night #grabField{background:radial-gradient(ellipse at bottom,#821537,#15081f)}
+#grabField:before{content:'';position:absolute;bottom:10%;inset-inline:0;border-top:1px dashed #ffdf7588}
+#grabField>*{position:absolute;transform:translate(-50%,-50%);pointer-events:none;display:grid;place-items:center;font-size:clamp(19px,5vw,32px);filter:drop-shadow(0 2px 3px #180824)}
+#grabField img{width:100%;height:100%;object-fit:contain}
+#grabField .catcher{top:90%;height:17%;width:22%;border-bottom:4px solid #ffdf73;border-radius:45%;z-index:2;background:#ffffff12}
+#grabField .catcher img{min-height:0}
+#gemBox .timer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 3px 7px;font-size:18px}
+#gemBox .timer button{padding:6px 11px;min-height:36px}
+#gemBox.grabbing p{font-size:13px;margin:5px 0 0}
+#gemBox #veil{position:absolute;inset:0;z-index:4;display:grid;place-content:center;background:#170d30e8;gap:10px;padding:20px}
+#titleActions #wallet{color:#acf6ff;background:#14082c80;border:1px solid #87ebff70}
+#saveWarning{position:fixed;bottom:5px;left:5%;width:90%;z-index:40;padding:8px;text-align:center;background:#711338;color:white}
+@media(max-height:500px){#grabField{height:calc(96dvh - 99px)}#gemBox .pair svg{height:66px}#gemBox h2{margin:5px auto}#gemBox .pair{margin:5px 0}}
 </style>
 <section id="titleScreen" aria-labelledby="titleWord"><div id="titleStage"><div id="titleCopy">
 <h2 id="titleWord">Glitter<span>&amp; Gays</span></h2>
 <p id="intro"></p><div id="saveLabel"></div>
-<div id="titleActions"><button id="begin">Start adventure</button><button id="guideButton">How to play</button><button id="peekDisco" style="background:#492569;color:white">🛼 Roller disco</button></div>
+<div id="titleActions"><button id="begin">Start adventure</button><button id="wallet">💎 Boutique</button><button id="guideButton">How to play</button><button id="peekDisco" style="background:#492569;color:white">🛼 Roller disco</button></div>
 <button id="titleReset" hidden>Reset progress</button></div>
 <svg aria-hidden="true" id="titleArt" viewBox="0 0 500 480">
 <defs><linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#ff7ab7"/></linearGradient></defs>
@@ -303,14 +345,14 @@ footer i,footer .eyebrow{display:none}
 <use id="titlePet" href="#pony" transform="translate(82 403) scale(1.44)"/>
 <g transform="translate(50 112) scale(1.4)"><use href="#star" class="shine"/></g><g transform="translate(110 230) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(375 54) scale(1.6)"><use href="#star" class="shine"/></g><g transform="translate(449 330) scale(2)"><use href="#star" class="shine"/></g><g transform="translate(390 410) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(62 310) scale(0.8)"><use href="#star" class="shine"/></g><g transform="translate(455 146) scale(1)"><use href="#star" class="shine"/></g><g transform="translate(16 198) scale(0.8)"><use href="#star" class="shine"/></g><g transform="translate(176 52) scale(1.2)"><use href="#star" class="shine"/></g>
 </svg></div></section>
-<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">How to play</h2>
+<dialog id="gemBox" aria-labelledby="gemTitle"></dialog><div hidden id="saveWarning" role="alert"></div><dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">How to play</h2>
 <p><strong>Strut your stuff.</strong> Tap or click where you want Kit to go, or use WASD or the arrow keys. Walk right up to an item to collect it.</p>
 <p><strong>Follow the quest.</strong> Read the task below the play area. Chase moving items, follow numbers in order, or carry deliveries to the centre one at a time.</p>
 <p><strong>Protect your points.</strong> Finish quests to earn Unicorn Points (UP). Dodge unicorns and Goth Mode crocodiles. Difficulty in Settings determines how much each bite costs.</p>
 <p><strong>Grab a boost.</strong> Catch a rainbow tornado or a coffin for six seconds of extra speed and protection.</p>
 <p><strong>Take five.</strong> Press P or choose Pause. On mobile, open the ☰ menu first. Your progress saves in this browser.</p>
-<button id="guideBack">Back to title</button></dialog>
-<dialog id="confirmReset" aria-labelledby="resetTitle"><h2 id="resetTitle">Reset progress?</h2><p id="resetDetail"></p><p>Your outfit, music preferences and other settings will stay. This can’t be undone.</p><div id="resetActions"><button id="keep" autofocus>Keep playing</button><button id="erase">Reset progress</button></div></dialog>
+<p><strong>Glitter Gems.</strong> Finish all 12 rounds to bank 50–500 GG. Try the optional 30-second bonus to double your reward. Spend gems in the boutique on the title screen. Clearing site data removes your wallet.</p><button id="guideBack">Back to title</button></dialog>
+<dialog id="confirmReset" aria-labelledby="resetTitle"><h2 id="resetTitle">Reset progress?</h2><p id="resetDetail"></p><p>Your Glitter Gems, purchases and settings will stay. This can’t be undone.</p><div id="resetActions"><button id="keep" autofocus>Keep playing</button><button id="erase">Reset progress</button></div></dialog>
 <section id="disco" hidden aria-label="Roller disco finale">
 <div id="clubTop"><button id="clubAudio">♫ Music off</button><button id="fast">Skip to finale</button></div>
 <div id="showbill"><div id="billing"></div><h2 id="headline"></h2></div>
@@ -357,7 +399,7 @@ footer i,footer .eyebrow{display:none}
 <g id="cast"></g><g id="sprinkles" pointer-events="none"></g>
 </svg>
 <div id="curtain"><p id="caption" aria-live="polite"></p><div id="wrapActions" hidden><button id="encore">↻ Replay</button><button id="clubHome">Return to title</button></div></div></section><main><aside id="rail"><h1 id="brand"></h1><section><div class="tag" id="chapter"></div><div id="progress"></div></section>
-<nav id="controls" aria-label="Game controls"><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button><button id="returnTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Return to title</button><button id="resetGame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4V10H10M4 10A8 8 0 1 1 5 17"/></svg>Reset progress</button></nav>
+<nav id="controls" aria-label="Game controls"><div id="identity"></div><button id=pause aria-pressed="false" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span id="pauseLabel">Pause</span><kbd>P</kbd></button><button id=music aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v13M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span id="musicLabel">Music off</span></button><button id=book><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg><span id="bookLabel">Quest journal</span></button><button id=settings aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="settingsLabel">Settings</span></button><button id=full aria-pressed=false><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="fullLabel">Fullscreen</span></button><button id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M7 10L4 13a5 5 0 0 0 7 7l3-3M17 14l3-3a5 5 0 0 0-7-7l-3 3"/></svg><span id="copyText" aria-live="polite">Copy game link</span></button><button id="returnTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Return to title</button><button id="resetGame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4V10H10M4 10A8 8 0 1 1 5 17"/></svg>Reset progress</button></nav>
 <section id=panel hidden><div class="dialogTitle">Settings</div>
 <label>Hair<select id=hair><option>Pink quiff</option><option>Bald & bold</option><option>Blue curls</option><option>Black fringe</option><option>Silver spikes</option><option>Pink beehive</option></select></label>
 <label>Skin tone<select id=skin><option>Caramel</option><option>Porcelain</option><option>Peach</option><option>Golden</option><option>Chestnut</option><option>Ebony</option></select></label>
@@ -366,7 +408,7 @@ footer i,footer .eyebrow{display:none}
 <label>Difficulty · per hit<select id=difficulty><option>Easy · −5 UP</option><option selected>Normal · −15 UP</option><option>Hard · −30 UP</option><option>Brutal · −50 UP</option></select></label><label>Soundtrack<select id=song><option>Automatic</option><option>Out &amp; About</option><option>Heels at Sunset</option><option>House of Hoofington</option><option>Love Wins</option><option>Bats on the Dancefloor</option></select></label>
 <label>Level clear sound<select id="cheer"><option>Yas Queen Kid</option><option>Muted</option><option>Original cheer</option></select></label>
 <button id="listen">▶ Preview cheer</button>
-<button id=shuffle>Shuffle targets</button><button id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section>
+<button id=shuffle>Shuffle targets</button><button hidden id=dark aria-pressed=false>🦇 Goth Mode</button><button id=done>Done</button></section>
 <div id="hints"><div class="tag">How to play</div><p><strong>WASD</strong> or <strong>arrow keys</strong> to move. Click anywhere to strut.</p><p id="tip"></p></div></aside>
 <section id="arena"><header id="hud"><button id="menu" aria-label="Controls"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Controls</span></button><div id="where"><span id="level"></span><div id="stage"></div></div><span id="warning" aria-live="polite"></span><span id="powerText"></span><b id="score" title="Unicorn Points"></b></header>
 <button id="stormButton" hidden aria-label="Unleash the tornado" title="Unleash the tornado">
@@ -445,7 +487,7 @@ footer i,footer .eyebrow{display:none}
 <text id="pauseTitle" x="480" y="49" font-size="28" letter-spacing="6">PAUSED</text>
 <text x="480" y="507" font-size="24">Tap to resume · Or let her finish the number</text></g>
 <g id=hero stroke="#522e59" stroke-linecap="round" stroke-width="4">
-<g id="paintLayer" style="transform:var(--player)" stroke="none">
+<g id="accessory" style="transform:var(--player)" stroke="none"></g><g id="paintLayer" style="transform:var(--player)" stroke="none">
 <g id="paintKit"><ellipse fill="#432135" opacity=".24" rx="36" ry="6"/>
 <use id="restKit" href="#art16" transform="translate(0 -73) scale(1.46)"/>
 <use id="walkKit" href="#art17" transform="translate(0 -73) scale(1.46)"/>
@@ -536,7 +578,255 @@ const $=id=>document.getElementById(id),quests=[
 ['Float malfunction','🎈',350,'Catch the balloons before the entire float becomes an international flight.',[[122,250],[131,441],[298,332],[403,461],[512,244],[641,391],[804,241],[853,467]],'move'],
 ['The last dance','🌹',500,'Bring all six roses to your boyfriend 💜, one by one. You’ve got two hands but one is for posing.',[[106,265],[294,436],[510,238],[850,283],[670,461],[127,462]],'post']]
 let losses=0,layout=null,n=0,got=[],x=480,y=380,target=null,keys={},last=0,remark='',until=0
-try{[n,got,layout,losses=0]=JSON.parse(localStorage.glitterGays1||'[0,[]]')}catch{}
+// One browser record keeps the wallet, purchase history, award and saved quest together.
+const storeKey='glitterProfile2',box=$('gemBox')
+const tiers=[
+ [0,50,'Barely fabulous'],[1000,100,'Trying, bless you'],[1500,150,'Serving potential'],
+ [2000,200,'Certified fabulous'],[2300,250,'Absolute icon'],[2500,300,'Drag royalty'],
+ [2700,400,'Legendary queen'],[2875,500,'Flawless victory']]
+const rating=score=>tiers.filter(t=>score>=t[0]).pop()
+const catalogue=[
+ ['✨','Starlight anklets',50],['💖','Heart halo',150],['🌈','Rainbow trail',300],
+ ['🪽','Angel wings',600],['💎','Diamond aura',1200],['🦄','Unicorn companion',2500]]
+let profile={balance:0,owned:[],equipped:-1,name:'',night:false,award:null},snapshot=null,hasProfile=false,volatile=false,stale=false
+function warn(message){$('saveWarning').hidden=false;$('saveWarning').textContent=message}
+try{
+ snapshot=localStorage.getItem(storeKey)
+ if(snapshot){
+  const data=JSON.parse(snapshot)
+  if(!Array.isArray(data.run)||!Number.isSafeInteger(data.balance)||!Array.isArray(data.owned))throw Error()
+  profile=data;hasProfile=true
+  ;[n,got,layout,losses]=profile.run
+ }else [n,got,layout,losses=0]=JSON.parse(localStorage.glitterGays1||'[0,[]]')
+}catch{volatile=true;warn('Storage unavailable. Progress and gems may only last for this tab.')}
+function commit(){
+ profile.run=[n,got,quests[n]?.[4]||null,losses]
+ if(stale)return false
+ try{
+  if(volatile)throw Error()
+  if(localStorage.getItem(storeKey)!==snapshot){
+   stale=true;warn('Your adventure changed in another tab. Reload to use the latest save.')
+   return false
+  }
+  const next=JSON.stringify(profile)
+  if(next!==snapshot)localStorage.setItem(storeKey,next)
+  snapshot=next
+ }catch{
+  volatile=true;warn('Storage unavailable. Progress and gems only last for this tab.')
+ }
+ return true
+}
+window.addEventListener('storage',e=>{
+ if((e.key===storeKey||e.key===null)&&e.newValue!==snapshot){stale=true;warn('Another tab changed this save. Reload before continuing.')}
+})
+function bank(){
+ if(n!==quests.length||profile.award)return
+ const score=points(),[,base,title]=rating(score)
+ profile.award={score,base,title,status:'offered'}
+ profile.balance+=base
+}
+function balance(){return profile.balance.toLocaleString('en-GB')+' GG'}
+function updateLabels(){
+ $('wallet').textContent='💎 '+balance()+' · Boutique'
+ $('identity').textContent=profile.name+' · '+balance()
+ $('identity').hidden=!profile.name
+}
+function modal(kicker,title,body,night=goth){
+ box.className=night?'night':''
+ box.innerHTML='<div class="kicker">'+kicker+'</div><h2 id="gemTitle"></h2>'+body
+ $('gemTitle').textContent=title
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+ box.querySelector('button')?.focus({preventScroll:true})
+}
+const row=html=>'<div class="row">'+html+'</div>'
+const btn=(id,label,primary=false)=>'<button id="'+id+'" class="'+(primary?'primary':'')+'">'+label+'</button>'
+const gemIcon=()=>'<img alt="" src="'+$('art2').getAttribute('href')+'">'
+function table(){
+ return '<details><summary>Glitter Gems by final score</summary>'+tiers.map(([lo,gg,title],i)=>'<div class="tier"><span>'+lo+(i<7?'–'+(tiers[i+1][0]-1):'')+' UP · '+title+'</span><b>'+gg+' GG</b></div>').join('')+'</details>'
+}
+const names=[
+ [['Anita','Ivana','Polly','Trixie','Mimi','Rita','Dolly','Beryl','Cherry','Kitty','Penny','Opal','Daisy','Diva','Lola','Fifi'],['Spritz','Shimmer','Sequin','Champagne','Stardust','Delight','Diamanté','Glitterbomb','Velvet','Cocktail','Confetti','Kisses','Sparkles','Fandango','Dazzle','Bonbon']],
+ [['Raven','Morticia','Vlad','Grimothy','Damien','Countess','Salem','Lenore','Onyx','Lilith','Lucifer','Edgar','Ebony','Blair','Dorian','Agatha'],['Blackheart','Nightshade','Graves','Leather','Moonless','Vex','Sable','Doom','Bloodmoon','Crypt','Ravenscar','Malice','Macabre','Nocturne','Darkling','Mourning']]]
+function chooseMode(){
+ modal('New adventure · 01 / 02','Choose your destiny',`<div class="pair">
+ <button id="sun"><svg viewBox="-80 -180 160 190" aria-hidden="true"><use href="#art17" transform="translate(0 -82) scale(1.65)"/></svg>Gay Mode<small>Sequins & unicorns</small></button>
+ <button id="moon"><svg viewBox="-80 -180 160 190" aria-hidden="true" style="fill:#ce825e"><use href="#biker"/></svg>Goth Mode<small>Leather & crocodiles</small></button></div>
+ <p>Your mode and name stay with you for all 12 rounds.</p>`+btn('notYet','Back to title'),false)
+ const portrait=$('biker').cloneNode(true)
+portrait.removeAttribute('id')
+portrait.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
+$('moon').querySelector('svg').replaceChildren(portrait)
+$('sun').onclick=()=>chooseName(false)
+ $('moon').onclick=()=>chooseName(true)
+ $('notYet').onclick=()=>box.close()
+}
+function chooseName(night){
+ const [first,last]=names[+night],pick=a=>a[Math.floor(Math.random()*a.length)]
+ const used=new Set()
+ function roll(){
+  let name
+  do{name=pick(first)+' '+pick(last)}while(used.has(name))
+  used.add(name)
+  modal((night?'Goth':'Gay')+' Mode · 02 / 02',name,
+   '<p>'+(night?'The crypt has spoken.':'Your drag mother has spoken.')+' '+(used.size===4?'Fourth name’s the charm!':'Meet your alter ego.')+'</p>'+
+   row(btn('goKit','Start journey',true)+(used.size<4?btn('reroll','🎲 Roll again · '+(4-used.size)+' left'):'')+btn('backMode','Back')),night)
+  if(used.size<4)$('reroll').onclick=roll
+  $('backMode').onclick=chooseMode
+  $('goKit').onclick=()=>{
+   box.close()
+   if(n===quests.length)clearStory()
+   goth=profile.night=night;profile.name=name;started=true
+   styleGame();updateLabels();playStory()
+  }
+ }
+ roll()
+}
+function wardrobe(){
+ const k=profile.equipped
+ const wings=[-1,1].map(d=>'<g transform="scale('+d+' 1)"><path fill="#f5eeff" stroke="#dab8ff" stroke-width="3" d="M15 -38Q23 -89 91 -120Q92 -93 67 -79L86 -85Q80 -62 52 -55L70 -56Q55 -26 15 -38Z"/></g>').join('')
+ const effects=[
+ '<use href="#art14" transform="translate(-22 -9) scale(.21)"/><use href="#art14" transform="translate(22 -9) scale(.21)"/>',
+ '<g transform="translate(0 '+(diva?-167:-135)+')"><ellipse rx="36" ry="7" stroke="#ffea90" stroke-width="4" fill="none"/><use href="#art12" transform="scale(.23)"/></g>',
+ '',wings,Array.from({length:7},(_,i)=>'<use href="#art2" transform="translate('+(68*Math.cos(i*6.28/7))+' '+(-70+76*Math.sin(i*6.28/7))+') scale(.2)"/>').join(''),
+ '<use href="#art18" transform="translate(-64 -29) scale(.55)"/>']
+ $('accessory').innerHTML=k>=0?'<g class="bobItem">'+effects[k]+'</g>':''
+}
+function boutique(note=''){
+ modal('Kit’s boutique · '+balance(),'Dress to impress',
+ '<small id="purchaseNote" role="status"></small>'+catalogue.map(([icon,name,cost],i)=>{
+  const owned=profile.owned.includes(i)
+  return '<div class="product"><span>'+icon+'</span><strong>'+name+'</strong><button id="buy'+i+'" '+(!owned&&profile.balance<cost?'disabled':'')+'>'+(owned?(profile.equipped===i?'Remove':'Equip'):cost+' GG')+'</button></div>'
+ }).join('')+row(btn('leaveShop','Back to title',true))+
+ '<p>Finish all 12 rounds to earn gems. Wear one extra at a time. Your wallet and purchases stay in this browser.</p>'+table())
+ $('purchaseNote').textContent=note||'One outfit change can fix everything.'
+ $('leaveShop').onclick=()=>box.close()
+ catalogue.forEach(([,name,cost],i)=>{
+  $('buy'+i).onclick=()=>{
+   const owned=profile.owned.includes(i)
+   if(!owned){
+    if(profile.balance<cost)return
+    modal('Balance · '+balance(),'Buy '+name+'?', '<p>Spend '+cost+' GG and keep this accessory across adventures?</p>'+row(btn('buyYes','Buy & equip',true)+btn('buyNo','Cancel')))
+    $('buyNo').onclick=()=>boutique()
+    $('buyYes').onclick=()=>{
+     if(profile.owned.includes(i)||profile.balance<cost)return
+     profile.balance-=cost;profile.owned.push(i);equip()
+    }
+   }else equip()
+   function equip(){
+    profile.equipped=profile.equipped===i?-1:i
+    if(!commit()){box.close();return}
+    updateLabels();wardrobe();boutique(name+(profile.equipped===i?' equipped!':' removed.'))
+   }
+  }
+ })
+}
+let grab=null
+function reward(){
+ closeControls();atTitle=true;keys={};target=null
+ document.querySelector('main').inert=true
+ bank();commit();updateLabels()
+ if(stale){home();return}
+ const a=profile.award,offer=a.status==='offered',won=a.status==='won'
+ const name=goth?'Graveyard Grab':'The Great Glitter Grab'
+ modal('12 / 12 · '+a.score+' UP',offer?a.title:won?'Double trouble!':a.title,
+ '<strong id="winnerName"></strong><div class="prize">'+gemIcon()+' +'+(a.base*(won?2:1))+' GG</div>'+
+ '<b>Wallet · '+balance()+'</b>'+
+ (offer?'<p><strong>'+name+'</strong></p><p>Catch 30 in 30 seconds to double this reward to '+(2*a.base)+' GG. '+(goth?'Rubies +1, golden skulls +5, holy water −3.':'Gems +1, golden gems +5, 💩 −3.')+'</p><p>Move Kit under the falling gems. Drag, tap or use ← →. One try. Leaving mid-round ends the attempt. Your '+a.base+' GG is safe.</p>':
+ '<p>'+(won?'You doubled your reward, darling!':a.status==='lost'?'Nice try, darling. Your original gems are safe.':'All banked. Time to skate!')+'</p>')+
+ row((offer?btn('grabNow','Try for double',true):'')+btn('seeDisco',offer?'Skip & celebrate':'Roller disco',!offer)+(!offer?btn('goShop','Boutique'):''))+
+ (volatile?'<p>Storage unavailable. Gems are for this tab only.</p>':'')+table())
+ $('winnerName').textContent=profile.name
+ if(offer)$('grabNow').onclick=startGrab
+ else $('goShop').onclick=()=>{box.close();home();boutique()}
+ $('seeDisco').onclick=()=>{
+  if(a.status==='offered'){a.status='kept';commit()}
+  box.close();disco()
+ }
+}
+box.oncancel=e=>{
+ if(grab){e.preventDefault();pauseGrab();return}
+ if(n===quests.length&&$('titleScreen').hidden){e.preventDefault();box.close();home()}
+}
+function startGrab(){
+ if(profile.award?.status!=='offered'||grab)return
+ // Consume the attempt before starting. A reload preserves the base payout.
+ profile.award.status='lost'
+ if(!commit()){box.close();home();return}
+ box.classList.add('grabbing')
+ box.innerHTML='<div class="timer"><span id="gemTitle">⏱ <b id="seconds">30</b>s</span><b id="caught">0 / 30</b>'+btn('holdGrab','Pause')+'</div><div id="grabField"><div id="catcher" class="catcher"></div></div><p>'+(goth?'♦ +1　💀 +5　💧 −3':'💎 +1　Gold +5　💩 −3')+' · Drag or ← →</p><div id="veil" hidden>'+btn('resumeGrab','Resume',true)+btn('endGrab','Keep base reward')+'</div>'
+ const field=$('grabField'),basket=$('catcher')
+ basket.innerHTML=goth?'<svg viewBox="-100 -185 200 190" height="100%" width="100%" style="fill:#ce825e"><use href="#biker"/></svg>':'<img alt="Kit" src="'+$('art16').getAttribute('href')+'">'
+ grab={time:0,prev:performance.now(),x:.5,drops:[],spawn:0,count:0,down:false,left:false,right:false}
+ basket.style.left='50%'
+ const move=e=>{
+  if(!grab||grab.down)return
+  const r=field.getBoundingClientRect()
+  grab.x=Math.max(.1,Math.min(.9,(e.clientX-r.left)/r.width))
+ }
+ field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);move(e)}
+ field.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')move(e)}
+ $('holdGrab').onclick=pauseGrab
+ $('resumeGrab').onclick=()=>{grab.down=false;grab.prev=performance.now();$('veil').hidden=true;$('holdGrab').focus()}
+ $('endGrab').onclick=()=>finishGrab(false)
+ $('holdGrab').focus()
+}
+function pauseGrab(){
+ if(!grab)return
+ grab.down=true;grab.left=grab.right=false
+ $('veil').hidden=false;$('resumeGrab').focus()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGrab()})
+window.addEventListener('blur',pauseGrab)
+window.addEventListener('keyup',e=>{
+ if(!grab)return
+ if(['ArrowLeft','a','A'].includes(e.key))grab.left=false
+ if(['ArrowRight','d','D'].includes(e.key))grab.right=false
+})
+function finishGrab(won){
+ if(!grab)return
+ grab=null
+ if(won&&profile.award.status==='lost'){
+  profile.balance+=profile.award.base;profile.award.status='won';commit()
+ }
+ reward()
+}
+function playGrab(now){
+ const g=grab
+ if(g.down||document.hidden)return
+ const dt=Math.max(0,(now-g.prev)/1000)
+ g.prev=now;g.time+=dt
+ if(g.time>=30){finishGrab(false);return}
+ g.x=Math.min(.9,Math.max(.1,g.x+(g.right-g.left)*dt*1.1))
+ $('catcher').style.left=g.x*100+'%'
+ $('seconds').textContent=Math.ceil(30-g.time)
+ if(g.time>=g.spawn&&g.time<28){
+  const el=document.createElement('div'),r=Math.random(),value=r<.16?-3:r<.29?5:1
+  el.style.width=value===5?'11%':'9%';el.style.height='11%'
+  el.innerHTML=value<0?(goth?'💧':'💩'):goth?(value===5?'💀':'♦'):token(2)
+  if(!goth&&value===5)el.style.filter='sepia(1) saturate(7) drop-shadow(0 0 5px gold)'
+  if(goth)el.style.cssText+=';color:#ff3059;font-size:36px;'+(value===5?'filter:sepia(1) saturate(6)':'')
+  const x=.07+Math.random()*.86
+  el.style.left=x*100+'%'
+  $('grabField').append(el)
+  g.drops.push({el,x,born:g.time,value})
+  g.spawn=g.time+.46
+ }
+ g.drops=g.drops.filter(d=>{
+  const y=(g.time-d.born)/2.3-.06
+  d.el.style.top=y*100+'%'
+  if(y>.78&&y<.99&&Math.abs(g.x-d.x)<.14){
+   g.count=Math.max(0,g.count+d.value)
+   $('caught').textContent=g.count+' / 30'
+   $('caught').style.color=d.value<0?'#ff97ac':'#ffe788'
+   d.el.remove();return false
+  }
+  if(y>1.06){d.el.remove();return false}
+  return true
+ })
+ if(g.count>=30)finishGrab(true)
+}
+
 function add(id,s){$(id).insertAdjacentHTML('beforeend',s)}
 ;['#ff6597','#ffa54e','#ffe875','#65e99e','#52bbff','#b187ff'].forEach((c,i)=>add('rain','<circle cx="350" cy="241" r="'+(225-i*15)+'" fill="none" stroke="'+c+'" stroke-width="16"/>'))
 for(let j=0;j<24;j++)add('glints','<g transform="translate('+Math.random()*960+' '+Math.random()*540+')"><g class="scaled"><use class="shine" style="animation-delay:-'+Math.random()*3+'s" href="#star"/></g></g>')
@@ -672,6 +962,7 @@ let saved=JSON.parse(localStorage.glitterStyle1)
 controls.forEach(id=>{if((saved.royalty||!['hair','look'].includes(id))&&$(id).options[saved[id]])$(id).selectedIndex=saved[id]})
 goth=saved.goth===true
 }catch{}
+if(hasProfile&&profile.name)goth=profile.night
 const hairStyles=[originalHair,'','<g fill="#47c9fc"><circle cx="-26" cy="-93" r="14"/><circle cx="26" cy="-93" r="14"/><circle cx="-13" cy="-101" r="15"/><circle cx="13" cy="-101" r="15"/><circle cy="-96" r="14"/></g>','<path fill="#261735" d="M-31-66Q-47-123 13-104Q43-106 31-66L20-92Q16-74-12-67L-6-82Z"/>','<path fill="#f9f6ff" d="M-31-79L-40-109L-20-98L-17-119L-4-101L12-119L13-99L34-110L28-81Q-4-93-31-79Z"/>', '<use href="#fancyHair" transform="translate(0 22)"/>']
 function shirtArt(look){return (look===0||look===4)?originalShirt:'<rect x="-19" y="-53" width="38" height="35" rx="10" fill="'+['','#e68d05','#fb4a99','#231833'][look]+'"/><text y="-24" stroke="none" fill="white" font-size="24" text-anchor="middle">'+['','✦','♥','☠'][look]+'</text>'}
 function styleGame(){
@@ -697,7 +988,7 @@ $('arms').setAttribute('stroke',tone);$('face').setAttribute('fill',tone)
 $('wig').innerHTML=hairStyles[hair]
 $('cape').innerHTML=look===3||goth?'<path fill="#9d123f" d="M-41-63H41L23-43L40-9L23-16L0-6L-25-16L-40-9L-23-43Z"/>':''
 $('shirt').innerHTML=shirtArt(look)
-diva=look===4
+diva=look===4;wardrobe()
 $('hero').classList.toggle('illustrated',diva&&!goth&&hair===5&&skin===0&&!paused)
 $('hair').disabled=goth&&diva
 $('hair').parentElement.firstChild.textContent=goth&&diva?'Biker cap':'Hair'
@@ -721,7 +1012,7 @@ if(!$('panel').hidden){$('rail').scrollTop=0;$('panel').scrollTop=0;($('hair').d
 else if(mobile.open)mobile.close()
 }
 $('settings').onclick=$('done').onclick=toggleSettings
-$('dark').onclick=()=>{stopFx();goth=!goth;styleGame()}
+
 controls.forEach(id=>$(id).onchange=styleGame)
 function scenery(){
 let level=Math.min(3,Math.floor(n/3)),k=goth?level:($('bg').selectedIndex||level+1)-1
@@ -739,7 +1030,7 @@ add('set','<path d="M480 0V62" stroke="white" stroke-width="4"/><g transform="tr
 if(k===3)for(let i=0;i<8;i++)add('set','<g transform="translate('+(60+i*120)+' 25)"><g class="scaled"><g class="flag"><use href="#art9" transform="scale(.4)"/></g></g></g>')
 }
 let foes=[],currentRoom=-1,grace=0,flash=0,damage=0
-function saveRun(){try{localStorage.glitterGays1=JSON.stringify([n,got,quests[n]?.[4]||null,losses])}catch{}}
+function saveRun(){bank();commit()}
 function points(){return Math.max(0,quests.slice(0,n).reduce((v,r)=>v+r[2],0)-losses)}
 function penalty(){return [5,15,30,50][$('difficulty').selectedIndex]||15}
 function scoreboard(){
@@ -858,7 +1149,7 @@ while(el.firstChild)g.append(el.firstChild)
 el.append(g)
 }
 for(let id of ['foe0','foe1','foe2','power','shield'])sizeSprite($(id))
-$('count').onclick=()=>{if(n===quests.length)disco()}
+$('count').onclick=()=>{if(n===quests.length)reward()}
 $('book').onclick=()=>{keys={};$('list').innerHTML='<p>Help Kit get to his boyfriend’s Pride party. Lady Hoofington will supervise. Obviously.</p>'+quests.map(([name,icon,v],i)=>'<p>'+icon+' '+name+' · '+v+' UP '+(i<n?'✓':i===n?'←':'')+'</p>').join('');$('journal').showModal()}
 $('closeBtn').onclick=()=>$('journal').close()
 $('map').onpointerdown=e=>{if(!$('panel').hidden)return;if(wreck)return
@@ -866,6 +1157,14 @@ let r=$('map').getBoundingClientRect()
 if(paused){togglePause();return}
 target=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
 onkeydown=e=>{
+if(box.open){
+ if(grab&&!grab.down){
+  if(['ArrowLeft','a','A'].includes(e.key)){grab.left=true;e.preventDefault()}
+  if(['ArrowRight','d','D'].includes(e.key)){grab.right=true;e.preventDefault()}
+  if(e.key.toLowerCase()==='p')pauseGrab()
+ }
+ return
+}
 if(clubOpen){if(e.key==='Escape'){e.preventDefault();if(act<4)$('fast').click();else $('clubHome').click()}return}
 if(atTitle||$('confirmReset').open)return
 if(wreck){if(e.key==='Escape'||e.key===' '){e.preventDefault();if(!e.repeat)repair()}return}
@@ -899,11 +1198,12 @@ turn('bust',4*s+(move?Math.sign(dx)*4:0),0,-42)
 $('stride').setAttribute('transform','translate(0 '+(-Math.abs(s)*5-wave*12)+')')
 for(let side of [-1,1])$('leg'+(side<0?'L':'R')).setAttribute('transform','translate('+side*s*5+' '+(-Math.max(0,s*side)*11)+')')
 }
-if(move&&t-lastStar>65){lastStar=t;glitz(t,false)}
+if(move&&t-lastStar>(profile.equipped===2?32:65)){lastStar=t;glitz(t,false)}
 if(particles.length){
 particles=particles.filter(p=>t-p[0]<480)
 $('trails').innerHTML=particles.map(([start,a,b,u,v,c])=>{
 let f=(t-start)/480
+if(profile.equipped===2)c='hsl('+Math.floor(start*.52)%360+' 100% 64%)'
 return '<path transform="translate('+(a+u*f)+' '+(b+v*f)+') rotate('+(120*f)+') scale('+(1-f)+')" fill="'+c+'" d="M0-12L3-3L10 0L3 3L0 12L-3 3L-10 0L-3-3Z"/>'
 }).join('')}
 }
@@ -1078,7 +1378,7 @@ if(act!==newAct){
 act=newAct
 $('billing').textContent=preview?'Roller disco • Sneak peek':'12 / 12  ✦  Adventure complete'
 $('headline').textContent=['One last spin…','Roll call, queens!','Six Kits. One rink.','Strike a pose!',preview?'Glitter on wheels!':points().toLocaleString('en-GB')+' Unicorn Points'][act]
-$('caption').textContent=['Kit made it to Pride. His heels did not.','DJ Hoofington has taken over the decks.','The biker said he was only here to watch.','Everybody say “Yaaas!”',preview?'Save the last dance for level 12.':'You did it, darling. Even the unicorns are on their feet.'][act]
+$('caption').textContent=['Kit made it to Pride. His heels did not.','DJ Hoofington has taken over the decks.','The biker said he was only here to watch.','Everybody say “Yaaas!”',preview?'Save the last dance for level 12.':profile.name+' · '+balance()+' in your wallet'][act]
 $('wrapActions').hidden=act<4
 $('fast').hidden=act===4
 }
@@ -1140,11 +1440,12 @@ $('clubAudio').onclick=async()=>{await $('music').onclick();$('clubAudio').textC
 $('encore').onclick=()=>disco(preview,true)
 $('peekDisco').onclick=()=>disco(true)
 window.addEventListener('hashchange',()=>{
-if(location.hash==='#disco'&&!clubOpen)disco(n!==quests.length)
+if(location.hash==='#disco'&&!clubOpen&&!box.open)disco(n!==quests.length)
 else if(clubOpen&&preview&&location.hash!=='#disco')$('clubHome').click()
 })
 $('clubHome').onclick=()=>{clubOpen=false;$('disco').hidden=true;home();const url=new URL(location.href);url.searchParams.delete('finale');url.hash='';history.replaceState(null,'',url)}
 function frame(now){
+if(box.open){if(grab)playGrab(now);last=now;requestAnimationFrame(frame);return}
 if(clubOpen){
 if(!document.hidden&&!stillDisco){showTime+=Math.min(100,Math.max(0,now-last))/1000;performanceAt(showTime)}
 last=now;requestAnimationFrame(frame);return
@@ -1156,7 +1457,7 @@ if(celebrating){
  if(celebrating){requestAnimationFrame(frame);return}
  draw()
 }
-if(!atTitle&&n===quests.length){disco();requestAnimationFrame(frame);return}
+if(!atTitle&&n===quests.length){reward();requestAnimationFrame(frame);return}
 if(atTitle||$('confirmReset').open||wreck||document.hidden||mobile.open&&$('panel').hidden){requestAnimationFrame(frame);return}
 if(paused&&$('panel').hidden){dance(now);requestAnimationFrame(frame);return}
 if($('panel').hidden&&!$('journal').open)clock+=delta
@@ -1425,7 +1726,9 @@ let resize=new ResizeObserver(fitGame)
 resize.observe($('map'))
 }
 let atTitle=true,started=n>0||got.length>0||losses>0
-try{started=started||localStorage.glitterStarted==='yes'}catch{}
+if(hasProfile)started=started||!!profile.name
+else try{started=started||localStorage.glitterStarted==='yes'}catch{}
+if(started&&!profile.name){profile.name=goth?'Kit Nightshade':'Kit Shimmer';profile.night=goth}
 function closeControls(){
 if(mobile.open)dismiss()
 if(!$('panel').hidden)toggleSettings()
@@ -1444,16 +1747,22 @@ $('titleWord').innerHTML=(goth?'Gargoyles':'Glitter')+'<span>&amp; Gays</span>'
 $('titlePet').setAttribute('href',goth?'#snapper':'#pony')
 $('intro').textContent=goth?'Kit’s got a date with his boyfriend and twelve dungeons to cross. Collect Unicorn Points and dodge the crocodiles. That leather is dry-clean only.':'Kit’s late for his boyfriend’s Pride party. Help him through 12 quests, earn Unicorn Points and dodge the hungry unicorns. In those heels? Good luck, darling.'
 $('peekDisco').hidden=n===quests.length
-$('begin').textContent=started?(n===quests.length?'View finale':'Continue'):'Start adventure'
-$('saveLabel').textContent=started?(n===quests.length?'All 12 quests complete':'Level '+(n+1)+' · '+quests[n][0])+' · '+points()+' UP':''
+updateLabels()
+$('begin').textContent=started?(n===quests.length?(profile.award?.status==='offered'?'Claim bonus':'Results & disco'):'Continue'):'Start journey'
+$('titleReset').textContent=n===quests.length?'New adventure':'Reset progress'
+$('saveLabel').textContent=started?profile.name+' · '+(goth?'Goth':'Gay')+' Mode · '+(n===quests.length?'All 12 quests complete':'Level '+(n+1)+' · '+quests[n][0])+' · '+points()+' UP':''
 $('titleReset').hidden=!started
 $('titleScreen').scrollTop=0
 }
+$('wallet').onclick=()=>boutique()
 $('begin').onclick=()=>{
-readyFx()
-if(n===quests.length){disco();return}
+ if(!started){chooseMode();return}
+ if(n===quests.length){reward();return}
+ playStory()
+}
+function playStory(){
+try{readyFx()}catch{}
 started=true
-try{localStorage.glitterStarted='yes'}catch{}
 $('titleScreen').hidden=true;document.querySelector('main').inert=false;atTitle=false
 $('trails').innerHTML='';particles=[]
 grace=Math.max(grace,1.6);last=performance.now();fitGame()
@@ -1462,6 +1771,7 @@ $('returnTitle').onclick=home
 $('guideButton').onclick=()=>$('guide').showModal()
 $('guideBack').onclick=()=>$('guide').close()
 $('titleReset').onclick=$('resetGame').onclick=()=>{
+if(n===quests.length&&atTitle&&profile.award?.status!=='offered'){chooseMode();return}
 keys={}
 $('resetDetail').textContent='Start again at level 1 with 0 UP? This clears all quest progress and your current score of '+points()+' UP in this browser.'
 $('keep').textContent=atTitle?'Cancel':'Keep playing'
@@ -1470,6 +1780,11 @@ $('confirmReset').showModal()
 $('keep').onclick=()=>$('confirmReset').close()
 $('erase').onclick=()=>{
 $('confirmReset').close()
+clearStory()
+chooseMode()
+}
+function clearStory(){
+celebrating=0;profile.name='';profile.award=null
 started=false
 try{localStorage.removeItem('glitterStarted')}catch{}
 n=0;losses=0;got=[];carrying=-1;until=0;pose=0;clock=0;lastStar=0;particles=[];$('trails').innerHTML=''
