@@ -650,15 +650,15 @@ const names=[
  [['Raven','Morticia','Vlad','Grimothy','Damien','Countess','Salem','Lenore','Onyx','Lilith','Lucifer','Edgar','Ebony','Blair','Dorian','Agatha'],['Blackheart','Nightshade','Graves','Leather','Moonless','Vex','Sable','Doom','Bloodmoon','Crypt','Ravenscar','Malice','Macabre','Nocturne','Darkling','Mourning']]]
 function chooseMode(){
  modal('New adventure · 01 / 02','Choose your destiny',`<div class="pair">
- <button id="sun"><svg viewBox="-80 -180 160 190" aria-hidden="true"><use href="#art17" transform="translate(0 -82) scale(1.65)"/></svg>Gay Mode<small>Sequins & unicorns</small></button>
- <button id="moon"><svg viewBox="-80 -180 160 190" aria-hidden="true" style="fill:#ce825e"><use href="#biker"/></svg>Goth Mode<small>Leather & crocodiles</small></button></div>
+ <button id="gayChoice"><svg viewBox="-80 -180 160 190" aria-hidden="true"><use href="#art17" transform="translate(0 -82) scale(1.65)"/></svg>Gay Mode<small>Sequins & unicorns</small></button>
+ <button id="gothChoice"><svg viewBox="-80 -180 160 190" aria-hidden="true" style="fill:#ce825e"><use href="#biker"/></svg>Goth Mode<small>Leather & crocodiles</small></button></div>
  <p>Your mode and name stay with you for all 12 rounds.</p>`+btn('notYet','Back to title'),false)
  const portrait=$('biker').cloneNode(true)
 portrait.removeAttribute('id')
 portrait.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
-$('moon').querySelector('svg').replaceChildren(portrait)
-$('sun').onclick=()=>chooseName(false)
- $('moon').onclick=()=>chooseName(true)
+$('gothChoice').querySelector('svg').replaceChildren(portrait)
+$('gayChoice').onclick=()=>chooseName(false)
+ $('gothChoice').onclick=()=>chooseName(true)
  $('notYet').onclick=()=>box.close()
 }
 function chooseName(night){
